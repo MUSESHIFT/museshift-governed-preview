@@ -1,0 +1,8 @@
+# muse_shift · governed · robots.txt
+# the source owns the signal · standard permissive robots for launch
+# last updated: 2026-04-20
+
+User-agent: *
+Allow: /
+
+Sitemap: https://museshift.com/sitemap.xml

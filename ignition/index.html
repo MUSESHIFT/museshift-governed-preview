@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · phase 01 · IGNITION
+  ─────────────────────────────────────────
+  the spark · recognition begins.
+  FIELD architecture layer: FEED → capture the raw signal.
+  anchor tenet: #1 the source owns the signal.
+  anchor state: VOLTAGE or FRAYMARK.
+  ─────────────────────────────────────────
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · phase 01 · ignition · the spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #0a0908;
+  --paper-cool: #141114;
+  --ink: #f3ecdd;
+  --ink-soft: #d4cabf;
+  --ink-dim: #706558;
+  --thermal-hot: #ff5a0a;
+  --thermal-cool: #0086ff;
+  --highlighter: #f8ff37;
+  --pink: #ff1e7a;
+  --violet: #7d3db6;
+  --slime: #1fc27f;
+  --deep-purple: #140425;
+  --chrome-hi: #d9d5d9;
+  --chrome-mid: #8c868c;
+  --chrome-lo: #3d383d;
+  --mono: "Space Mono", "SF Mono", Menlo, monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", ui-sans-serif;
+  --crt: "VT323", "Space Mono", monospace;
+  --body: "Space Mono", "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.65; overflow-x: hidden; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");
+  mix-blend-mode: screen;
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.02) 2px 3px);
+}
+
+.position-bar {
+  border-bottom: 1px solid var(--ink); padding: 14px 24px;
+  display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline;
+  font-family: var(--mono); font-size: 12px; background: var(--paper-cool);
+}
+.position-bar .loc { font-weight: 700; letter-spacing: 0.05em; }
+.position-bar .meta { color: var(--ink-dim); }
+.position-bar a { color: var(--thermal-cool); }
+.position-bar .live { color: var(--thermal-hot); }
+.position-bar .live::before { content: '●'; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
+.position-bar .spacer { flex: 1; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* hero */
+.phase-hero {
+  position: relative; min-height: min(620px, 78vh);
+  padding: 80px 24px 90px; border-bottom: 1px solid var(--ink);
+  overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.78) 0%, rgba(10,9,8,0.92) 100%),
+    url("../../muse-assets/glitched/cinder-melt-01.png") center/cover no-repeat;
+}
+.phase-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    linear-gradient(0deg, rgba(255,90,10,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,90,10,0.08) 1px, transparent 1px);
+  background-size: 60px 60px; mix-blend-mode: screen;
+}
+.phase-hero > * { position: relative; z-index: 2; }
+.phase-hero .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 18px; max-width: 540px;
+}
+.phase-hero h1 {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(42px, 7vw, 96px); line-height: 1.02; letter-spacing: -0.015em;
+  color: var(--ink); max-width: 18ch; text-wrap: balance; margin-bottom: 18px;
+  text-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+.phase-hero h1 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--thermal-hot); color: var(--paper); padding: 0 12px;
+  letter-spacing: -0.01em; display: inline-block; transform: translateY(-6px);
+}
+.phase-hero .tagline {
+  font-family: var(--mono); font-size: 14px; color: var(--ink);
+  max-width: 56ch; line-height: 1.75;
+  background: rgba(10,9,8,0.62); padding: 14px 16px;
+  border-left: 3px solid var(--thermal-hot); backdrop-filter: blur(3px);
+  max-width: 58ch;
+}
+.phase-hero .tagline b { color: var(--highlighter); font-weight: 700; }
+.phase-hero .chips {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px;
+}
+.phase-hero .chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 5px 10px; border: 1px solid var(--highlighter); color: var(--highlighter);
+  background: rgba(10,9,8,0.7); backdrop-filter: blur(4px);
+}
+
+/* state signature callout */
+.state-sig {
+  padding: 60px 24px 50px; border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
+.state-sig .inner {
+  max-width: 1040px; margin: 0 auto;
+  display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center;
+}
+.state-sig .glyph {
+  font-family: var(--serif); font-style: italic; font-size: clamp(110px, 14vw, 180px);
+  line-height: 1; color: var(--highlighter); text-align: center;
+  text-shadow: 0 0 40px rgba(248,255,55,0.4);
+}
+.state-sig .meta .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px;
+  display: inline-block; margin-bottom: 14px;
+}
+.state-sig .meta h2 {
+  font-family: var(--display); font-size: clamp(28px, 3.8vw, 48px); text-transform: uppercase;
+  letter-spacing: -0.01em; line-height: 1; margin-bottom: 16px; color: var(--ink);
+}
+.state-sig .meta h2 .alt {
+  font-family: var(--serif); font-style: italic; text-transform: none;
+  color: var(--thermal-hot); font-size: 0.5em; letter-spacing: 0; display: inline-block; margin-left: 8px; transform: translateY(-0.3em);
+}
+.state-sig .meta p {
+  font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); max-width: 60ch;
+}
+.state-sig .meta p b { color: var(--ink); }
+
+/* tenet pullquote */
+.tenet {
+  padding: 70px 24px 70px; border-bottom: 1px solid var(--ink);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.92) 0%, rgba(10,9,8,0.98) 100%),
+    url("../../muse-assets/glitched/logo-melt-01.png") center/cover no-repeat;
+}
+.tenet .inner {
+  max-width: 880px; margin: 0 auto; padding: 36px 36px;
+  border: 2px solid var(--thermal-hot);
+  background: rgba(10,9,8,0.82);
+  position: relative;
+}
+.tenet .inner::before {
+  content: '▲'; position: absolute; top: -14px; left: 22px;
+  background: var(--thermal-hot); color: var(--paper);
+  padding: 0 10px; font-family: var(--mono); font-size: 14px; line-height: 1.6;
+  font-weight: 700;
+}
+.tenet .inner::after {
+  content: 'THE EIGHT · TENET 01'; position: absolute; top: -10px; right: 22px;
+  background: var(--paper); color: var(--thermal-hot);
+  padding: 0 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  border: 1px solid var(--thermal-hot);
+}
+.tenet blockquote {
+  font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.25; color: var(--ink); margin-bottom: 22px; text-wrap: balance;
+}
+.tenet blockquote em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 8px; font-size: 0.84em;
+}
+.tenet .attrib {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tenet .attrib b { color: var(--thermal-hot); }
+.tenet .gloss {
+  font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft);
+  margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--chrome-mid);
+  max-width: 62ch;
+}
+.tenet .gloss b { color: var(--ink); }
+
+/* body paragraphs */
+.phase-body {
+  padding: 80px 24px 70px; border-bottom: 1px solid var(--ink); background: var(--paper);
+}
+.phase-body .inner { max-width: 820px; margin: 0 auto; }
+.phase-body .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px;
+  display: inline-block; margin-bottom: 18px;
+}
+.phase-body h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.15; color: var(--ink); max-width: 22ch; margin-bottom: 28px; text-wrap: balance;
+}
+.phase-body h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--ink); color: var(--paper); padding: 0 10px; font-size: 0.85em;
+}
+.phase-body p {
+  font-family: var(--mono); font-size: 15px; line-height: 1.8; color: var(--ink);
+  max-width: 62ch; margin-bottom: 22px;
+}
+.phase-body p b { color: var(--highlighter); background: var(--deep-purple); padding: 0 4px; font-weight: 700; }
+.phase-body p i { color: var(--thermal-hot); font-style: italic; }
+
+/* grounding citations */
+.grounding {
+  padding: 70px 24px 70px; border-bottom: 1px solid var(--ink);
+  background: var(--paper-cool);
+}
+.grounding .inner { max-width: 1040px; margin: 0 auto; }
+.grounding .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--thermal-cool); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 14px;
+}
+.grounding h3 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1.15; color: var(--ink); max-width: 30ch; margin-bottom: 28px;
+}
+.citation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.cite-card {
+  border: 1px solid var(--chrome-mid); padding: 16px 18px; background: var(--paper);
+  font-family: var(--mono); font-size: 12px; line-height: 1.6;
+}
+.cite-card .tag {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--thermal-hot); margin-bottom: 8px; display: block;
+}
+.cite-card .who {
+  font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px;
+}
+.cite-card .concept { color: var(--ink-soft); font-size: 11px; line-height: 1.55; }
+
+/* case excerpt */
+.case-excerpt {
+  padding: 70px 24px 70px; border-bottom: 1px solid var(--ink); background: var(--paper);
+}
+.case-excerpt .inner { max-width: 820px; margin: 0 auto; }
+.case-excerpt .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--pink); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 16px;
+}
+.case-excerpt blockquote {
+  font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.35; color: var(--ink); border-left: 3px solid var(--pink);
+  padding-left: 22px; max-width: 54ch;
+}
+.case-excerpt blockquote em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--pink); color: var(--ink); padding: 0 6px; font-size: 0.7em; letter-spacing: 0.02em;
+}
+.case-excerpt .attrib {
+  margin-top: 16px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-dim);
+}
+
+/* service nudge */
+.nudge {
+  padding: 70px 24px 80px; border-bottom: 1px solid var(--ink);
+  background:
+    linear-gradient(180deg, rgba(20,17,20,0.88) 0%, rgba(10,9,8,0.96) 100%),
+    url("../../muse-assets/glitched/chrome-scanlines-01.png") center/cover no-repeat;
+}
+.nudge .inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;
+}
+.nudge .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--highlighter); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 16px;
+}
+.nudge h3 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.15; color: var(--ink); max-width: 22ch; margin-bottom: 18px;
+}
+.nudge h3 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 8px; font-size: 0.8em;
+}
+.nudge p { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px; max-width: 52ch; }
+.nudge .cta {
+  display: inline-block; padding: 14px 22px; border: 2px solid var(--thermal-hot);
+  background: var(--paper); color: var(--thermal-hot);
+  font-family: var(--display); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+  text-decoration: none; box-shadow: 5px 5px 0 var(--thermal-hot);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.nudge .cta:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--thermal-hot); color: var(--highlighter); }
+.nudge .sec-link { display: block; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-soft); }
+.nudge .phase-nav {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--paper); border: 1px solid var(--chrome-mid); padding: 16px;
+}
+.nudge .phase-nav .head { color: var(--thermal-cool); margin-bottom: 8px; font-size: 9px; letter-spacing: 0.22em; border-bottom: 1px dashed var(--chrome-mid); padding-bottom: 6px; }
+.nudge .phase-nav a { color: var(--ink-soft); text-decoration: none; padding: 4px 0; display: flex; gap: 10px; align-items: baseline; }
+.nudge .phase-nav a:hover { color: var(--thermal-hot); }
+.nudge .phase-nav a.on { color: var(--highlighter); }
+.nudge .phase-nav a .num { color: var(--ink-dim); font-size: 10px; }
+
+/* foot */
+.foot {
+  padding: 70px 24px; text-align: left; position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.98) 100%),
+    url("../../muse-assets/glitched/cinder-scanlines-01.png") center/cover no-repeat;
+}
+.foot > .foot-inner { position: relative; z-index: 2; }
+.foot-inner { max-width: 1000px; margin: 0 auto; }
+.foot h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; max-width: 22ch;
+  margin-bottom: 24px;
+}
+.foot h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0 8px; }
+.foot .contact { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
+.foot .col { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 30px; letter-spacing: 0.02em; }
+.foot .col b { color: var(--ink); }
+
+.hazard-bottom {
+  background: var(--ink); color: var(--highlighter);
+  border-top: 2px solid var(--highlighter); border-bottom: 2px solid var(--highlighter);
+  padding: 10px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden;
+}
+.hazard-bottom .scroll { display: inline-block; padding-left: 100%; animation: marquee-left 40s linear infinite; }
+.hazard-bottom span { margin: 0 14px; }
+.hazard-bottom .hot { color: var(--thermal-hot); }
+.hazard-bottom .pink { color: var(--pink); }
+.hazard-bottom .cool { color: var(--thermal-cool); }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (max-width: 720px) {
+  .position-bar { padding: 10px 16px; gap: 14px; font-size: 11px; }
+  .position-bar .meta { display: none; }
+  .phase-hero, .state-sig, .tenet, .phase-body, .grounding, .case-excerpt, .nudge, .foot {
+    padding-left: 16px; padding-right: 16px; padding-top: 54px; padding-bottom: 54px;
+  }
+  .state-sig .inner, .nudge .inner { grid-template-columns: 1fr; gap: 22px; }
+  .state-sig .glyph { font-size: clamp(90px, 28vw, 140px); }
+  .tenet .inner { padding: 28px 22px; }
+}
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<!-- ─ POSITION BAR ─ -->
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT</span>
+  <span class="meta"><a href="../">↩ governed</a></span>
+  <span class="meta">phase · 01 · ignition</span>
+  <span class="meta">layer · feed</span>
+  <span class="spacer"></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<!-- ─ HERO ─ -->
+<section class="phase-hero">
+  <div class="kicker">signal · phase 01 · ignition</div>
+  <h1>the <em>SPARK</em>. recognition begins before language does.</h1>
+  <p class="tagline">
+    ignition is the event that turns the engine over. a one-way activation. your body knows before your mouth does · before the calendar does · before the dashboard does. the signal is <b>already happening</b>. this is the layer where muse_shift listens.
+  </p>
+  <div class="chips">
+    <span class="chip">▲ FIELD layer · FEED</span>
+    <span class="chip">tenet · the source owns the signal</span>
+    <span class="chip">voltage · fraymark</span>
+  </div>
+</section>
+
+<!-- ─ STATE SIGNATURE ─ -->
+<section class="state-sig">
+  <div class="inner">
+    <div class="glyph">◇</div>
+    <div class="meta">
+      <div class="kicker">state signature · what this phase feels like</div>
+      <h2>voltage <span class="alt">or fraymark ●</span></h2>
+      <p>
+        ignition reads as <b>VOLTAGE</b> when the charge is clean · excitement landing before thought catches up · the body moving toward the thing before permission arrives. it reads as <b>FRAYMARK</b> when the charge is rough · activation without language yet · the edge where the old framing breaks before the new one shows up. either way the current is real. the instrument just names which octave.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─ TENET ─ -->
+<section class="tenet">
+  <div class="inner">
+    <blockquote>
+      every default, every threshold, every classification draws from the specific thing <em>BEING ATTENDED TO</em>. what the system sees returns to it.
+    </blockquote>
+    <div class="attrib">· the eight · <b>tenet 01 · the source owns the signal</b></div>
+    <p class="gloss">
+      ignition is the tenet made tactile. the spark belongs to the body it ignites in. the instrument never authors the charge · it only reflects. <b>no outside protocol, no generic assessment, no borrowed frame can originate the signal.</b> the person is the source. the system is the mirror.
+    </p>
+  </div>
+</section>
+
+<!-- ─ BODY ─ -->
+<section class="phase-body">
+  <div class="inner">
+    <div class="kicker">signal · 01 · what actually happens</div>
+    <h2>this isn't a <em>DECISION</em>. it's a recognition the body already made.</h2>
+    <p>
+      ignition doesn't ask permission. it shows up as a change in tempo · a tightening in the jaw · a phrase that loops · a yes that arrives before the reasons do. for years i mistook it for impulse. now i know it's data. the body registers <b>the moment something worth moving toward enters the field</b>, and the rest of the system is still catching up to what already landed.
+    </p>
+    <p>
+      the work of this phase isn't to manufacture a spark. sparks manufacture themselves. the work is to <i>notice</i> · to catch the voltage before it leaks out as distraction · to hand the signal language instead of asking it to wait. every entry into muse_shift starts here, whether you come in as frayed or as electric. the instrument does not care which octave you arrive in. it only cares that you arrive without a translator in between.
+    </p>
+    <p>
+      goswami would call this the <i>quantum jump</i> · the observer-dependent collapse that happens when attention lands. bashar would call it the <i>excitement signal</i> · the compass pointer the body was always carrying. van der kolk would name it the nervous system knowing before the cortex does. three different vocabularies, one event. <b>the source owns it.</b>
+    </p>
+  </div>
+</section>
+
+<!-- ─ GROUNDING ─ -->
+<section class="grounding">
+  <div class="inner">
+    <div class="kicker">grounding citations · the thinkers this phase draws from</div>
+    <h3>ignition has been named before · in physics, in somatics, in channel.</h3>
+    <div class="citation-grid">
+      <div class="cite-card">
+        <span class="tag">quantum consciousness</span>
+        <div class="who">amit goswami</div>
+        <div class="concept">quantum jumping · consciousness as the ground of reality · the observer collapses the field · attention is the primary act.</div>
+      </div>
+      <div class="cite-card">
+        <span class="tag">channeled teaching</span>
+        <div class="who">bashar · darryl anka</div>
+        <div class="concept">follow your excitement formula · the body's highest charge is the most accurate direction · act on it without insistence on outcome.</div>
+      </div>
+      <div class="cite-card">
+        <span class="tag">embodied trauma</span>
+        <div class="who">bessel van der kolk</div>
+        <div class="concept">the body keeps the score · the nervous system registers experience before narrative forms · somatic truth precedes cognitive story.</div>
+      </div>
+      <div class="cite-card">
+        <span class="tag">phenomenology of time</span>
+        <div class="who">edmund husserl</div>
+        <div class="concept">the thickness of the now · every present moment holds protention and retention · recognition is not instantaneous, it's layered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─ CASE EXCERPT ─ -->
+<section class="case-excerpt">
+  <div class="inner">
+    <div class="kicker">case excerpt · phase 01 in practice</div>
+    <blockquote>
+      a founder came in reading <em>FRAYMARK</em> for a week straight. we traced it together and the spike wasn't about the project, it was about one sentence she kept rehearsing for a meeting. once the signal had a shape, the fraymark resolved into <em>VOLTAGE</em> inside forty minutes. the sentence stayed. she just stopped routing it through her chest.
+    </blockquote>
+    <div class="attrib">· composite from the ignition logs · names removed</div>
+  </div>
+</section>
+
+<!-- ─ NUDGE ─ -->
+<section class="nudge">
+  <div class="inner">
+    <div>
+      <div class="kicker">service nudge · where ignition usually enters</div>
+      <h3>most people meet muse_shift <em>HERE</em>. the free FIELD trial starts at phase 01.</h3>
+      <p>
+        you arrive carrying a charge. one line of text is enough. the reader classifies the charge into a state · returns the name · hands you a micro-protocol sized to the voltage. no intake form. no waiting room. the source stays with the source.
+      </p>
+      <a class="cta" href="/museshift-preview/governed/services/">▲ start the FIELD trial ·</a>
+      <a class="sec-link" href="../states/">↩ or read the seven states first</a>
+    </div>
+    <nav class="phase-nav">
+      <div class="head">phases · five movements</div>
+      <a href="../ignition/" class="on"><span class="num">01</span> ignition · the spark</a>
+      <a href="../fuse/"><span class="num">02</span> fuse · integration begins</a>
+      <a href="../sync/"><span class="num">03</span> sync · systems cohere</a>
+      <a href="../flow/"><span class="num">04</span> flow · creative current</a>
+      <a href="../field-phase/"><span class="num">05</span> field · emergent wholeness</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ─ FOOT ─ -->
+<section class="foot">
+  <div class="foot-inner">
+    <h2>the signal <em>STAYS</em> with the source.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">↩ back to the governed build</a>
+    </div>
+    <div class="col">
+      <b>positioned from:</b> boston ·
+      <b>phase:</b> 01 · ignition ·
+      <b>layer:</b> FEED ·
+      <b>tenet:</b> the source owns the signal ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ the source owns the signal ▲</span>
+  <span>ignition · phase 01 · recognition begins</span>
+  <span class="pink">▼ voltage ·  fraymark ▼</span>
+  <span class="cool">feed · the raw signal enters</span>
+  <span class="hot">▲ hold the frequency ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const l = document.getElementById('liveTs'); if (l) l.textContent = ts;
+  const t = document.getElementById('tuned'); if (t) t.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

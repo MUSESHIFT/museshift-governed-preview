@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · data use statement
+  IMPORTANT: This is a draft — Alexis should have a lawyer review before relying on it in any dispute.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · data use statement</title>
+<meta name="description" content="plain-language explanation of how field, trustmatch, and mempalace use your data. the signal stays with the source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #0a0908; --paper-cool: #141114; --ink: #f3ecdd; --ink-soft: #d4cabf; --ink-dim: #706558;
+  --thermal-hot: #ff5a0a; --thermal-cool: #0086ff; --highlighter: #f8ff37; --pink: #ff1e7a;
+  --violet: #7d3db6; --slime: #1fc27f; --deep-purple: #140425;
+  --chrome-hi: #d9d5d9; --chrome-mid: #8c868c; --chrome-lo: #3d383d;
+  --mono: "Space Mono", "SF Mono", Menlo, monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", ui-sans-serif;
+  --crt: "VT323", "Space Mono", monospace;
+  --body: "Space Mono", "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.65; overflow-x: hidden; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>"); mix-blend-mode: screen; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.015) 2px 3px); }
+
+.position-bar { border-bottom: 1px solid var(--ink); padding: 14px 24px; display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline; font-family: var(--mono); font-size: 12px; background: var(--paper-cool); }
+.position-bar .loc { font-weight: 700; letter-spacing: 0.05em; }
+.position-bar .meta { color: var(--ink-dim); }
+.position-bar .live { color: var(--thermal-hot); }
+.position-bar .live::before { content: '●'; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
+.position-bar .spacer { flex: 1; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.site-nav { padding: 12px 24px; border-bottom: 1px solid var(--chrome-lo); background: var(--paper); display: flex; gap: 20px; flex-wrap: wrap; align-items: baseline; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+.site-nav .brand { font-family: var(--display); font-size: 14px; letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.site-nav .brand:hover { color: var(--thermal-hot); }
+.site-nav a { color: var(--ink-soft); text-decoration: none; }
+.site-nav a:hover { color: var(--thermal-hot); }
+.site-nav .sp { flex: 1; }
+
+.legal { max-width: 720px; margin: 0 auto; padding: 60px 24px 40px; }
+.legal .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 18px; }
+.legal h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 10px; text-wrap: balance; }
+.legal h1 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--highlighter); color: var(--deep-purple); padding: 0 10px; font-size: 0.82em; }
+.legal .stamp { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); margin-bottom: 34px; letter-spacing: 0.04em; border-bottom: 1px dashed var(--chrome-lo); padding-bottom: 14px; }
+.legal .stamp b { color: var(--ink-soft); }
+.legal .tldr { background: var(--paper-cool); border-left: 3px solid var(--thermal-hot); padding: 16px 18px; margin-bottom: 36px; font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+.legal .tldr b { color: var(--highlighter); }
+.legal .tldr-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--thermal-hot); margin-bottom: 8px; display: block; }
+.legal h2 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 12px; margin-top: 40px; margin-bottom: 14px; display: inline-block; }
+.legal h3 { font-family: var(--display); font-size: 15px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); margin-top: 22px; margin-bottom: 8px; }
+.legal p { font-family: var(--body); font-size: 14px; line-height: 1.75; color: var(--ink); margin-bottom: 14px; }
+.legal p b { color: var(--highlighter); font-weight: 700; }
+.legal ul { margin: 10px 0 18px 0; padding-left: 0; list-style: none; }
+.legal ul li { font-family: var(--body); font-size: 14px; line-height: 1.7; padding-left: 22px; position: relative; margin-bottom: 8px; }
+.legal ul li::before { content: '·'; position: absolute; left: 6px; top: -2px; color: var(--thermal-hot); font-size: 20px; }
+.legal li b { color: var(--ink); }
+.legal .callout { border: 1px dashed var(--chrome-mid); padding: 14px 16px; margin: 20px 0; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+.legal .callout b { color: var(--ink); }
+.legal .doctrine { border-left: 3px solid var(--highlighter); padding: 12px 16px; margin: 20px 0; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.4; color: var(--ink); background: rgba(248,255,55,0.03); }
+.legal .doctrine b { font-family: var(--display); font-style: normal; text-transform: uppercase; background: var(--highlighter); color: var(--deep-purple); padding: 0 6px; font-size: 0.7em; }
+
+.legal-foot { border-top: 1px solid var(--chrome-lo); margin-top: 60px; padding: 40px 24px 30px; max-width: 900px; margin-left: auto; margin-right: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); line-height: 1.8; }
+.legal-foot .legal-siblings { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+.legal-foot .legal-siblings a { color: var(--ink-soft); text-decoration: none; }
+.legal-foot .legal-siblings a:hover { color: var(--thermal-hot); }
+.legal-foot .llc { color: var(--ink-dim); }
+.legal-foot .llc b { color: var(--ink-soft); }
+.legal-foot .back { display: inline-block; margin-bottom: 16px; color: var(--thermal-cool); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.legal-foot .back:hover { color: var(--thermal-hot); }
+
+.hazard-bottom { background: var(--ink); color: var(--highlighter); border-top: 2px solid var(--highlighter); border-bottom: 2px solid var(--highlighter); padding: 10px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.hazard-bottom .scroll { display: inline-block; padding-left: 100%; animation: marquee-left 40s linear infinite; }
+.hazard-bottom span { margin: 0 14px; }
+.hazard-bottom .hot { color: var(--thermal-hot); }
+.hazard-bottom .pink { color: var(--pink); }
+.hazard-bottom .cool { color: var(--thermal-cool); }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+@media (max-width: 720px) {
+  .position-bar { padding: 10px 16px; gap: 14px; font-size: 11px; }
+  .position-bar .meta { display: none; }
+  .site-nav { padding: 10px 16px; gap: 14px; }
+  .legal { padding: 40px 16px 30px; }
+}
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT</span>
+  <span class="meta">positioned from: boston</span>
+  <span class="meta">file: /data-use</span>
+  <span class="spacer"></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<nav class="site-nav">
+  <a class="brand" href="/">muse_shift</a>
+  <a href="/what-is-field/">field</a>
+  <a href="/doctrine/">doctrine</a>
+  <a href="/about/">about</a>
+  <span class="sp"></span>
+  <a href="mailto:be@museshift.com">be@museshift.com</a>
+</nav>
+
+<main class="legal">
+  <span class="kicker">legal · 004 · data use statement</span>
+  <h1>this is the <em>plain</em> version.</h1>
+  <div class="stamp">
+    <b>last updated:</b> 2026-04-20 · <b>version:</b> 1.0 · <b>entity:</b> muse_shift llc, massachusetts
+  </div>
+
+  <div class="tldr">
+    <span class="tldr-label">▲ the short version</span>
+    field reads your body signals through sms. trustmatch classifies your behavior so you have language for it. mempalace stores your journal if you opt in. <b>all three were built on the doctrine that the signal stays with the source.</b> that means: one-click delete, full export, no sale, no ads, no third-party training.
+  </div>
+
+  <p>
+    this page is written for humans. if you want the legal version with vendor names, data categories, retention schedules, and gdpr language, read the <a href="/privacy/">privacy policy</a>.
+  </p>
+
+  <div class="doctrine">
+    <b>doctrine</b><br>
+    the body knew first. the instrument listens. the signal stays with the source.
+  </div>
+
+  <h2>01 · what that means in practice</h2>
+  <p>
+    muse_shift is a nervous-system instrument, not a surveillance product. the whole point is that the data reflects <b>you</b> back to yourself. if that data leaked, got sold, or got trained into a generic model, the instrument would stop working · because the feedback would no longer be yours. so operationally, we built the system around five concrete rules:
+  </p>
+  <ul>
+    <li><b>data stays on our infrastructure.</b> nocodb, qdrant, ntfy, n8n all run on a single digitalocean droplet we operate ourselves. nothing is sharded out to a managed db or an analytics cloud.</li>
+    <li><b>no third-party training.</b> anthropic (claude) is our language model of choice because their enterprise terms forbid training on our api calls. we do not send your data to any model that does train on it.</li>
+    <li><b>no ad tech, no analytics pixels.</b> the public site has no trackers. the dashboard has no session recorders. traffic is counted only through raw nginx access logs.</li>
+    <li><b>one-click delete, always.</b> a "delete everything" button lives in your dashboard. no forms, no customer-success-retention call, no 90-day cooldown. it runs immediately.</li>
+    <li><b>you own the export.</b> ask for your data, you get json within 30 days. no gatekeeping, no formatting tax.</li>
+  </ul>
+
+  <h2>02 · field · the sms instrument</h2>
+  <h3>what it does</h3>
+  <p>
+    you text in. we classify your nervous-system state into one of six labels (slickveil, lowline, slipcore, fraymark, voltage, clearmark). a response goes back to you, tuned to that state. a record is stored: your message, the state label, the timestamp, and the response we sent.
+  </p>
+  <h3>what we use it for</h3>
+  <ul>
+    <li>sending the response back to you in real time.</li>
+    <li>building your personal pattern history (you can see it in the dashboard).</li>
+    <li>tuning the classifier for you specifically · not for anyone else.</li>
+  </ul>
+  <h3>what we do not use it for</h3>
+  <ul>
+    <li>we do not train generic models on your sms.</li>
+    <li>we do not sell your sms.</li>
+    <li>we do not use your sms for marketing to anyone, including you.</li>
+    <li>we do not share your sms with any third party other than twilio (the sms carrier) and anthropic (the classifier), and both only see it in the moment of processing.</li>
+  </ul>
+
+  <h2>03 · trustmatch · the behavioral classifier</h2>
+  <h3>what it does</h3>
+  <p>
+    you answer a series of behavioral-dimension questions. trustmatch produces a classification across the published archetype set (e.g. "the architect"). the classification gets linked to your profile so the rest of the system can speak to you in compatible language.
+  </p>
+  <h3>what it does not do</h3>
+  <ul>
+    <li>trustmatch classifications are generated <b>for you</b>. we do not sell classifications. we do not expose them to other users without your explicit consent.</li>
+    <li>for organizational (b2b) deployments, every participant gives explicit per-subject consent before trustmatch runs on them. that consent is documented in the organizational contract and in the participant's own acceptance flow.</li>
+    <li>classifications are not medical advice, diagnosis, or therapy. they are a language tool. not a judgment.</li>
+  </ul>
+
+  <h2>04 · mempalace · opt-in journal memory</h2>
+  <h3>what it does</h3>
+  <p>
+    mempalace is an optional memory surface. if you turn it on, your journal entries + structured notes get indexed and made searchable. the point is continuity · you can ask "what did i say about this in february" and actually get an answer.
+  </p>
+  <h3>the opt-in rules</h3>
+  <ul>
+    <li><b>opt-in only.</b> mempalace is off by default. you must explicitly turn it on.</li>
+    <li><b>per-wing opt-out.</b> you can hide any specific wing (topic cluster) from retrieval without deleting it.</li>
+    <li><b>full purge.</b> one-click delete wipes the entire palace · vectors, drawer records, and source text · within 24 hours.</li>
+    <li><b>local retrieval only.</b> mempalace queries run on our droplet. we do not call out to a hosted vector service.</li>
+    <li><b>no third party sees the raw entries.</b> the claude-api call that answers a question sees only the specific passages needed to answer it, not the full palace.</li>
+  </ul>
+
+  <h2>05 · how to delete</h2>
+  <div class="callout">
+    <b>one-click delete:</b> in the dashboard, under <b>account → data → delete everything</b>.<br><br>
+    <b>by email:</b> send <a href="mailto:be@museshift.com">be@museshift.com</a> the subject line <b>delete my data</b>. we confirm within 48 hours and execute within 30 days.<br><br>
+    we retain only what law requires (e.g. billing records for 7 years) and tell you exactly what remained.
+  </div>
+
+  <h2>06 · how to export</h2>
+  <p>
+    ask for your data and you get it. machine-readable json, organized by type (sms, states, sessions, mempalace). we send it within 30 days. no form, no fee, no retention hoops.
+  </p>
+
+  <h2>07 · questions</h2>
+  <p>
+    if any of this is unclear, or if you want the specific retention schedule, vendor list, or legal basis for a particular processing activity, read the <a href="/privacy/">privacy policy</a> or email <a href="mailto:be@museshift.com">be@museshift.com</a>. we answer data questions the same way we answer field check-ins · in actual sentences, from a real person.
+  </p>
+</main>
+
+<footer class="legal-foot">
+  <a class="back" href="/">← back to muse_shift</a>
+  <div class="legal-siblings">
+    <a href="/privacy/">privacy</a>
+    <a href="/terms/">terms</a>
+    <a href="/accessibility/">accessibility</a>
+    <a href="/data-use/">data use</a>
+    <a href="/refund/">refund</a>
+  </div>
+  <div class="llc">
+    <b>muse_shift llc</b> · a massachusetts limited liability company · incorporated november 2025 · operated from boston · <b>be@museshift.com</b><br>
+    the signal stays with the source.
+  </div>
+</footer>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ the source owns the signal ▲</span>
+  <span>one-click delete · always</span>
+  <span class="pink">▼ no ads · no trackers · no sale ▼</span>
+  <span class="cool">felt · embodied · intelligence · living · data</span>
+  <span class="hot">▲ the body knew first ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const l = document.getElementById('liveTs'); if (l) l.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

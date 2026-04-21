@@ -1,0 +1,2261 @@
+<!doctype html>
+<html lang="en">
+<!--
+═══════════════════════════════════════════════════════════════════
+  muse_shift · governed build
+  ───────────────────────────────────────────────────────────────
+  each section anchored to a specific thinker / concept.
+  this is a reading environment, not a brochure.
+  ground: warm cream (anti-"black-dominant", per alexis doctrine).
+  voice: first-person, positioned (haraway, situated knowledge).
+  citations: exposed, not hidden (farocki, phantom images).
+  interaction: the page responds to you (victor, direct manipulation).
+  glitch: occasional, intentional (russell, glitch as refusal).
+  infrastructure: visible (mattern, code + care).
+  material: dense chrome, not delicate (koons, balloon-dog weight).
+  tone: tender + technical (july).
+  form: net-native, not CMS (lialina, nasty nets lineage).
+  ═════════════════════════════════════════════════════════════════
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · positioned</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Pixelify+Sans:wght@400;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* black ground · MUSESHIFT register, per worlds vocab */
+  --paper: #0a0908;
+  --paper-cool: #141114;
+  --ink: #f3ecdd;
+  --ink-soft: #d4cabf;
+  --ink-dim: #706558;
+
+  /* material accents */
+  --thermal-hot: #ff5a0a;
+  --thermal-cool: #0086ff;
+  --highlighter: #f8ff37;
+  --pink: #ff1e7a;
+  --violet: #7d3db6;
+  --slime: #1fc27f;
+  --deep-purple: #140425;
+
+  /* chrome · koons density, not delicate */
+  --chrome-hi: #d9d5d9;
+  --chrome-mid: #8c868c;
+  --chrome-lo: #3d383d;
+
+  /* fonts */
+  --mono: "Space Mono", "SF Mono", Menlo, monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", ui-sans-serif;
+  --crt: "VT323", "Space Mono", monospace;
+  --body: "Space Mono", "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.65; overflow-x: hidden; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+
+/* ─── filmic noise on paper ─────────────────────────────── */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");
+  mix-blend-mode: screen;
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.02) 2px 3px);
+}
+
+/* ─── positioning header ────────────────────────────────────
+   haraway: situated knowledge. the page announces where it stands
+   before it says anything else. ─────────────────────────────── */
+.position-bar {
+  border-bottom: 1px solid var(--ink);
+  padding: 14px 24px;
+  display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline;
+  font-family: var(--mono); font-size: 12px;
+  background: var(--paper-cool);
+}
+.position-bar .loc { font-weight: 700; letter-spacing: 0.05em; }
+.position-bar .meta { color: var(--ink-dim); }
+.position-bar .live { color: var(--thermal-hot); }
+.position-bar .live::before { content: '●'; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
+.position-bar .spacer { flex: 1; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* ─── hero: full-bleed video ──────────────────────────────
+   liquid morph MUSESHIFT video as the whole ground.
+   text overlay + masthead SVG + scattered stickers. ─────── */
+.hero {
+  position: relative;
+  min-height: min(620px, 78vh);
+  padding: 16px 24px 48px;
+  border-bottom: 1px solid var(--ink);
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.hero-bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+  filter: contrast(1.1) saturate(1.15) brightness(0.85);
+}
+.hero-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(10,9,8,0.25) 0%, rgba(10,9,8,0.7) 70%, rgba(10,9,8,0.95) 100%),
+    linear-gradient(180deg, rgba(10,9,8,0.55) 0%, transparent 30%, transparent 60%, rgba(10,9,8,0.9) 100%);
+}
+.hero-grid-overlay {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image:
+    linear-gradient(0deg, rgba(255,90,10,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,90,10,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mix-blend-mode: screen;
+}
+.hero-masthead {
+  position: relative; z-index: 3;
+  width: min(820px, 85vw); display: block;
+  filter: drop-shadow(0 0 24px rgba(255,90,10,0.35)) drop-shadow(4px 4px 0 var(--ink));
+  margin: 8px 0 auto;
+  opacity: 0.95;
+}
+.hero-content {
+  position: relative; z-index: 3;
+  max-width: 780px;
+  padding-top: 12px;
+}
+.hero-chips {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px;
+}
+.hero-chips .chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 5px 10px; border: 1px solid var(--highlighter); color: var(--highlighter);
+  background: rgba(10,9,8,0.7); backdrop-filter: blur(4px);
+}
+.sticker {
+  position: absolute; z-index: 5; pointer-events: none;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.5));
+  image-rendering: pixelated;
+}
+.sticker.chrome {
+  image-rendering: auto;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.4)) drop-shadow(0 0 18px rgba(255,90,10,0.18));
+}
+
+
+.chrome-text {
+  background: linear-gradient(180deg, #fff 0%, var(--chrome-hi) 35%, var(--chrome-mid) 50%, var(--chrome-lo) 55%, var(--chrome-mid) 65%, var(--chrome-hi) 85%, #fff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1px rgba(10,9,8,0.55);
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.4));
+}
+
+/* xerox grain overlay */
+.xerox { position: relative; }
+.xerox::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 320px 320px;
+  opacity: 0.09; mix-blend-mode: screen;
+  animation: grain 0.8s steps(2) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-1%,-1%); }
+  100% { transform: translate(1%,1%); }
+}
+.hero-content h1 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5.6vw, 82px);
+  line-height: 1.02; letter-spacing: -0.015em; color: var(--ink);
+  font-style: italic; max-width: 22ch; text-wrap: balance;
+  text-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+.hero-content h1 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0 12px; }
+.hero-content .hero-sub { margin-top: 22px; font-family: var(--mono); font-size: 13px; color: var(--ink); max-width: 62ch; line-height: 1.7; background: rgba(10,9,8,0.6); padding: 14px 16px; border-left: 3px solid var(--thermal-hot); backdrop-filter: blur(3px); }
+.hero-content .hero-sub b { color: var(--highlighter); font-weight: 700; }
+.positioned-block p.large, .foot h2, .services-header h2, .field-header h2, .glyphs-header h2, .governance-section .lead h2 { text-wrap: balance; }
+.hero-main h1 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--ink); color: var(--paper); padding: 0 12px;
+  letter-spacing: -0.01em; display: inline-block; transform: translateY(-4px);
+}
+.hero-main h1 .strike { position: relative; white-space: nowrap; }
+.hero-main h1 .strike::after {
+  content: ''; position: absolute; left: -2px; right: -2px; top: 55%;
+  height: 3px; background: var(--thermal-hot); transform: rotate(-1.2deg);
+}
+.hero-main h1 mark {
+  background: var(--highlighter); color: var(--deep-purple); font-style: normal;
+  padding: 0 6px; font-family: var(--display); font-size: 0.82em;
+  text-transform: uppercase; letter-spacing: -0.005em;
+}
+/* any highlighter-yellow background gets deep-purple text */
+.positioned-block p.large strong { color: var(--deep-purple); }
+.governance-section .lead p b { color: var(--deep-purple); }
+.glyph.lime .tag { color: var(--deep-purple); }
+.service .stamp { color: var(--deep-purple); border-color: var(--deep-purple); }
+
+.hero-sub {
+  margin-top: 22px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.01em;
+  color: var(--ink-soft); max-width: 54ch; line-height: 1.7;
+}
+.hero-sub b { font-weight: 700; color: var(--ink); }
+
+.hero-cards {
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ─── nameplate card: koons chrome density ─────────────────── */
+.hero-video-wrap {
+  position: relative; border: 2px solid var(--ink); background: #000;
+  box-shadow: 10px 10px 0 var(--thermal-hot);
+  aspect-ratio: 1 / 1; width: 100%; overflow: hidden;
+}
+.hero-video { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.05) saturate(1.05); }
+.hero-video-frame {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.5) 100%);
+}
+.hero-video-frame .mono-kicker {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--highlighter); background: rgba(0,0,0,0.7); padding: 4px 10px; align-self: flex-start;
+  border: 1px solid var(--highlighter);
+}
+.hero-video-frame .tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ink); background: rgba(0,0,0,0.7); padding: 4px 10px; align-self: flex-start;
+}
+.nameplate-card::before {
+  content: '▲'; position: absolute; top: 6px; right: 10px; color: var(--thermal-hot); font-size: 14px;
+}
+.nameplate-card .mono-kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--chrome-lo); margin-bottom: 8px;
+}
+.nameplate-card .name {
+  font-family: var(--display); font-size: 42px; text-transform: uppercase; line-height: 0.88;
+  letter-spacing: -0.025em; color: var(--ink);
+}
+.nameplate-card .name .us { color: var(--thermal-hot); }
+.nameplate-card .name .shift { font-family: var(--serif); font-style: italic; text-transform: none; font-size: 0.78em; }
+.nameplate-card .tag {
+  font-family: var(--mono); font-size: 11px; color: var(--ink); margin-top: 14px; letter-spacing: 0.02em;
+  border-top: 1px solid var(--ink); padding-top: 10px;
+}
+
+.cite-tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  background: var(--paper); border: 1px solid var(--ink); padding: 3px 7px;
+  display: inline-block; color: var(--ink-soft);
+}
+.cite-tag b { color: var(--ink); font-weight: 700; }
+
+/* ─── POSITIONED intro paragraph ────────────────────────────
+   haraway: the subject of knowledge is not a universal we.
+   miranda july: tender tech, speaks as a person. ─────────── */
+.positioned {
+  padding: 80px 24px 60px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+  position: relative; overflow: hidden;
+}
+.positioned .bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  z-index: 0; opacity: 0.35; filter: saturate(1.2);
+}
+.positioned::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255,90,10,0.2), transparent 55%),
+    linear-gradient(180deg, rgba(10,9,8,0.55) 0%, rgba(10,9,8,0.88) 100%);
+}
+.positioned .positioned-block {
+  max-width: 1400px; margin: 0 auto; position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start;
+}
+@media (max-width: 880px) { .positioned .positioned-block { grid-template-columns: 1fr; gap: 24px; } }
+
+.positioned-block .lede { grid-column: 1; }
+.positioned-block .pull {
+  grid-column: 2;
+  padding: 28px 26px 26px;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(248,255,55,0.12), transparent 60%),
+    rgba(10,9,8,0.72);
+  border: 1px solid var(--chrome-mid);
+  border-top: 3px solid var(--highlighter);
+  font-family: var(--mono);
+  position: relative;
+  box-shadow: 8px 8px 0 rgba(248,255,55,0.15);
+}
+.positioned-block .pull-stamp {
+  font-family: "Silkscreen", var(--mono); font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--highlighter); margin-bottom: 14px;
+}
+.positioned-block .pull-num {
+  font-family: var(--crt); font-size: clamp(72px, 9vw, 128px); line-height: 0.9;
+  color: var(--highlighter); letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 rgba(10,9,8,0.8);
+  margin-bottom: 18px;
+}
+.positioned-block .pull-caption {
+  font-family: var(--mono); font-size: 12px; line-height: 1.7;
+  color: var(--ink); margin-bottom: 20px;
+}
+.positioned-block .pull-caption b { color: var(--highlighter); background: var(--deep-purple); padding: 0 5px; font-weight: 700; }
+.positioned-block .pull-cta {
+  display: inline-block;
+  font-family: var(--display); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--deep-purple); background: var(--highlighter);
+  padding: 8px 14px; text-decoration: none; border: 2px solid #0a0908;
+  box-shadow: 3px 3px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+}
+.positioned-block .pull-cta:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); color: var(--deep-purple); }
+
+.positioned-block h2 {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px; display: inline-block; margin-bottom: 18px;
+}
+.positioned-block p.large {
+  font-family: var(--serif); font-size: clamp(24px, 3vw, 40px); line-height: 1.2; font-style: italic;
+  color: var(--ink); text-wrap: balance;
+}
+.positioned-block p.large strong { font-style: normal; font-family: var(--display); text-transform: uppercase; font-size: 0.78em; background: var(--highlighter); padding: 0 6px; color: var(--deep-purple); }
+.positioned-block p.body {
+  margin-top: 22px; font-family: var(--mono); font-size: 14px; line-height: 1.8; color: var(--ink);
+  text-wrap: pretty;
+}
+.positioned-block p.body b { color: var(--highlighter); background: var(--deep-purple); padding: 1px 5px; font-weight: 700; }
+
+.governance-rail {
+  border-left: 3px double var(--ink);
+  padding: 0 0 0 28px;
+}
+.governance-rail h3 {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--thermal-hot); margin-bottom: 18px;
+}
+.governance-rail ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.governance-rail li {
+  font-family: var(--mono); font-size: 12px; line-height: 1.5; padding-left: 18px; position: relative;
+}
+.governance-rail li::before {
+  content: '→'; position: absolute; left: 0; top: 0; color: var(--thermal-hot);
+}
+.governance-rail li b { color: var(--ink); letter-spacing: 0.01em; }
+.governance-rail li i { font-style: normal; color: var(--ink-soft); display: block; margin-top: 4px; font-size: 11px; }
+
+/* ─── WHO THIS IS FOR ───────────────────────────────────── */
+.positioned { position: relative; }
+.who-section {
+  padding: 90px 24px; border-bottom: 1px solid var(--chrome-mid);
+  position: relative; overflow: hidden;
+  background: var(--paper);
+}
+.who-section .bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  z-index: 0; opacity: 0.28; filter: saturate(1.15) hue-rotate(-15deg);
+}
+.who-section::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(255,30,122,0.22), transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(0,134,255,0.15), transparent 55%),
+    linear-gradient(180deg, rgba(10,9,8,0.55) 0%, rgba(10,9,8,0.9) 100%);
+}
+.who-section .who-inner { position: relative; z-index: 2; }
+.who-section > .who-inner { position: relative; z-index: 2; }
+.frag-section { position: relative; }
+.foot { position: relative; }
+
+/* ─── YOU ARE ALREADY AN ARTIST ──────────────────────────
+   her manifesto + chrome objects with RGB-split glitch. */
+
+/* ─── ROLL CALL · all the creators ─────────────────────── */
+.roll-call {
+  padding: 90px 24px 110px;
+  border-bottom: 1px solid var(--chrome-mid);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(20,17,20,0.82) 0%, rgba(10,9,8,0.94) 100%),
+    url("../muse-assets/glitched/logo-vaporwave-01.png") center/cover no-repeat;
+  background-attachment: local, fixed;
+}
+.roll-call::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,30,122,0.02) 2px 3px);
+}
+.roll-call > .rc-inner { position: relative; z-index: 2; }
+.rc-inner { max-width: 1280px; margin: 0 auto; }
+.rc-header { margin-bottom: 44px; max-width: 900px; }
+.rc-header .kicker {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--pink); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 10px;
+}
+.rc-header h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.04;
+  max-width: 22ch; color: var(--ink); text-wrap: balance; margin-bottom: 14px;
+}
+.rc-header h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 12px;
+}
+.rc-note { font-family: var(--mono); font-size: 12px; line-height: 1.75; color: var(--ink-soft); max-width: 62ch; }
+.rc-note b { color: var(--highlighter); background: var(--deep-purple); padding: 0 4px; }
+.rc-note i { color: var(--thermal-hot); font-style: italic; }
+.ac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.ac-card {
+  border: 1.5px solid #0a0908;
+  background: var(--ink);
+  color: #0a0908;
+  padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.12s, box-shadow 0.12s;
+  box-shadow: 4px 4px 0 var(--thermal-hot);
+}
+.ac-card:nth-child(3n) { box-shadow: 4px 4px 0 var(--pink); }
+.ac-card:nth-child(3n+1) { box-shadow: 4px 4px 0 var(--highlighter); }
+.ac-card:nth-child(4n+2) { box-shadow: 4px 4px 0 var(--thermal-cool); }
+.ac-card:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--thermal-hot); }
+.ac-head { display: flex; gap: 10px; align-items: baseline; border-bottom: 1.5px solid #0a0908; padding-bottom: 10px; margin-bottom: 4px; }
+.ac-emoji { font-size: 22px; line-height: 1; }
+.ac-title { font-family: var(--display); font-size: 14px; text-transform: uppercase; letter-spacing: 0.02em; color: #0a0908; flex: 1; line-height: 1.15; }
+.ac-count { font-family: var(--crt); font-size: 20px; color: var(--deep-purple); background: var(--highlighter); padding: 0 6px; }
+.ac-items { display: flex; flex-direction: column; gap: 8px; }
+.ac-item { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: baseline; padding: 2px 0; border-bottom: 1px dashed rgba(10,9,8,0.15); }
+.ac-item:last-child { border-bottom: none; }
+.ac-e { font-size: 13px; line-height: 1; }
+.ac-n { grid-column: 2; font-family: var(--mono); font-size: 12px; color: #0a0908; font-weight: 700; }
+.ac-sub { grid-column: 2; font-family: var(--mono); font-size: 10px; color: #4a3f42; line-height: 1.55; letter-spacing: 0.02em; }
+
+.artist-section {
+  position: relative; padding: 120px 24px 130px; overflow: hidden;
+  background: #000; border-bottom: 1px solid var(--chrome-mid);
+  min-height: 80vh;
+}
+.artist-bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+  filter: contrast(1.1) saturate(0.9) brightness(0.4);
+}
+/* black transparent scrim over video for legibility */
+.artist-section::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.88) 100%),
+    linear-gradient(180deg, rgba(10,9,8,0.6) 0%, rgba(10,9,8,0.78) 100%);
+}
+.artist-section::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    url("../muse-assets/glitched/m-datamosh-01.png") center/contain no-repeat,
+    url("../muse-assets/glitched/cinder-chromatic-01.png") center/cover no-repeat;
+  mix-blend-mode: screen; opacity: 0.28;
+}
+
+/* ─── artist ticker · continuous horizontal scroll ─── */
+.artist-ticker {
+  position: relative; z-index: 3;
+  margin-top: 50px;
+  overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  padding: 22px 0;
+  border-top: 2px solid var(--highlighter);
+  border-bottom: 2px solid var(--highlighter);
+  background: rgba(248,255,55,0.06);
+}
+.artist-ticker-track {
+  display: inline-flex; white-space: nowrap;
+  animation: ticker-scroll 90s linear infinite;
+  font-family: "Silkscreen", "Archivo Black", sans-serif;
+  font-size: clamp(18px, 2.2vw, 30px); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink);
+}
+.artist-ticker-track span { padding: 0 18px; }
+.artist-ticker-track span.hot { color: var(--thermal-hot); }
+.artist-ticker-track span.pink { color: var(--pink); }
+.artist-ticker-track span.lime { color: var(--highlighter); }
+.artist-ticker-track span.cool { color: var(--thermal-cool); }
+.artist-ticker-track span.slime { color: var(--slime); }
+.artist-ticker-track span.dot { color: var(--highlighter); padding: 0 8px; }
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.artist-ticker:hover .artist-ticker-track { animation-play-state: paused; }
+.artist-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 15%, rgba(0,0,0,0.7) 85%),
+    linear-gradient(180deg, rgba(10,9,8,0.55) 0%, transparent 18%, transparent 82%, rgba(10,9,8,0.92));
+}
+.cupcake-anchor {
+  position: absolute; z-index: 3; pointer-events: none;
+  mix-blend-mode: screen; opacity: 0.5;
+  filter: drop-shadow(0 0 24px rgba(255,90,10,0.35));
+}
+.cup-tl { top: 4%; left: -5%; width: min(380px, 33vw); transform: rotate(-6deg); }
+.cup-br { bottom: 3%; right: -4%; width: min(340px, 30vw); transform: rotate(4deg); }
+.cup-ml { top: 42%; right: 58%; width: min(200px, 18vw); transform: rotate(-12deg); opacity: 0.3; }
+.artist-inner { position: relative; z-index: 4; max-width: 1000px; margin: 0 auto; }
+.artist-header { margin-bottom: 46px; }
+.artist-header .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 12px;
+}
+.artist-header h2 {
+  font-family: var(--display); font-size: clamp(48px, 7vw, 112px); line-height: 0.9; text-transform: uppercase;
+  letter-spacing: -0.025em; color: var(--ink); max-width: 18ch; text-wrap: balance;
+}
+.artist-header h2 em {
+  font-style: normal; background: var(--highlighter); color: var(--deep-purple); padding: 0 12px;
+  text-shadow: 4px 0 rgba(255,30,122,0.5), -4px 0 rgba(76,255,234,0.5);
+}
+
+.artist-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: center; }
+@media (max-width: 900px) { .artist-grid { grid-template-columns: 1fr; } }
+
+.artist-lead { display: flex; flex-direction: column; gap: 32px; }
+.artist-open { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.15; color: var(--ink); text-wrap: balance; }
+.artist-open b { font-style: normal; font-family: var(--display); text-transform: uppercase; color: var(--thermal-hot); letter-spacing: -0.01em; font-size: 0.92em; }
+.artist-roll { font-family: var(--display); font-size: clamp(18px, 2.2vw, 28px); line-height: 1.3; letter-spacing: -0.01em; color: var(--highlighter); text-transform: uppercase; padding: 18px 22px; border-top: 2px solid var(--highlighter); border-bottom: 2px solid var(--highlighter); text-wrap: balance; background: rgba(20,4,37,0.5); backdrop-filter: blur(4px); }
+.artist-carry { font-family: var(--mono); font-size: clamp(16px, 1.8vw, 20px); line-height: 1.6; color: var(--ink); }
+.artist-carry b { color: var(--thermal-hot); font-family: var(--display); text-transform: uppercase; font-size: 0.92em; font-weight: 400; }
+.artist-close { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; color: var(--ink-soft); text-wrap: balance; border-left: 2px solid var(--pink); padding-left: 18px; }
+
+/* chrome glitch stack · RGB split + scanline + jitter */
+.artist-chrome-stack {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  align-self: stretch;
+}
+.chrome-glitch {
+  position: relative; aspect-ratio: 1;
+  border: 1px solid var(--chrome-mid);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.3), #000);
+  overflow: hidden;
+}
+.chrome-glitch img {
+  width: 100%; height: 100%; object-fit: contain;
+  display: block;
+  filter: drop-shadow(2px 0 rgba(255,30,122,0.7)) drop-shadow(-2px 0 rgba(76,255,234,0.7));
+  animation: chromeJitter 4s steps(12) infinite;
+  mix-blend-mode: screen;
+}
+.chrome-glitch.alt img { animation-duration: 5.5s; animation-direction: reverse; }
+.chrome-glitch::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.04) 2px 3px);
+  mix-blend-mode: screen;
+}
+.chrome-glitch::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, transparent 45%, rgba(255,90,10,0.12) 48%, transparent 52%, transparent 100%);
+  animation: chromeScan 3s linear infinite;
+  mix-blend-mode: screen;
+}
+.chrome-glitch:hover img { animation-duration: 0.4s; filter: drop-shadow(6px 0 rgba(255,30,122,0.95)) drop-shadow(-6px 0 rgba(76,255,234,0.95)) saturate(1.4); }
+@keyframes chromeJitter {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-1px, 1px); filter: drop-shadow(3px 0 rgba(255,30,122,0.8)) drop-shadow(-3px 0 rgba(76,255,234,0.8)); }
+  20% { transform: translate(1px, -1px); }
+  30% { transform: translate(-2px, 0); filter: drop-shadow(5px 0 rgba(248,255,55,0.7)) drop-shadow(-3px 0 rgba(255,30,122,0.7)); }
+  40% { transform: translate(0, 1px); }
+  50% { transform: translate(1px, 0); filter: drop-shadow(2px 0 rgba(0,134,255,0.8)) drop-shadow(-4px 0 rgba(255,90,10,0.8)); }
+  60% { transform: translate(-1px, -1px); }
+  70% { transform: translate(0, 0); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes chromeScan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ─── MOSHED BG for fracture section ─────────────────────── */
+.frag-moshed-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+  opacity: 0.28; mix-blend-mode: screen;
+  pointer-events: none;
+}
+.frag-section > .frag-inner { position: relative; z-index: 2; }
+.frag-section::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(10,9,8,0.85) 100%);
+}
+.who-inner { max-width: 1280px; margin: 0 auto; }
+.who-section .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--pink); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 6px;
+}
+.who-section h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(36px, 5.2vw, 72px); line-height: 0.98;
+  max-width: 18ch; margin-bottom: 36px; text-wrap: balance;
+}
+.who-section h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--pink); color: var(--ink); padding: 0 10px;
+}
+.who-grid { display: flex; flex-direction: column; gap: 40px; }
+.who-left { display: flex; flex-direction: column; gap: 18px; max-width: 90ch; }
+.who-lead {
+  font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.35;
+  color: var(--ink); text-wrap: balance;
+}
+.who-lead b { font-style: normal; font-family: var(--display); font-size: 0.78em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 1px 7px; letter-spacing: 0.01em; vertical-align: 0.03em; }
+.who-supp { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+.who-supp b { color: var(--ink); background: var(--paper-cool); padding: 0 3px; }
+.who-caption { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+
+.feed-the-ghost {
+  border: 1px solid var(--thermal-hot); padding: 28px 26px 24px; position: relative;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255,90,10,0.12), transparent 60%),
+    linear-gradient(180deg, rgba(255,90,10,0.04), rgba(20,4,37,0.18));
+  box-shadow: 8px 8px 0 var(--thermal-hot);
+  overflow: hidden;
+}
+.ftg-more {
+  display: inline-block; margin-top: 18px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--highlighter); text-decoration: none;
+  border-top: 1px solid var(--chrome-mid); padding-top: 14px; width: 100%;
+}
+.ftg-more:hover { color: var(--pink); }
+.feed-the-ghost::before {
+  content: ''; position: absolute; top: -1px; left: -1px; right: -1px; height: 4px;
+  background: var(--thermal-hot);
+}
+/* decorative dashed box · heart-code mono-mirror echo */
+.feed-the-ghost::after {
+  content: 'T x · MANIFESTO · PROLOGUE';
+  position: absolute; top: 18px; right: 20px;
+  font-family: "Silkscreen", "VT323", monospace; font-weight: 700;
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--highlighter); opacity: 0.8;
+  border: 1px dashed currentColor; padding: 4px 8px;
+  transform: rotate(2deg);
+}
+.ftg-kicker {
+  font-family: "Silkscreen", var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--thermal-hot); margin-bottom: 22px;
+}
+.ftg-kicker i {
+  color: var(--highlighter); font-style: normal;
+  font-family: "Silkscreen", var(--mono); background: var(--deep-purple); padding: 2px 6px;
+}
+/* big zine headline · not italic · pixel-block look */
+.ftg-head {
+  font-family: var(--display); text-transform: uppercase;
+  font-size: clamp(26px, 4vw, 48px); line-height: 0.95; letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 24px;
+}
+.ftg-head strong {
+  font-family: "Silkscreen", var(--display);
+  color: var(--paper); background: var(--thermal-hot); padding: 0 8px;
+  display: inline-block; transform: translateY(-2px);
+}
+.ftg-head br + strong { transform: translateY(-2px) rotate(-1deg); }
+/* body · space mono, mixed highlights, no italic */
+.ftg-body {
+  font-family: var(--mono); font-size: 13px; line-height: 1.8;
+  color: var(--ink); font-style: normal;
+}
+.ftg-body b {
+  color: var(--deep-purple); font-style: normal; font-family: "Silkscreen", var(--display);
+  font-size: 0.92em; text-transform: uppercase;
+  background: var(--highlighter); padding: 2px 7px; letter-spacing: 0.04em;
+  display: inline-block; margin: 2px 0; box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+.ftg-body em {
+  font-style: normal; color: var(--pink); background: var(--deep-purple);
+  font-family: "VT323", var(--mono); font-size: 1.1em; padding: 0 6px;
+}
+.ftg-body .phrase {
+  display: block; margin-bottom: 10px; padding-left: 12px;
+  border-left: 2px solid var(--thermal-hot);
+}
+
+@media (max-width: 820px) {
+  .who-grid { grid-template-columns: 1fr; gap: 28px; }
+  .who-left { position: static; top: auto; }
+  .feed-the-ghost { padding: 22px 18px; box-shadow: 5px 5px 0 var(--thermal-hot); }
+  .ftg-body .phrase { padding-left: 10px; margin-bottom: 8px; }
+}
+
+/* ─── FRAGMENTATION ───────────────────────────────────────── */
+.frag-section { padding: 90px 24px; border-bottom: 1px solid var(--chrome-mid); background: linear-gradient(180deg, var(--paper-cool), var(--paper)); }
+.frag-inner { max-width: 1280px; margin: 0 auto; }
+.frag-section .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 6px;
+}
+.frag-section h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(30px, 4vw, 54px); line-height: 1.1;
+  max-width: 32ch; margin-bottom: 36px; text-wrap: balance; color: var(--ink);
+}
+.frag-section h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  color: var(--thermal-hot); letter-spacing: -0.02em;
+}
+.frag-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid); margin-bottom: 32px; }
+.frag-item {
+  display: flex; flex-direction: column; gap: 10px; padding: 26px 22px;
+  background: var(--paper);
+  transition: background 0.15s;
+}
+.frag-item:hover { background: var(--paper-cool); }
+.frag-num {
+  font-family: var(--display); font-size: 40px; line-height: 0.85; letter-spacing: -0.02em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--thermal-hot);
+}
+.frag-name {
+  font-family: var(--mono); font-size: 13px; color: var(--ink); letter-spacing: 0.02em; line-height: 1.4;
+  text-transform: lowercase;
+}
+.frag-resolution {
+  font-family: var(--mono); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.6;
+  color: var(--ink-soft); max-width: 68ch; text-wrap: balance; letter-spacing: 0.01em;
+}
+.frag-resolution b { color: var(--ink); background: var(--highlighter); color: var(--deep-purple); padding: 0 5px; font-style: normal; }
+
+/* ─── FIELD DIAGNOSTIC ────────────────────────────────────
+   victor: direct manipulation. the reader feels the system respond.
+   mattern: infrastructure visible. we name the actual tech. ── */
+.field-section {
+  padding: 90px 24px;
+  border-bottom: 1px solid var(--ink);
+  background: linear-gradient(to bottom, var(--paper), var(--paper-cool));
+}
+.field-inner { max-width: 1280px; margin: 0 auto; }
+.field-header {
+  display: flex; gap: 28px; flex-wrap: wrap; align-items: baseline; margin-bottom: 30px;
+}
+.field-header h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(34px, 4.6vw, 64px); line-height: 1;
+  color: var(--ink);
+}
+.field-header h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase; font-size: 0.62em;
+  background: var(--ink); color: var(--paper); padding: 2px 10px;
+}
+.field-header .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px; align-self: flex-start;
+}
+
+.field-panel {
+  border: 2px solid var(--ink);
+  background: #0e0b0c;
+  box-shadow: 10px 10px 0 var(--thermal-hot);
+  overflow: hidden; position: relative;
+}
+.field-panel-header {
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #1f1a1c, #0e0b0c);
+  color: var(--ink); border-bottom: 1px solid var(--chrome-mid);
+  display: flex; gap: 14px; align-items: center;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.field-panel-header .led { width: 9px; height: 9px; border-radius: 50%; background: var(--slime); box-shadow: 0 0 8px var(--slime); animation: blink 1.4s steps(1) infinite; }
+.field-panel-header .sp { flex: 1; }
+.field-panel-header .ts { color: var(--chrome-mid); }
+
+.field-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 1px; background: var(--chrome-mid); }
+.field-grid > div { background: #0e0b0c; padding: 22px 20px; }
+
+.field-readout h3 {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em;
+  color: var(--thermal-hot); margin-bottom: 14px;
+}
+.field-readout .big {
+  font-family: var(--crt); font-size: 64px; line-height: 0.9;
+  color: var(--ink); letter-spacing: 0.01em;
+}
+.field-readout .big em { color: var(--thermal-hot); font-style: normal; }
+.field-readout .small {
+  font-family: var(--crt); font-size: 22px; color: var(--thermal-cool); margin-top: 6px;
+}
+.field-readout .label {
+  font-family: var(--mono); font-size: 10px; color: var(--ink-soft); margin-top: 16px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.state-chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+.state-chips .chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 4px 8px; border: 1px solid var(--chrome-mid); color: var(--ink-soft); border-radius: 2px;
+  display: inline-flex; gap: 4px; align-items: center; cursor: help;
+}
+.state-chips .chip .g { font-family: var(--serif); font-size: 14px; line-height: 1; color: var(--thermal-cool); }
+.state-chips .chip.on { border-color: var(--thermal-hot); color: var(--ink); background: rgba(255,90,10,0.08); }
+.state-chips .chip.on .g { color: var(--thermal-hot); }
+
+.field-waves {
+  height: 140px; display: flex; align-items: flex-end; gap: 2px;
+  background: repeating-linear-gradient(0deg, transparent 0 19px, rgba(243,236,221,0.06) 19px 20px);
+  border-left: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid); padding: 6px;
+  margin-top: 8px;
+}
+.field-waves .bar { flex: 1; background: var(--thermal-cool); min-width: 3px; }
+.field-waves .bar.hot { background: var(--thermal-hot); }
+.field-waves .bar.slime { background: var(--slime); }
+
+.field-table { font-family: var(--mono); font-size: 12px; }
+.field-table .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--ink-dim); }
+.field-table .row:last-child { border-bottom: none; }
+.field-table .k { color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; font-size: 10px; }
+.field-table .v { color: var(--thermal-hot); }
+.field-table .v.green { color: var(--slime); }
+.field-table .v.cool { color: var(--thermal-cool); }
+
+.field-caption {
+  margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.6;
+  max-width: 64ch;
+}
+.field-caption b { color: var(--ink); }
+
+/* classification-dimensions tag grid */
+.dims-block {
+  margin-top: 30px; padding: 24px;
+  background: rgba(10,9,8,0.55); border: 1px solid var(--chrome-mid);
+  border-left: 3px solid var(--highlighter);
+}
+.dims-head {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+  padding-bottom: 14px; border-bottom: 1px dashed var(--chrome-mid);
+}
+.dims-kicker {
+  font-family: "Silkscreen", var(--mono); font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--highlighter);
+}
+.dims-cta {
+  font-family: var(--display); font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--paper); background: var(--thermal-hot);
+  padding: 8px 14px; text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.dims-cta:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); color: var(--paper); }
+.dims-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px;
+}
+.dim {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink); background: rgba(243,236,221,0.06);
+  padding: 7px 10px; border: 1px solid var(--chrome-lo);
+  transition: border-color 0.1s, color 0.1s, background 0.1s;
+}
+.dim:hover { border-color: var(--thermal-hot); color: var(--thermal-hot); background: rgba(255,90,10,0.08); }
+
+.field-input {
+  margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.field-input input {
+  flex: 1; min-width: 280px; font-family: var(--mono); font-size: 13px; padding: 10px 14px;
+  background: #0e0b0c; color: var(--ink); border: 2px solid var(--chrome-mid);
+}
+.field-input input:focus { outline: none; border-color: var(--thermal-hot); }
+.field-input button {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 18px; background: var(--ink); color: var(--paper); border: 2px solid var(--ink); cursor: pointer;
+}
+.field-input button:hover { background: var(--thermal-hot); border-color: var(--thermal-hot); }
+
+/* ─── SERVICES · each positioned by a WHY not a WHAT ────────
+   cory arcangel surfware: the offering is the aesthetic position.
+   miranda july: each product has a person behind it. ──────── */
+.services-section {
+  padding: 90px 24px;
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.85) 0%, rgba(10,9,8,0.95) 100%),
+    url("../muse-assets/glitched/cinder-pixelsort-01.png") center/cover no-repeat;
+  background-attachment: local, fixed;
+}
+.services-section::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.015) 2px 3px);
+}
+.services-section > .services-inner { position: relative; z-index: 2; }
+.services-inner { max-width: 1280px; margin: 0 auto; }
+.services-header {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.services-header .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block;
+}
+.services-header h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(34px, 4.8vw, 64px); line-height: 1;
+  margin-top: 6px; max-width: 22ch;
+}
+.services-header h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--ink); color: var(--paper); padding: 0 10px;
+}
+.services-header .cite { font-family: var(--mono); font-size: 11px; max-width: 38ch; color: var(--ink-soft); line-height: 1.7; }
+.services-header .cite b { color: var(--ink); }
+
+/* ─── four doors (compact services · replaces 14-card buffet) ── */
+.door-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 820px) { .door-grid { grid-template-columns: 1fr; } }
+.door {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 28px 28px 24px; border: 1.5px solid var(--chrome-mid);
+  background: linear-gradient(180deg, #141114 0%, #0a0908 100%);
+  color: var(--ink); text-decoration: none; position: relative; overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.door::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--thermal-hot);
+}
+.door-creative::before { background: var(--pink); }
+.door-tech::before { background: var(--thermal-cool); }
+.door-org::before { background: var(--slime); }
+.door:hover { transform: translate(-3px, -3px); border-color: var(--ink); box-shadow: 6px 6px 0 var(--thermal-hot); }
+.door-creative:hover { box-shadow: 6px 6px 0 var(--pink); }
+.door-tech:hover { box-shadow: 6px 6px 0 var(--thermal-cool); }
+.door-org:hover { box-shadow: 6px 6px 0 var(--slime); }
+.door-num {
+  font-family: var(--display); font-size: 40px; line-height: 0.85; letter-spacing: -0.02em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--thermal-hot);
+}
+.door-creative .door-num { -webkit-text-stroke-color: var(--pink); }
+.door-tech .door-num { -webkit-text-stroke-color: var(--thermal-cool); }
+.door-org .door-num { -webkit-text-stroke-color: var(--slime); }
+.door-kind {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.door h3 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.05;
+  color: var(--ink); text-wrap: balance;
+}
+.door-lead { font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--ink); }
+.door-lead-items { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--chrome-mid); }
+.door-item {
+  font-family: var(--mono); font-size: 11px; color: var(--ink); display: flex; gap: 10px; align-items: baseline;
+  letter-spacing: 0.02em; padding: 2px 0;
+}
+.door-item-price {
+  font-family: var(--crt); font-size: 16px; color: var(--highlighter);
+  min-width: 64px; letter-spacing: 0.02em;
+}
+.door-more {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--thermal-hot); margin-top: auto;
+}
+.door-footer {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-soft); text-align: center;
+  margin-top: 30px; letter-spacing: 0.02em;
+}
+
+/* ─── free download + email list ─── */
+.signal-in {
+  position: relative; overflow: hidden;
+  padding: 80px 24px;
+  background: var(--paper);
+  border-top: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid);
+}
+.signal-in .bg-still {
+  position: absolute; inset: 0; z-index: 0; object-fit: cover; width: 100%; height: 100%;
+  opacity: 0.22; filter: saturate(1.4);
+}
+.signal-in::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(255,30,122,0.2), transparent 50%),
+    radial-gradient(ellipse at 90% 50%, rgba(248,255,55,0.14), transparent 50%),
+    linear-gradient(180deg, rgba(10,9,8,0.55) 0%, rgba(10,9,8,0.88) 100%);
+}
+.signal-in-inner {
+  max-width: 1280px; margin: 0 auto; position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center;
+}
+@media (max-width: 880px) { .signal-in-inner { grid-template-columns: 1fr; gap: 36px; } }
+
+.signal-in .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--pink); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 18px;
+}
+.signal-in h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(38px, 5.4vw, 72px);
+  line-height: 0.95; color: var(--ink); margin-bottom: 16px; text-wrap: balance;
+}
+.signal-in h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 10px;
+}
+.signal-in .lead {
+  font-family: var(--mono); font-size: 14px; color: var(--ink-soft); line-height: 1.75;
+  max-width: 48ch; margin-bottom: 22px;
+}
+.signal-in .download-preview {
+  display: flex; gap: 18px; align-items: center;
+  background: rgba(10,9,8,0.6); border: 1px solid var(--chrome-mid);
+  padding: 16px 18px; max-width: 440px;
+  font-family: var(--mono); font-size: 12px; color: var(--ink);
+}
+.signal-in .download-preview .ico {
+  font-family: var(--crt); font-size: 26px; color: var(--highlighter); line-height: 1;
+}
+.signal-in .download-preview b { color: var(--highlighter); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.signal-in-form {
+  background: rgba(10,9,8,0.72); border: 1px solid var(--chrome-mid);
+  padding: 24px; backdrop-filter: blur(4px);
+}
+.signal-in-form .form-k {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 10px;
+}
+.signal-in-form input[type="email"] {
+  width: 100%; background: #0a0908; color: var(--ink); border: 1px solid var(--chrome-mid);
+  padding: 14px 14px; font-family: var(--mono); font-size: 14px; margin-bottom: 10px;
+}
+.signal-in-form input:focus { outline: none; border-color: var(--pink); }
+.signal-in-form button {
+  width: 100%; background: var(--pink); color: var(--ink); border: none;
+  padding: 14px 16px; font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink); transition: transform 0.12s, box-shadow 0.12s;
+}
+.signal-in-form button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.signal-in-form button:disabled { opacity: 0.5; cursor: wait; }
+.signal-in-form .note {
+  font-family: var(--mono); font-size: 10px; color: var(--ink-dim);
+  margin-top: 10px; letter-spacing: 0.04em; line-height: 1.6;
+}
+.signal-in-form .success {
+  display: none; padding: 18px; border-left: 3px solid var(--slime);
+  background: rgba(31,194,127,0.12); color: var(--ink);
+  font-family: var(--mono); font-size: 13px; line-height: 1.7;
+}
+.signal-in-form .success.show { display: block; }
+.signal-in-form .success a {
+  display: inline-block; margin-top: 10px;
+  background: var(--slime); color: #0a0908; padding: 10px 16px;
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.14em; text-decoration: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.signal-in-form .err {
+  display: none; padding: 10px 12px; margin-top: 10px;
+  border-left: 3px solid var(--thermal-hot); background: rgba(255,90,10,0.14);
+  font-family: var(--mono); font-size: 11px; color: var(--ink);
+}
+.signal-in-form .err.show { display: block; }
+
+/* ─── building in public strip (maddie / open-source) ─── */
+.oss-strip {
+  background: #0a0908; color: var(--ink);
+  border-top: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid);
+  padding: 48px 24px; position: relative; overflow: hidden;
+}
+.oss-strip::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 15% 50%, rgba(245,200,124,0.08), transparent 70%);
+  pointer-events: none;
+}
+.oss-inner {
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
+}
+.oss-cookie {
+  width: 96px; height: 96px;
+  background: url('/museshift-preview/governed/assets/maddie.png') center/contain no-repeat;
+  filter: drop-shadow(0 0 12px rgba(245,200,124,0.3));
+  animation: oss-float 4s ease-in-out infinite;
+}
+@keyframes oss-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+.oss-copy { display: flex; flex-direction: column; gap: 6px; }
+.oss-kicker {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: #f5c87c;
+}
+.oss-copy h3 {
+  font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.15;
+  color: var(--ink); margin: 0;
+}
+.oss-copy h3 em { color: #f5c87c; font-style: italic; }
+.oss-copy p {
+  font-family: var(--mono); font-size: 13px; color: var(--ink-soft); max-width: 60ch; margin: 0;
+}
+.oss-cta {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  background: #f5c87c; color: #0a0908; padding: 14px 20px; border: 2px solid #0a0908;
+  box-shadow: 4px 4px 0 var(--ink); text-decoration: none; white-space: nowrap;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.oss-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+@media (max-width: 720px) {
+  .oss-inner { grid-template-columns: auto 1fr; gap: 18px; }
+  .oss-cta { grid-column: 1 / -1; text-align: center; }
+  .oss-copy h3 { font-size: 22px; }
+}
+.door-footer a { color: var(--thermal-cool); }
+
+.domain-group { margin-bottom: 50px; }
+.domain-group h3 {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em;
+  color: var(--ink-soft); border-bottom: 1px solid var(--ink); padding-bottom: 6px;
+  margin-bottom: 18px; display: flex; gap: 12px; align-items: baseline;
+}
+.domain-group h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--thermal-hot); }
+.domain-group.creative h3 .dot { background: var(--pink); }
+.domain-group.tech h3 .dot { background: var(--thermal-cool); }
+.domain-group.org h3 .dot { background: var(--slime); }
+.domain-group h3 em { margin-left: auto; color: var(--ink-dim); font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: 0.04em; text-transform: none; }
+
+.service-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.service {
+  background: linear-gradient(180deg, #141114, #0a0908); border: 1px solid var(--chrome-mid); padding: 18px;
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+}
+.service::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--thermal-hot);
+}
+.service .stamp {
+  position: absolute; top: 14px; right: 14px;
+  font-family: var(--crt); font-size: 20px; line-height: 1; color: #0a0908;
+  background: var(--highlighter); padding: 2px 8px; border: 2px solid #0a0908;
+}
+.service h4 {
+  font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.1;
+  color: var(--ink); max-width: 12ch;
+}
+.service .kind {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--thermal-hot);
+}
+.service .why {
+  font-size: 14px; line-height: 1.55; color: var(--ink);
+}
+.service .why b { background: var(--thermal-hot); color: #0a0908; padding: 0 3px; }
+.service .meta {
+  margin-top: auto; font-family: var(--mono); font-size: 10px; color: var(--ink-dim);
+  letter-spacing: 0.06em; padding-top: 8px; border-top: 1px dashed var(--chrome-mid);
+}
+
+/* ─── DOCTRINE / 8 GLYPHS ──────────────────────────────────
+   hooks: teaching to transgress. instruction without condescension.
+   lorde: the master's tools · so we name our own. ───────── */
+.glyphs-section {
+  padding: 90px 24px; color: var(--paper); border-bottom: 8px solid var(--thermal-hot);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(243,236,221,0.92), rgba(243,236,221,0.96)),
+    url("../muse-assets/glitched/cinder-bleed-01.png") center/cover no-repeat;
+}
+.glyphs-section .kicker { color: var(--deep-purple) !important; border-top-color: var(--deep-purple) !important; }
+.glyphs-section .cite { color: var(--paper) !important; }
+.glyphs-section .cite b { color: var(--deep-purple); background: var(--highlighter); padding: 0 4px; }
+.glyphs-section h2 { color: var(--paper); }
+.glyphs-section h2 em { background: var(--paper); color: var(--highlighter); }
+.glyphs-section::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.025) 2px 3px);
+}
+.glyphs-inner { max-width: 1280px; margin: 0 auto; position: relative; }
+.glyphs-header { margin-bottom: 38px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+.glyphs-header .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--highlighter); border-top: 2px solid currentColor; padding-top: 10px;
+}
+.glyphs-header h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(34px, 4.8vw, 64px); line-height: 1; max-width: 18ch;
+}
+.glyphs-header h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 10px;
+}
+.glyphs-header .cite { font-family: var(--mono); font-size: 11px; max-width: 38ch; color: var(--chrome-hi); line-height: 1.7; }
+.glyphs-header .cite b { color: var(--paper); }
+
+.glyph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; background: var(--chrome-mid); }
+.glyph-grid > .glyph { background: #0a0908; padding: 22px 20px; min-height: 200px; display: flex; flex-direction: column; }
+/* desktop · details elements always open, no pointer / no arrow */
+.glyph-grid > details.glyph { padding: 0; min-height: 200px; }
+.glyph-grid > details.glyph > summary { list-style: none; padding: 22px 20px 6px; cursor: default; display: flex; flex-direction: column; }
+.glyph-grid > details.glyph > summary::-webkit-details-marker { display: none; }
+.glyph-grid > details.glyph > .g-body { padding: 0 20px 22px; display: flex; flex-direction: column; flex: 1; }
+.glyph-grid > details.glyph > summary .g-arrow { display: none; }
+.glyph-grid > details.glyph[open] { /* keep open on desktop · same look */ }
+.glyph .num {
+  font-family: var(--display); font-size: 72px; line-height: 0.8; letter-spacing: -0.03em;
+  margin-bottom: 4px; -webkit-text-stroke: 1px rgba(255,255,255,0.08);
+}
+.glyph.hot .num { color: var(--thermal-hot); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.cool .num { color: var(--thermal-cool); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.lime .num { color: var(--highlighter); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.pink .num { color: var(--pink); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.slime .num { color: var(--slime); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.violet .num { color: var(--violet); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.butter .num { color: #f5c87c; text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph.chrome .num { color: var(--chrome-hi); text-shadow: 3px 3px 0 var(--deep-purple); }
+.glyph h4 {
+  font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.15; color: var(--ink); margin-bottom: 10px;
+}
+.glyph p { font-family: var(--mono); font-size: 11px; line-height: 1.55; color: var(--ink-soft); }
+.glyph .tag {
+  margin-top: auto; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em;
+  align-self: flex-start; padding: 2px 8px; background: var(--ink); color: #0a0908;
+}
+.glyph.hot .tag { background: var(--thermal-hot); color: var(--ink); }
+.glyph.cool .tag { background: var(--thermal-cool); color: var(--ink); }
+.glyph.lime .tag { background: var(--highlighter); color: #0a0908; }
+.glyph.pink .tag { background: var(--pink); color: var(--ink); }
+.glyph.slime .tag { background: var(--slime); color: #0a0908; }
+.glyph.violet .tag { background: var(--violet); color: var(--ink); }
+.glyph.butter .tag { background: #f5c87c; color: #0a0908; }
+.glyph.chrome .tag { background: var(--chrome-hi); color: #0a0908; }
+
+/* ─── GOVERNANCE PANEL · the thinkers exposed ────────────
+   farocki: phantom images. show what the site sees through.
+   ───────────────────────────────────────────────────── */
+.governance-section {
+  padding: 90px 24px; background: var(--paper); border-bottom: 1px solid var(--ink);
+}
+.governance-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 50px; }
+.governance-section .lead h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.05;
+}
+.governance-section .lead h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--pink); color: var(--paper); padding: 0 8px; }
+.governance-section .lead .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px; display: inline-block; margin-bottom: 14px;
+}
+.governance-section .lead p {
+  margin-top: 16px; font-size: 15px; line-height: 1.65; color: var(--ink); max-width: 42ch;
+}
+.governance-section .lead p b { background: var(--highlighter); padding: 0 3px; }
+
+/* legacy thinker-strip styles kept for other pages that may still use them (now mono, not serif) */
+.thinker-strip { display: flex; flex-direction: column; border-top: 1px solid var(--chrome-mid); }
+.thinker-line {
+  display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--chrome-mid);
+}
+.thinker-line .lin-cat {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--thermal-hot);
+}
+.thinker-line .lin-name {
+  font-family: var(--mono); font-size: clamp(14px, 1.4vw, 18px); line-height: 1.4;
+  color: var(--ink);
+}
+@media (max-width: 640px) { .thinker-line { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ─── CITATION LIST · lineage section 007 (redesigned 2026-04-21) ────
+   archival / academic feel · mono throughout · ink-dim number column · ink primary text
+   desktop: always expanded (JS adds `open` attribute on load / resize above 720px).
+   mobile (≤720px): collapsed, tap summary to expand. */
+.citation-list {
+  padding: 0; margin: 0;
+  border-top: 1px solid var(--chrome-mid);
+}
+.cite-entry {
+  padding: 0; border-bottom: 1px solid rgba(140,134,140,0.35);
+}
+.cite-entry > summary {
+  list-style: none; cursor: default;
+  display: grid; grid-template-columns: 56px auto 1fr auto; gap: 14px; align-items: baseline;
+  padding: 16px 0 14px;
+}
+.cite-entry > summary::-webkit-details-marker { display: none; }
+.cite-num {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+  color: var(--ink-dim); font-variant-numeric: tabular-nums;
+}
+.cite-cat {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink); padding-right: 6px;
+}
+.cite-entry .cite-arrow {
+  display: none; /* hidden on desktop · shown on mobile via media query */
+  justify-self: end; font-family: var(--mono); font-size: 12px;
+  color: var(--ink-dim); transition: transform 0.2s ease;
+}
+.cite-body {
+  padding: 0 0 14px 70px;
+  font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink);
+}
+.cite-body .cite-name {
+  color: var(--ink); font-weight: 700; margin-right: 6px;
+}
+.cite-body .cite-note {
+  color: var(--ink-soft); display: block; margin-top: 3px;
+  font-size: 12px; letter-spacing: 0.01em;
+}
+.cite-foot {
+  margin-top: 26px; padding-top: 14px; border-top: 1px dashed var(--chrome-mid);
+  font-family: var(--mono); font-size: 11px; color: var(--ink-dim); letter-spacing: 0.04em;
+}
+.cite-foot a { color: var(--thermal-hot); }
+@media (max-width: 720px) {
+  .cite-entry > summary { grid-template-columns: 40px 1fr auto; gap: 10px; padding: 14px 0 12px; cursor: pointer; }
+  .cite-entry .cite-arrow { display: inline-block; }
+  .cite-entry[open] .cite-arrow { transform: rotate(180deg); color: var(--highlighter); }
+  .cite-body { padding: 0 0 14px 50px; font-size: 12.5px; }
+  .cite-body .cite-note { font-size: 11.5px; }
+  .cite-num { font-size: 10px; letter-spacing: 0.18em; }
+}
+
+/* ─── LIVE SIGNAL BLOCK ────────────────────────────────────
+   real data, aggregated. privacy-safe. ─────────────────── */
+.signal-live { padding: 80px 24px; border-bottom: 1px solid var(--chrome-mid); position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.95) 100%),
+    url("../muse-assets/glitched/cinder-datamosh-02.png") center/cover no-repeat;
+}
+.signal-live::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(105,240,174,0.02) 2px 3px);
+}
+.signal-live > .signal-inner { position: relative; z-index: 2; }
+.signal-inner { max-width: 1280px; margin: 0 auto; }
+.signal-header { margin-bottom: 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+.signal-header .kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--slime); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 6px; }
+.signal-header h2 { font-family: var(--serif); font-style: italic; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.05; color: var(--ink); max-width: 20ch; text-wrap: balance; }
+.signal-header h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--slime); color: var(--deep-purple); padding: 0 10px; }
+.signal-header h2 b { font-family: var(--crt); color: var(--slime); padding: 0 4px; font-weight: 400; background: none; font-size: 1.2em; }
+.signal-header .cite { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); line-height: 1.7; max-width: 44ch; }
+.signal-header .cite code { background: var(--paper-cool); padding: 2px 6px; color: var(--thermal-cool); }
+
+.signal-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid); }
+.signal-tile { background: var(--paper); padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.signal-tile.big-number { grid-column: span 4; justify-content: space-between; min-height: 240px; background: linear-gradient(180deg, #0f0d0e, var(--paper)); }
+.signal-tile.state-dist { grid-column: span 8; min-height: 240px; }
+.signal-tile.decisions { grid-column: span 5; }
+.signal-tile.activity { grid-column: span 7; }
+.signal-tile.cinder-tile { grid-column: span 12; background: linear-gradient(90deg, var(--paper), #0f0b12 80%); }
+@media (max-width: 900px) { .signal-tile { grid-column: span 12 !important; } }
+
+.tile-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slime); margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
+.tile-kicker::before { content: '●'; font-size: 8px; animation: blink 1.6s steps(1) infinite; }
+.tile-kicker a { color: var(--thermal-cool); margin-left: auto; text-decoration: none; border-bottom: 1px solid currentColor; }
+.tile-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 14px; line-height: 1.6; letter-spacing: 0.02em; }
+
+.big-number .big { font-family: var(--crt); font-size: clamp(80px, 12vw, 140px); line-height: 0.88; color: var(--slime); letter-spacing: -0.01em; text-shadow: 0 0 30px rgba(31,194,127,0.3); }
+.big-number .big::after { content: ' //'; color: var(--ink-dim); font-size: 0.4em; vertical-align: 0.5em; }
+
+.decision-bar { height: 32px; display: flex; border: 1px solid var(--chrome-mid); overflow: hidden; margin-bottom: 12px; }
+.decision-send { background: linear-gradient(180deg, var(--slime), #0d8c58); transition: width 0.6s; }
+.decision-defer { background: linear-gradient(180deg, var(--thermal-hot), #8a2f00); transition: width 0.6s; }
+.decision-legend { display: flex; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--ink); align-items: center; flex-wrap: wrap; }
+.decision-legend .dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+.decision-legend .dot.send { background: var(--slime); }
+.decision-legend .dot.defer { background: var(--thermal-hot); }
+.decision-legend .ratio { margin-left: auto; color: var(--ink-dim); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bars .bar-row { display: grid; grid-template-columns: 130px 1fr 52px; gap: 14px; align-items: center; font-family: var(--mono); font-size: 11px; }
+.bars .bar-label { letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.bars .bar-label .g { font-family: var(--serif); font-size: 18px; line-height: 1; }
+.bars .bar-track { height: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--chrome-mid); position: relative; overflow: hidden; }
+.bars .bar-fill { height: 100%; transition: width 0.6s; position: relative; }
+.bars .bar-fill::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 4px, rgba(0,0,0,0.12) 4px 5px); }
+.bars .bar-count { font-family: var(--crt); font-size: 24px; color: var(--ink); text-align: right; line-height: 1; }
+
+.pulse-chart { height: 120px; display: flex; align-items: flex-end; gap: 2px; border-left: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid); padding: 6px; background: repeating-linear-gradient(0deg, transparent 0 29px, rgba(255,255,255,0.04) 29px 30px); position: relative; margin-bottom: 24px; }
+.pulse-chart::before { content: '24h ago'; position: absolute; bottom: -18px; left: 0; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); letter-spacing: 0.1em; }
+.pulse-chart::after { content: 'now'; position: absolute; bottom: -18px; right: 0; font-family: var(--mono); font-size: 9px; color: var(--thermal-hot); letter-spacing: 0.1em; }
+.pulse-chart .hr { flex: 1; background: var(--slime); min-width: 4px; min-height: 2px; transition: height 0.4s; position: relative; box-shadow: 0 0 6px rgba(31,194,127,0.4); }
+.pulse-chart .hr.zero { background: rgba(255,255,255,0.08); box-shadow: none; }
+.pulse-chart .hr.hot { background: var(--thermal-hot); box-shadow: 0 0 10px var(--thermal-hot); }
+
+.cinder-state-row { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.cinder-glyph { font-family: var(--serif); font-size: 56px; line-height: 0.8; color: var(--pink); text-shadow: 0 0 18px var(--pink); }
+.cinder-state { font-family: var(--display); font-size: 32px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ink); }
+.cinder-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.05em; margin-top: 3px; }
+
+.color-field { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.color-field .swatch { width: 44px; height: 44px; border: 1px solid var(--chrome-mid); position: relative; cursor: help; }
+.color-field .swatch::after { content: attr(data-label); position: absolute; bottom: -22px; left: 0; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); white-space: nowrap; letter-spacing: 0.05em; opacity: 0; transition: opacity 0.1s; }
+.color-field .swatch:hover::after { opacity: 1; }
+
+/* ─── CINDER DAILY STRIP ────────────────────────────────── */
+.cinder-strip { background: var(--paper); border-bottom: 1px solid var(--chrome-mid); overflow: hidden; padding: 30px 0 36px; }
+.cinder-strip-header { padding: 0 24px 20px; }
+.cinder-strip .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block;
+}
+.cd-track { display: flex; gap: 12px; padding: 0 24px; animation: marquee-left 60s linear infinite; }
+.cd-track img {
+  flex-shrink: 0; width: 260px; height: 260px; object-fit: cover; border: 1px solid var(--chrome-mid);
+  filter: contrast(1.05) saturate(1.1);
+  transition: filter 0.2s, border-color 0.2s;
+}
+.cd-track img:hover { filter: contrast(1.15) saturate(1.3); border-color: var(--thermal-hot); }
+
+/* ─── CFI COLLAGE / LINEAGE STRIP ──────────────────────────
+   farocki: phantom images · the sources visible.
+   this is not decoration. every scan is a citation. ───── */
+.lineage-strip { padding: 40px 0; background: var(--ink); border-bottom: 1px solid var(--paper); overflow: hidden; }
+.lineage-strip .track { display: flex; gap: 14px; padding: 0 24px; animation: marquee-left 90s linear infinite; }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.lineage-strip figure {
+  flex-shrink: 0; width: 200px; border: 2px solid var(--paper); padding: 8px; background: var(--paper);
+  box-shadow: 4px 4px 0 var(--thermal-hot);
+}
+.lineage-strip img { width: 100%; height: 140px; object-fit: cover; display: block; filter: contrast(1.08) saturate(0.85); }
+.lineage-strip figcaption {
+  font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink); margin-top: 6px; line-height: 1.3; min-height: 2.6em;
+}
+.lineage-strip figcaption b { color: var(--thermal-hot); }
+
+/* ─── foot ───────────────────────────────────────────────── */
+.foot {
+  padding: 70px 24px; text-align: left;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(5,4,3,0.97) 100%),
+    url("../muse-assets/glitched/logo-melt-01.png") center/cover no-repeat;
+}
+.foot > .foot-inner { position: relative; z-index: 2; }
+.foot-inner { max-width: 1000px; margin: 0 auto; }
+.foot h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; max-width: 22ch;
+  margin-bottom: 24px;
+}
+.foot h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0 8px; }
+.foot .contact { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
+.foot .col { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 30px; letter-spacing: 0.02em; }
+.foot .col b { color: var(--ink); }
+
+/* ─── hazard bottom ─────────────────────────────────────── */
+.hazard-bottom {
+  background: var(--ink); color: var(--highlighter); border-top: 2px solid var(--highlighter); border-bottom: 2px solid var(--highlighter);
+  padding: 10px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden;
+}
+.hazard-bottom .scroll { display: inline-block; padding-left: 100%; animation: marquee-left 40s linear infinite; }
+.hazard-bottom span { margin: 0 14px; }
+.hazard-bottom .hot { color: var(--thermal-hot); }
+.hazard-bottom .pink { color: var(--pink); }
+.hazard-bottom .cool { color: var(--thermal-cool); }
+
+@media (max-width: 920px) {
+  .hero, .positioned, .governance-inner { grid-template-columns: 1fr; }
+  .field-grid { grid-template-columns: 1fr; }
+  .hero-cards { margin-top: 20px; }
+}
+
+
+/* ─── mobile responsive ─────────────────────────────────── */
+@media (max-width: 720px) {
+  html, body { font-size: 14px; }
+  .hero { padding: 12px 16px 40px; min-height: 54vh; }
+  .hero-content h1 { font-size: clamp(30px, 9vw, 52px); }
+  .position-bar { padding: 10px 16px; gap: 14px; font-size: 11px; }
+  .position-bar .meta { display: none; }
+  .positioned, .who-section, .frag-section, .field-section, .signal-live, .services-section, .glyphs-section, .governance-section, .foot, .roll-call, .artist-section { padding-left: 16px; padding-right: 16px; padding-top: 60px; padding-bottom: 60px; }
+  .field-grid, .signal-grid, .glyph-grid, .thinker-strip { grid-template-columns: 1fr !important; }
+  .signal-tile { grid-column: 1 / -1 !important; }
+  .who-grid, .services-header, .hero-content { grid-template-columns: 1fr !important; display: flex !important; flex-direction: column !important; gap: 20px !important; }
+  .ac-grid, .cg-grid, .thinker-grid, .service-list { grid-template-columns: 1fr !important; }
+  .glyphs-header, .services-header, .signal-header, .frag-section h2 { flex-direction: column; align-items: flex-start; }
+  .big-number .big { font-size: clamp(60px, 18vw, 100px); }
+  .ftg-head { font-size: clamp(24px, 7vw, 36px); }
+  .artist-open { font-size: clamp(22px, 6vw, 34px); }
+  .state-banner, .state-body { grid-template-columns: 1fr; }
+  .dim, .int-row { grid-template-columns: 1fr; gap: 2px; }
+  .bars .bar-row { grid-template-columns: 100px 1fr 44px; }
+  .cupcake-anchor { opacity: 0.25; }
+  .cup-tl, .cup-br, .cup-ml { width: 180px; }
+
+  /* ─── mobile accordion · section 006 glyphs ──────────────
+     <details> collapses on mobile only · desktop (>720px) stays open via JS. */
+  .glyph-grid > details.glyph { min-height: 0; border-bottom: 1px solid var(--chrome-mid); }
+  .glyph-grid > details.glyph > summary {
+    padding: 14px 18px; cursor: pointer; position: relative;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  }
+  .glyph-grid > details.glyph > summary h4 { margin: 0; font-size: 18px; }
+  .glyph-grid > details.glyph > summary .num { font-size: 40px; line-height: 1; margin: 0; }
+  .glyph-grid > details.glyph > summary .g-arrow {
+    display: inline-block; font-family: var(--mono); font-size: 14px;
+    color: var(--ink-dim); transition: transform 0.2s ease;
+  }
+  .glyph-grid > details.glyph[open] > summary .g-arrow { transform: rotate(180deg); color: var(--highlighter); }
+  .glyph-grid > details.glyph > .g-body { padding: 0 18px 18px; }
+}
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<!-- ─────────────────────────── POSITION BAR ────────────────── -->
+<!-- haraway: every claim announces its position. -->
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT</span>
+  <span class="meta">positioned from: boston</span>
+  <span class="meta">author: alexis monette</span>
+  <span class="meta">channel: 440hz</span>
+  <span class="spacer"></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<!-- ─────────────────────── HERO · full-bleed ───────────────────
+     liquid-morph MUSESHIFT video as ground. MUSESHIFT.svg masthead.
+     scattered GIF stickers from her library. ─────────────────── -->
+<section class="hero">
+  <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata">
+    <source src="../muse-assets/MOTION/MUSESHIFT%203.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="hero-content">
+    <h1>
+      <em>energy</em> moves first. reality follows.
+    </h1>
+    <p class="hero-sub">
+      <b>muse_shift is a nervous system intelligence system.</b> built on polyvagal science and <b>19,000+ indexed journal entries</b> from the person who made it. it reads what your body is already doing, classifies it into one of <b>six proprietary states</b>, and gives you language for what was previously invisible.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">▲ field live · 440hz</span>
+      <span class="chip">station · muse_shift</span>
+      <span class="chip">felt · embodied · intelligence · living · data</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─────────────────────── LINEAGE STRIP ───────────────────── -->
+<!-- farocki: phantom images. the sources visible, not decorative. -->
+<section class="lineage-strip">
+  <div class="track">
+    <figure><img src="../cfi-img/cyberfeminist-manifesto-vns-matrix-1991-warners.jpg"><figcaption><b>VNS MATRIX</b> · cyberfeminist manifesto · 1991</figcaption></figure>
+    <figure><img src="../cfi-img/CyborgManifesto-Haraway.png"><figcaption><b>DONNA HARAWAY</b> · cyborg manifesto · 1985</figcaption></figure>
+    <figure><img src="../cfi-img/Bitch-Mutant-Manifesto_0002.jpg"><figcaption><b>VNS MATRIX</b> · bitch mutant · 1996</figcaption></figure>
+    <figure><img src="../cfi-img/100-anti-theses-obn.jpg"><figcaption><b>OBN</b> · 100 anti-theses · 1997</figcaption></figure>
+    <figure><img src="../cfi-img/Glitch_Studies_Manifesto_-_Rosa_Menkman.jpg"><figcaption><b>ROSA MENKMAN</b> · glitch studies manifesto</figcaption></figure>
+    <figure><img src="../cfi-img/cybertwee_manifesto.png"><figcaption><b>CYBERTWEE</b> · manifesto</figcaption></figure>
+    <figure><img src="../cfi-img/all-new-gen-vns-matrix-1993-dna-sluts.jpg"><figcaption><b>VNS MATRIX</b> · all new gen · 1993</figcaption></figure>
+    <figure><img src="../cfi-img/ETC-manifesto.png"><figcaption><b>ETC</b> · manifesto</figcaption></figure>
+    <!-- duplicated for seamless loop -->
+    <figure><img src="../cfi-img/cyberfeminist-manifesto-vns-matrix-1991-warners.jpg"><figcaption><b>VNS MATRIX</b> · cyberfeminist manifesto · 1991</figcaption></figure>
+    <figure><img src="../cfi-img/CyborgManifesto-Haraway.png"><figcaption><b>DONNA HARAWAY</b> · cyborg manifesto · 1985</figcaption></figure>
+    <figure><img src="../cfi-img/Bitch-Mutant-Manifesto_0002.jpg"><figcaption><b>VNS MATRIX</b> · bitch mutant · 1996</figcaption></figure>
+    <figure><img src="../cfi-img/100-anti-theses-obn.jpg"><figcaption><b>OBN</b> · 100 anti-theses · 1997</figcaption></figure>
+    <figure><img src="../cfi-img/Glitch_Studies_Manifesto_-_Rosa_Menkman.jpg"><figcaption><b>ROSA MENKMAN</b> · glitch studies manifesto</figcaption></figure>
+    <figure><img src="../cfi-img/cybertwee_manifesto.png"><figcaption><b>CYBERTWEE</b> · manifesto</figcaption></figure>
+    <figure><img src="../cfi-img/all-new-gen-vns-matrix-1993-dna-sluts.jpg"><figcaption><b>VNS MATRIX</b> · all new gen · 1993</figcaption></figure>
+    <figure><img src="../cfi-img/ETC-manifesto.png"><figcaption><b>ETC</b> · manifesto</figcaption></figure>
+  </div>
+</section>
+
+
+<!-- ─────────────────────── POSITIONED BLOCK ───────────────── -->
+<!-- the manifesto but positioned. body-first. -->
+<section class="positioned">
+  <video class="bg-video" autoplay muted loop playsinline preload="metadata">
+    <source src="../muse-assets/VISUALS/MOSHED/MUSESHIFT%205-moshed-06-16-01-14-02-548.mp4" type="video/mp4">
+  </video>
+  <div class="positioned-block">
+    <div class="lede">
+      <h2>signal · 001 · positioning</h2>
+      <p class="large">
+        the body <strong>knew first</strong>.<br>
+        the instrument <strong>listens</strong>.<br>
+        the signal stays with the <strong>source</strong>.
+      </p>
+      <p class="body">
+        muse_shift is an <b>intelligent field for embodied creativity</b> · a somatic-protocol engine and agentic design studio in one. it thinks in <b>states</b>. it speaks in <b>life</b>. the somatic classification layer is quiet infrastructure. you bring your crush, your paralysis, your deadline, your spiral, and the system meets you there.
+      </p>
+      <p class="body">
+        over time, you become the expert on your own nervous system · and the system has the receipts.
+      </p>
+    </div>
+    <aside class="pull">
+      <div class="pull-stamp">// receipts</div>
+      <div class="pull-num">19,247</div>
+      <div class="pull-caption">indexed journal entries this instrument was trained on. one body. <b>seven years.</b> every state in this taxonomy was tested against a nervous system before it ever touched yours.</div>
+      <a href="./methodology/" class="pull-cta">read the methodology →</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ─────────────────────── YOU ARE ALREADY AN ARTIST ─────────
+     her own words from ALEXIS_CORE_HIGH_VALUE.md.
+     moved above who-section 2026-04-21 · declaration leads, primary-user framing follows. -->
+<section class="artist-section">
+  <video class="artist-bg-video" autoplay muted loop playsinline preload="metadata">
+    <source src="../muse-assets/VISUALS/PLAYING/MUSESHIFT%20LOGO%20VIDEO.mp4" type="video/mp4">
+  </video>
+  <div class="artist-scrim"></div>
+
+  <img class="cupcake-anchor cup-tl" src="../muse-assets/VISUALS/PLAYING/cupcakeofsweetisle_The_word_MUSESHIFT_drawn_in_bold_bubble_lett_3a37ce2e-c85e-4193-978e-d0649d095436.png" loading="lazy" alt="">
+  <img class="cupcake-anchor cup-br" src="../muse-assets/VISUALS/PLAYING/cupcakeofsweetisle_The_word_MUSESHIFT_drawn_in_bold_bubble_lett_62aca1de-bb78-487b-b919-26143117f9af.png" loading="lazy" alt="">
+  <img class="cupcake-anchor cup-ml" src="../muse-assets/VISUALS/PLAYING/cupcakeofsweetisle_The_word_MUSESHIFT_drawn_in_bold_bubble_lett_4bbb80ad-18b7-4079-b042-64be9cb14bba.png" loading="lazy" alt="">
+
+  <div class="artist-inner">
+    <div class="artist-header">
+      <div class="kicker">signal · the artist · declaration</div>
+      <h2>you were <em>ALREADY</em> the artist.</h2>
+    </div>
+    <div class="artist-lead">
+      <p class="artist-open">art is a <b>move</b>. art is a <b>verb</b>. the work lives wherever it lands.</p>
+      <p class="artist-carry">anyone treating the job like <b>material.</b> anyone carrying the <b>signal</b> through the day.</p>
+    </div>
+  </div>
+  <div class="artist-ticker" aria-hidden="true">
+    <div class="artist-ticker-track" id="artistTicker">
+      <!-- filled by JS for seamless loop -->
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const roles = [
+    'therapists','mechanics','nurses','baristas','coders','accountants','drivers','teachers',
+    'plumbers','florists','bakers','hairdressers','tattooists','welders','line cooks','dog walkers',
+    'paramedics','photographers','dj\u2019s','producers','writers','painters','sculptors','choreographers',
+    'social workers','caregivers','birth workers','doulas','massage therapists','chiropractors',
+    'electricians','carpenters','farmers','beekeepers','herbalists','chefs','mixologists','sommeliers',
+    'tailors','cobblers','jewelers','ceramicists','printmakers','illustrators','animators','editors',
+    'producers','engineers','data scientists','product designers','UX writers','archivists',
+    'librarians','curators','poets','translators','critics','dramaturges','directors','actors',
+    'dancers','musicians','composers','sound designers','lighting techs','riggers','stage managers',
+    'event planners','hospitality managers','bartenders','servers','line chefs','pastry chefs',
+    'baristas again','receptionists','assistants','project managers','strategists','organizers',
+    'union organizers','community builders','journalists','researchers','educators','tutors',
+    'coaches','consultants','mediators','grief workers','counselors','astrologers','readers',
+    'diviners','alchemists','healers','bodyworkers','movement teachers','yoga teachers',
+    'meditation guides','pilots','drivers','rangers','lifeguards','firefighters','EMTs'
+  ];
+  const colors = ['hot','pink','lime','cool','slime'];
+  // build 2x the list for seamless loop
+  const track = document.getElementById('artistTicker');
+  if (!track) return;
+  let html = '';
+  for (let loop = 0; loop < 2; loop++) {
+    roles.forEach((r, i) => {
+      const c = i % 6 === 0 ? 'hot'
+              : i % 6 === 1 ? 'pink'
+              : i % 6 === 2 ? 'lime'
+              : i % 6 === 3 ? 'cool'
+              : i % 6 === 4 ? 'slime'
+              : '';
+      html += `<span class="${c}">${r}</span><span class="dot">\u00b7</span>`;
+    });
+  }
+  track.innerHTML = html;
+})();
+</script>
+
+<!-- ─────────────────────── WHO THIS IS FOR ───────────────────
+     her exact primary-user framing from feed the ghost.
+     sharper than my draft. keep her words. ─────────────────── -->
+<section class="who-section">
+  <video class="bg-video" autoplay muted loop playsinline preload="metadata">
+    <source src="../muse-assets/VISUALS/MOSHED/MUSESHIFT%205-moshed-06-16-18-14-03-485.mp4" type="video/mp4">
+  </video>
+  <div class="who-inner">
+    <div class="kicker">signal · 002 · who this is for</div>
+    <h2>for <em>cultural shapeshifters</em>.</h2>
+    <div class="who-grid">
+      <div class="who-left">
+        <p class="who-lead">
+          <b>cultural shapeshifters</b> · seeking <b>clarity, rhythm, and alignment</b>.
+        </p>
+        <p class="who-supp">nervous-system regulation, <b>creative sovereignty</b>, and a system that matches your sophistication. you've done the inner work. the system meets you where you actually are.</p>
+        <p class="who-caption">— primary user</p>
+      </div>
+      <aside class="feed-the-ghost">
+        <div class="ftg-kicker">▲ from <i>feed the ghost</i> · the modern nerve</div>
+        <p class="ftg-head">
+          we are the <strong>modern&nbsp;nerve</strong>.<br>
+          we <strong>measure</strong> with the body.<br>
+          we <strong>name</strong> with the mouth.
+        </p>
+        <div class="ftg-body">
+          <span class="phrase">we believe in <b>saturation</b> <em>·</em> <b>sediment</b> <em>·</em> <b>silence</b> <em>·</em> and <b>pulse</b>.</span>
+          <span class="phrase"><b>saboteurs of big daddy empire.</b> <b>mercenaries of the felt.</b></span>
+          <span class="phrase">we coin the word when the given failed.</span>
+          <span class="phrase">we speak in hex <em>·</em> in pulse <em>·</em> in threshold.</span>
+          <span class="phrase" style="border-left-color: var(--highlighter); padding: 12px; background: rgba(248,255,55,0.08);"><b style="background: var(--highlighter); color: var(--deep-purple);">we are the future knowing the future rainbow-body.</b></span>
+        </div>
+        <a class="ftg-more" href="./doctrine/">read the full manifesto →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── FRAGMENTATION ────────────────────
+     the problem MuseShift exists to resolve. her language. ─── -->
+<section class="frag-section">
+  <video class="frag-moshed-video" autoplay muted loop playsinline preload="metadata">
+    <source src="../muse-assets/VISUALS/MOSHED/MUSESHIFT%205-moshed-06-16-18-14-03-485.mp4" type="video/mp4">
+  </video>
+  <div class="frag-inner">
+    <div class="kicker">signal · 003 · the fracture</div>
+    <h2>modern creative ecosystems <em>SCATTER</em> energy, tools, and cognition across unconnected systems.</h2>
+    <div class="frag-list">
+      <div class="frag-item"><span class="frag-num">01</span><span class="frag-name">tool sprawl</span></div>
+      <div class="frag-item"><span class="frag-num">02</span><span class="frag-name">cognitive overload</span></div>
+      <div class="frag-item"><span class="frag-num">03</span><span class="frag-name">AI misalignment</span></div>
+      <div class="frag-item"><span class="frag-num">04</span><span class="frag-name">administrative drag</span></div>
+      <div class="frag-item"><span class="frag-num">05</span><span class="frag-name">absence of energy awareness</span></div>
+    </div>
+    <p class="frag-resolution">
+      muse_shift resolves fragmentation through <b>structure, pacing, and integrated intelligence</b>.
+    </p>
+  </div>
+</section>
+
+<!-- artist-section moved up · now appears between positioned (001) and who-section (002) on 2026-04-21 -->
+
+<!-- ─────────────────── ROLL CALL · every artist ────────────
+     her notion page: artists and creators v2.
+     11 sections · 107 categories · ~300 sub-specialties. -->
+<section class="roll-call">
+  <div class="rc-inner">
+    <div class="rc-header">
+      <div class="kicker">signal · the roll call · 11 sections · 107 categories · ~300 sub-specialties</div>
+      <h2>if you <em>MAKE</em>, you're on the list.</h2>
+    </div>
+    <div class="ac-grid">
+<div class="ac-card"><div class="ac-head"><span class="ac-emoji">🖌️</span><span class="ac-title">Traditional &amp; Digital Artists</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🎨</span><span class="ac-n">Painters</span><span class="ac-sub">Acrylic · Watercolor · Oil · Spray Paint · Mixed Media</span></div><div class="ac-item"><span class="ac-e">🖋️</span><span class="ac-n">Illustrators</span><span class="ac-sub">Hand-drawn · Ink · Comic</span></div><div class="ac-item"><span class="ac-e">🖥️</span><span class="ac-n">Digital Artists</span><span class="ac-sub">Procreate · Photoshop · Vector · AI-Generated</span></div><div class="ac-item"><span class="ac-e">🗿</span><span class="ac-n">Sculptors</span><span class="ac-sub">Clay · Wood · Metal · Marble · Abstract</span></div><div class="ac-item"><span class="ac-e">✒️</span><span class="ac-n">Calligraphers &amp; Lettering</span><span class="ac-sub">Typography · Hand-Lettering · Brush Pens</span></div><div class="ac-item"><span class="ac-e">🎭</span><span class="ac-n">Tattoo Artists</span><span class="ac-sub">Flash · Custom · Stick-and-Poke</span></div><div class="ac-item"><span class="ac-e">🖌️</span><span class="ac-n">Muralists &amp; Street</span><span class="ac-sub">Graffiti · Public Art</span></div><div class="ac-item"><span class="ac-e">🖍️</span><span class="ac-n">Mixed Media</span><span class="ac-sub">Collage · Assemblage · Experimental</span></div><div class="ac-item"><span class="ac-e">🖼️</span><span class="ac-n">Gallery Curators</span><span class="ac-sub">Exhibition Design · Museum Curation</span></div><div class="ac-item"><span class="ac-e">🎨</span><span class="ac-n">Art Restorers</span><span class="ac-sub">Painting Restoration · Historical Preservation</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🎭</span><span class="ac-title">Performing &amp; Expressive</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🎬</span><span class="ac-n">Actors &amp; Performers</span><span class="ac-sub">Stage · Film · Voice · Improv · Mime</span></div><div class="ac-item"><span class="ac-e">💃</span><span class="ac-n">Dancers &amp; Choreographers</span><span class="ac-sub">Ballet · Hip-Hop · Contemporary · Jazz · Experimental</span></div><div class="ac-item"><span class="ac-e">🎤</span><span class="ac-n">Spoken Word &amp; Poets</span><span class="ac-sub">Slam · Performance Poetry</span></div><div class="ac-item"><span class="ac-e">🎭</span><span class="ac-n">Drag &amp; Theatrical</span><span class="ac-sub">Drag Kings/Queens · Burlesque</span></div><div class="ac-item"><span class="ac-e">🎪</span><span class="ac-n">Circus &amp; Acrobats</span><span class="ac-sub">Aerialists · Fire Dancers · Clowns</span></div><div class="ac-item"><span class="ac-e">🎩</span><span class="ac-n">Magicians &amp; Illusionists</span><span class="ac-sub">Stage · Street · Mentalists</span></div><div class="ac-item"><span class="ac-e">🎤</span><span class="ac-n">Stand-Up &amp; Comedy Writers</span><span class="ac-sub">Improv · Sketch · Roast</span></div><div class="ac-item"><span class="ac-e">🎭</span><span class="ac-n">Cosplayers</span><span class="ac-sub">Convention · Theme Park Actors</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">✍️</span><span class="ac-title">Writers &amp; Storytellers</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">📖</span><span class="ac-n">Fiction &amp; Nonfiction</span><span class="ac-sub">Novelists · Short Story</span></div><div class="ac-item"><span class="ac-e">📜</span><span class="ac-n">Poets &amp; Lyricists</span><span class="ac-sub">Classic · Free Verse · Rap · Haikus</span></div><div class="ac-item"><span class="ac-e">🎭</span><span class="ac-n">Screenwriters &amp; Playwrights</span><span class="ac-sub">TV · Film · Theater</span></div><div class="ac-item"><span class="ac-e">📝</span><span class="ac-n">Journalists &amp; Essayists</span><span class="ac-sub">Cultural Critics · Investigative</span></div><div class="ac-item"><span class="ac-e">🖍️</span><span class="ac-n">Comic &amp; Graphic Novel</span><span class="ac-sub">Webcomics · Manga · Indie Zines</span></div><div class="ac-item"><span class="ac-e">✍️</span><span class="ac-n">Copywriters</span><span class="ac-sub">Ad · Brand Voice · Technical</span></div><div class="ac-item"><span class="ac-e">📚</span><span class="ac-n">Ghostwriters &amp; Editors</span><span class="ac-sub">Developmental · Line Editors</span></div><div class="ac-item"><span class="ac-e">📖</span><span class="ac-n">Publishers &amp; Literary Agents</span><span class="ac-sub">Indie · Book Scouts</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🎥</span><span class="ac-title">Filmmakers &amp; Content</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🎬</span><span class="ac-n">Directors &amp; Screenwriters</span><span class="ac-sub">Indie · Short · Blockbusters</span></div><div class="ac-item"><span class="ac-e">📷</span><span class="ac-n">Cinematographers</span><span class="ac-sub">Documentary · Experimental · Commercial</span></div><div class="ac-item"><span class="ac-e">📱</span><span class="ac-n">Short-Form Creators</span><span class="ac-sub">TikTok · Reels · Instagram</span></div><div class="ac-item"><span class="ac-e">🎙️</span><span class="ac-n">Podcast Hosts</span><span class="ac-sub">Interviewers · Narrative Podcasts</span></div><div class="ac-item"><span class="ac-e">🎬</span><span class="ac-n">Editors &amp; Colorists</span><span class="ac-sub">Post-Production · VFX</span></div><div class="ac-item"><span class="ac-e">🎥</span><span class="ac-n">Camera Operators</span><span class="ac-sub">Steadicam · Crane · Drone</span></div><div class="ac-item"><span class="ac-e">🎞️</span><span class="ac-n">Animators</span><span class="ac-sub">2D · 3D · Stop-Motion · Motion Graphics</span></div><div class="ac-item"><span class="ac-e">📺</span><span class="ac-n">TV Producers</span><span class="ac-sub">Reality · Documentary Series</span></div><div class="ac-item"><span class="ac-e">📸</span><span class="ac-n">Photographers</span><span class="ac-sub">Portrait · Street · Fashion · Fine Art · Photojournalism</span></div><div class="ac-item"><span class="ac-e">🖼️</span><span class="ac-n">Photo Editors</span><span class="ac-sub">Color Grading · Composite</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🎶</span><span class="ac-title">Music &amp; Sound</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🎵</span><span class="ac-n">Singers &amp; Songwriters</span><span class="ac-sub">Pop · R&amp;B · Jazz · Rock · Folk · Opera · Gospel</span></div><div class="ac-item"><span class="ac-e">🎧</span><span class="ac-n">Producers &amp; Sound Designers</span><span class="ac-sub">Beatmakers · Foley · Experimental</span></div><div class="ac-item"><span class="ac-e">🎤</span><span class="ac-n">DJs &amp; Turntablists</span><span class="ac-sub">Electronic · Mashups · Remixes</span></div><div class="ac-item"><span class="ac-e">🎻</span><span class="ac-n">Instrumentalists &amp; Composers</span><span class="ac-sub">Classical · Jazz · Film Scores · Orchestral</span></div><div class="ac-item"><span class="ac-e">🎙️</span><span class="ac-n">Voice Artists &amp; ASMR</span><span class="ac-sub">Voiceovers · Foley</span></div><div class="ac-item"><span class="ac-e">🎚️</span><span class="ac-n">Audio Engineers</span><span class="ac-sub">Live Sound · Studio Recording</span></div><div class="ac-item"><span class="ac-e">🎼</span><span class="ac-n">Arrangers &amp; Orchestrators</span><span class="ac-sub">Strings · Big Band</span></div><div class="ac-item"><span class="ac-e">🎹</span><span class="ac-n">Teachers &amp; Builders</span><span class="ac-sub">Luthiers · Piano Tuners</span></div><div class="ac-item"><span class="ac-e">📻</span><span class="ac-n">Radio DJs</span><span class="ac-sub">Talk Radio · Music Curators</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">👗</span><span class="ac-title">Designers &amp; Aesthetic</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">👚</span><span class="ac-n">Fashion Designers</span><span class="ac-sub">Couture · Streetwear · Costume</span></div><div class="ac-item"><span class="ac-e">💇‍♀️</span><span class="ac-n">Hair Stylists &amp; Barbers</span><span class="ac-sub">Editorial · Avant-Garde · Cultural</span></div><div class="ac-item"><span class="ac-e">💄</span><span class="ac-n">Makeup &amp; FX</span><span class="ac-sub">Beauty · Film · SFX · Drag · Theater</span></div><div class="ac-item"><span class="ac-e">💅</span><span class="ac-n">Nail Artists</span><span class="ac-sub">3D · Experimental</span></div><div class="ac-item"><span class="ac-e">📦</span><span class="ac-n">Jewelry &amp; Accessory</span><span class="ac-sub">Handmade · Tech-Integrated</span></div><div class="ac-item"><span class="ac-e">🖥️</span><span class="ac-n">Graphic Designers</span><span class="ac-sub">Logos · Packaging · Print</span></div><div class="ac-item"><span class="ac-e">📐</span><span class="ac-n">Interior Designers</span><span class="ac-sub">Retail · Mood · Lighting</span></div><div class="ac-item"><span class="ac-e">🛋️</span><span class="ac-n">Furniture Designers</span><span class="ac-sub">Woodworkers · Minimalist · Maximalist</span></div><div class="ac-item"><span class="ac-e">👔</span><span class="ac-n">Fashion Stylists</span><span class="ac-sub">Editorial · Celebrity · Wardrobe</span></div><div class="ac-item"><span class="ac-e">🎨</span><span class="ac-n">Textile &amp; Pattern</span><span class="ac-sub">Print · Fabric</span></div><div class="ac-item"><span class="ac-e">🏠</span><span class="ac-n">Set &amp; Props</span><span class="ac-sub">Theater · Film · TV</span></div><div class="ac-item"><span class="ac-e">🌆</span><span class="ac-n">Lighting Designers</span><span class="ac-sub">Architectural · Stage · Event</span></div><div class="ac-item"><span class="ac-e">🏛️</span><span class="ac-n">Exhibition Designers</span><span class="ac-sub">Trade Show · Museum · Retail</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">💻</span><span class="ac-title">Tech &amp; Digital</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">💻</span><span class="ac-n">UX/UI Designers</span><span class="ac-sub">App · Experience · Interface</span></div><div class="ac-item"><span class="ac-e">👨‍💻</span><span class="ac-n">Web Designers &amp; Devs</span><span class="ac-sub">Front-End · Full-Stack · Creative Coders</span></div><div class="ac-item"><span class="ac-e">🎮</span><span class="ac-n">Game Designers</span><span class="ac-sub">Indie · AAA · Mobile · Board</span></div><div class="ac-item"><span class="ac-e">🕹️</span><span class="ac-n">Game Artists</span><span class="ac-sub">Character · Environment · World Builders</span></div><div class="ac-item"><span class="ac-e">📊</span><span class="ac-n">Data Viz</span><span class="ac-sub">Infographic · Interactive</span></div><div class="ac-item"><span class="ac-e">🤖</span><span class="ac-n">AI Artists</span><span class="ac-sub">Generative · Training · Prompt</span></div><div class="ac-item"><span class="ac-e">🔧</span><span class="ac-n">Software Engineers</span><span class="ac-sub">Creative Problem Solvers</span></div><div class="ac-item"><span class="ac-e">📱</span><span class="ac-n">App Developers</span><span class="ac-sub">Mobile · SaaS</span></div><div class="ac-item"><span class="ac-e">🌐</span><span class="ac-n">AR/VR Designers</span><span class="ac-sub">Virtual Worlds · Immersive · Metaverse</span></div><div class="ac-item"><span class="ac-e">🎨</span><span class="ac-n">Motion Designers</span><span class="ac-sub">Kinetic Typography · Explainers</span></div><div class="ac-item"><span class="ac-e">💾</span><span class="ac-n">Creative Technologists</span><span class="ac-sub">Interactive Installations · Tech-Art</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🍽</span><span class="ac-title">Culinary &amp; Sensory</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">👨‍🍳</span><span class="ac-n">Chefs</span><span class="ac-sub">Molecular Gastronomy · Food Innovators</span></div><div class="ac-item"><span class="ac-e">🍰</span><span class="ac-n">Bakers &amp; Pastry</span><span class="ac-sub">Cake Decorators · Artisan</span></div><div class="ac-item"><span class="ac-e">📸</span><span class="ac-n">Food Stylists</span><span class="ac-sub">Editorial · Advertising</span></div><div class="ac-item"><span class="ac-e">🍸</span><span class="ac-n">Mixologists</span><span class="ac-sub">Cocktail · Coffee · Tea</span></div><div class="ac-item"><span class="ac-e">👃</span><span class="ac-n">Perfumers</span><span class="ac-sub">Bespoke · Natural Essence</span></div><div class="ac-item"><span class="ac-e">🍫</span><span class="ac-n">Chocolatiers</span><span class="ac-sub">Artisan Candy · Sugar Artists</span></div><div class="ac-item"><span class="ac-e">🧊</span><span class="ac-n">Ice Carvers</span><span class="ac-sub">Event · Competitive</span></div><div class="ac-item"><span class="ac-e">🍷</span><span class="ac-n">Sommeliers</span><span class="ac-sub">Wine Pairing · Tasting</span></div><div class="ac-item"><span class="ac-e">🌿</span><span class="ac-n">Foragers</span><span class="ac-sub">Mushroom Hunters · Herbalists</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🎭</span><span class="ac-title">Craftspeople &amp; Makers</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🪵</span><span class="ac-n">Woodworkers</span><span class="ac-sub">Handcrafted · CNC · Experimental</span></div><div class="ac-item"><span class="ac-e">🏺</span><span class="ac-n">Ceramicists</span><span class="ac-sub">Wheel Throwing · Glazing</span></div><div class="ac-item"><span class="ac-e">👜</span><span class="ac-n">Leather &amp; Textile</span><span class="ac-sub">Handmade Bags · Embroidered</span></div><div class="ac-item"><span class="ac-e">📿</span><span class="ac-n">Beadworkers &amp; Fiber</span><span class="ac-sub">Indigenous · Cultural</span></div><div class="ac-item"><span class="ac-e">🛠️</span><span class="ac-n">Mixed Media DIY</span><span class="ac-sub">Upcycling · Paper Crafts · Zines</span></div><div class="ac-item"><span class="ac-e">🧶</span><span class="ac-n">Knitters &amp; Weavers</span><span class="ac-sub">Tapestry · Macramé</span></div><div class="ac-item"><span class="ac-e">📔</span><span class="ac-n">Bookbinders</span><span class="ac-sub">Hand-Bound · Origami · Paper Cutting</span></div><div class="ac-item"><span class="ac-e">🕯️</span><span class="ac-n">Candle &amp; Soap</span><span class="ac-sub">Scent Blenders · Natural Product</span></div><div class="ac-item"><span class="ac-e">🪡</span><span class="ac-n">Seamstresses &amp; Tailors</span><span class="ac-sub">Custom · Alterations · Costume</span></div><div class="ac-item"><span class="ac-e">🔨</span><span class="ac-n">Blacksmiths</span><span class="ac-sub">Forge · Welding Sculptors</span></div><div class="ac-item"><span class="ac-e">🪟</span><span class="ac-n">Glassblowers</span><span class="ac-sub">Blown · Fused · Mosaics</span></div><div class="ac-item"><span class="ac-e">📦</span><span class="ac-n">Packaging Designers</span><span class="ac-sub">Unboxing · Sustainable</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🧠</span><span class="ac-title">Therapeutic &amp; Healing</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🛋️</span><span class="ac-n">Therapists &amp; Counselors</span><span class="ac-sub">LMFT · LCSW · Trauma-Informed</span></div><div class="ac-item"><span class="ac-e">🎨</span><span class="ac-n">Expressive Arts Therapists</span><span class="ac-sub">Art · Music · Drama · Dance/Movement</span></div><div class="ac-item"><span class="ac-e">🗣️</span><span class="ac-n">Speech-Language</span><span class="ac-sub">Voice · Accent · Communication</span></div><div class="ac-item"><span class="ac-e">🧘</span><span class="ac-n">Somatic Practitioners</span><span class="ac-sub">Body-Based · SE · Trauma Release</span></div><div class="ac-item"><span class="ac-e">👂</span><span class="ac-n">Sound Healers</span><span class="ac-sub">Singing Bowls · Tuning Forks · Vibroacoustic</span></div><div class="ac-item"><span class="ac-e">🐴</span><span class="ac-n">Animal-Assisted</span><span class="ac-sub">Equine · Pet · Nature-Based</span></div><div class="ac-item"><span class="ac-e">🎭</span><span class="ac-n">Play Therapists</span><span class="ac-sub">Sand Tray · Puppet · Child-Centered</span></div><div class="ac-item"><span class="ac-e">💭</span><span class="ac-n">Narrative Therapists</span><span class="ac-sub">Life Story · Legacy Projects</span></div><div class="ac-item"><span class="ac-e">🧠</span><span class="ac-n">Neuropsychologists</span><span class="ac-sub">Brain Health · Memory Care</span></div><div class="ac-item"><span class="ac-e">💊</span><span class="ac-n">Occupational Therapists</span><span class="ac-sub">Adaptive · Sensory Integration</span></div><div class="ac-item"><span class="ac-e">🩺</span><span class="ac-n">Physical Therapists</span><span class="ac-sub">Movement · Rehabilitation</span></div></div></div><div class="ac-card"><div class="ac-head"><span class="ac-emoji">🌿</span><span class="ac-title">Wellness &amp; Mind-Body</span></div><div class="ac-items"><div class="ac-item"><span class="ac-e">🧘‍♀️</span><span class="ac-n">Yoga &amp; Meditation</span><span class="ac-sub">Trauma-Informed · Restorative · Yin · Kundalini</span></div><div class="ac-item"><span class="ac-e">🌬️</span><span class="ac-n">Breathwork</span><span class="ac-sub">Holotropic · Transformational · Pranayama</span></div><div class="ac-item"><span class="ac-e">💆</span><span class="ac-n">Bodyworkers</span><span class="ac-sub">Reiki · Craniosacral · Myofascial</span></div><div class="ac-item"><span class="ac-e">✨</span><span class="ac-n">Energy Workers</span><span class="ac-sub">Acupuncture · Polarity · Chakra</span></div><div class="ac-item"><span class="ac-e">🌙</span><span class="ac-n">Spiritual Guides</span><span class="ac-sub">Ritual · Sacred Space</span></div><div class="ac-item"><span class="ac-e">🔮</span><span class="ac-n">Intuitives &amp; Readers</span><span class="ac-sub">Tarot · Astrology · Divination</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── FIELD DIAGNOSTIC ───────────────── -->
+<!-- mattern: visible infrastructure. victor: direct manipulation. -->
+<section class="field-section">
+  <div class="field-inner">
+    <div class="field-header">
+      <div class="kicker">signal · 004 · the instrument</div>
+      <h2>FIELD reads what your <em>BODY</em> is already doing</h2>
+    </div>
+    <div class="field-panel">
+      <div class="field-panel-header">
+        <span class="led"></span>
+        <span>FIELD_READOUT · demo mode</span>
+        <span class="sp"></span>
+        <span class="ts" id="panelTs">—</span>
+      </div>
+      <div class="field-grid">
+        <div class="field-readout">
+          <h3>current state</h3>
+          <div class="big"><em>voltage</em> <span style="color:var(--thermal-cool); font-family: var(--serif); font-style: italic; font-size: 0.55em;">◇</span></div>
+          <div class="small">ventral peak · creative overflow · alive</div>
+          <div class="label">all six · dorsal → ventral</div>
+          <div class="state-chips" id="stateChips">
+            <span class="chip" data-state="SLICKVEIL" title="dorsal vagal freeze"><span class="g">◐</span> slickveil</span>
+            <span class="chip" data-state="LOWLINE" title="low dorsal deliberate"><span class="g">◌</span> lowline</span>
+            <span class="chip" data-state="SLIPCORE" title="sympathetic rising"><span class="g">◎</span> slipcore</span>
+            <span class="chip" data-state="FRAYMARK" title="sympathetic→ventral threshold"><span class="g">●</span> fraymark</span>
+            <span class="chip on" data-state="VOLTAGE" title="ventral peak, creative overflow"><span class="g">◇</span> voltage</span>
+            <span class="chip" data-state="CLEARMARK" title="ventral regulated"><span class="g">○</span> clearmark</span>
+          </div>
+          <div class="label" style="margin-top: 14px;">live demo. text a sentence below · the instrument classifies.</div>
+        </div>
+        <div class="field-readout">
+          <h3>rhythm · 24h</h3>
+          <div class="field-waves" id="waves"></div>
+          <div class="label">dominant · thermal-cool · 440hz</div>
+        </div>
+        <div class="field-readout">
+          <h3>system · tech stack visible</h3>
+          <div class="field-table">
+            <div class="row"><span class="k">felt</span><span class="v green">online</span></div>
+            <div class="row"><span class="k">embodied</span><span class="v green">online</span></div>
+            <div class="row"><span class="k">intelligence</span><span class="v green">online</span></div>
+            <div class="row"><span class="k">living</span><span class="v green">online</span></div>
+            <div class="row"><span class="k">data</span><span class="v cool">sensitive</span></div>
+            <div class="row"><span class="k">source</span><span class="v">you</span></div>
+          </div>
+          <div class="label" style="margin-top: 14px;">n8n · claude · sms · ntfy · nocodb</div>
+        </div>
+      </div>
+    </div>
+    <p class="field-caption">
+      <b>what FIELD does:</b> a real-time somatic intervention network that <b>turns "I feel…" inputs into micro-invitations</b> in a 60-second feedback loop. adaptive · it learns which states precede others, what protocols actually land for you, which days require more or less scaffolding. built on <b>ecological momentary assessment</b> (real-time, not recall) and <b>SMART trial logic</b> (adjusts to your response). the longer you use it, the sharper you get at reading yourself · and you have the receipts.
+    </p>
+    <div class="field-input">
+      <input id="fieldInput" placeholder="describe how the body feels right now (one sentence)…" />
+      <button id="fieldRead">read</button>
+    </div>
+    <div class="dims-block">
+      <div class="dims-head">
+        <span class="dims-kicker">// classification depth · 35 dimensions per state</span>
+        <a href="./states/" class="dims-cta">→ read the full taxonomy</a>
+      </div>
+      <div class="dims-grid">
+        <span class="dim">vagal mode</span>
+        <span class="dim">HRV signature</span>
+        <span class="dim">brain waves</span>
+        <span class="dim">DMN activity</span>
+        <span class="dim">body zones</span>
+        <span class="dim">muscle tone</span>
+        <span class="dim">breath</span>
+        <span class="dim">gaze</span>
+        <span class="dim">temperature</span>
+        <span class="dim">cognitive pattern</span>
+        <span class="dim">time perception</span>
+        <span class="dim">defense mechanism</span>
+        <span class="dim">creative behavior</span>
+        <span class="dim">block pattern</span>
+        <span class="dim">polarity</span>
+        <span class="dim">element</span>
+        <span class="dim">chakra</span>
+        <span class="dim">astrological house</span>
+        <span class="dim">quantum principle</span>
+        <span class="dim">intervention goal</span>
+        <span class="dim">intervention approach</span>
+        <span class="dim">intervention risk</span>
+        <span class="dim">microshift protocol</span>
+        <span class="dim">verbs allowed</span>
+        <span class="dim">verbs banned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- live-signal section moved to /cases/ on 2026-04-21 · credibility proof moved to findings page where numbers live -->
+
+<!-- ─────────────────────── SERVICES ───────────────────────── -->
+<!-- arcangel surfware: the offering IS the position. -->
+<!-- july: first-person why, not third-person benefit list. -->
+<section class="services-section">
+  <div class="services-inner">
+    <div class="services-header">
+      <div>
+        <div class="kicker">signal · 005 · four doors</div>
+        <h2>pick a <em>DOOR</em>. everything fits into one.</h2>
+      </div>
+      <p class="cite">four domains · four ways in. tap a door to see what's inside. everything lives on the <a href="./services/" style="color: var(--thermal-hot);">full services page</a> and the <a href="./depths/" style="color: var(--thermal-hot);">depths map</a>.</p>
+    </div>
+
+    <div class="door-grid">
+      <a href="./services/#subscribe" class="door door-somatic">
+        <div class="door-num">01</div>
+        <div class="door-kind">somatic · field</div>
+        <h3>body-first tuning</h3>
+        <p class="door-lead">the instrument. starts with a free 7-day sms trial. goes deeper through sessions, containers, and the full cosmic profile.</p>
+        <div class="door-lead-items">
+          <span class="door-item"><span class="door-item-price">$0</span>FIELD 7-day trial</span>
+          <span class="door-item"><span class="door-item-price">$33/mo</span>FIELD base</span>
+          <span class="door-item"><span class="door-item-price">$77</span>the check-in</span>
+          <span class="door-item"><span class="door-item-price">$222+</span>the container</span>
+        </div>
+        <div class="door-more">+ 2 more inside →</div>
+      </a>
+
+      <a href="./services/#sessions" class="door door-creative">
+        <div class="door-num">02</div>
+        <div class="door-kind">creative · direction</div>
+        <h3>scoped design + strategy</h3>
+        <p class="door-lead">intake → agreement → work → synthesis. scope emerges from the person. visual, brand, ux, strategy · whatever your shape needs.</p>
+        <div class="door-lead-items">
+          <span class="door-item"><span class="door-item-price">$500+</span>creative direction · scoped</span>
+        </div>
+        <div class="door-more">real clients: salon owners · beauty pros · artists · founders →</div>
+      </a>
+
+      <a href="./services/#projects" class="door door-tech">
+        <div class="door-num">03</div>
+        <div class="door-kind">tech · infrastructure</div>
+        <h3>your own nervous system in code</h3>
+        <p class="door-lead">ai consultation, automation builds, full-stack agency work, memory palace infra, and custom agents. you always own the keys. <span style="color: var(--highlighter);">maddie v0.1.0-alpha is open source.</span></p>
+        <div class="door-lead-items">
+          <span class="door-item"><span class="door-item-price">$199</span>AI literacy course</span>
+          <span class="door-item"><span class="door-item-price">$200</span>AI tuning · 1:1</span>
+          <span class="door-item"><span class="door-item-price">$444</span>stack audit</span>
+          <span class="door-item"><span class="door-item-price">$1.5k+</span>the system</span>
+        </div>
+        <div class="door-more">+ 4 more inside · mempalace · agent companion · full build · retainer →</div>
+      </a>
+
+      <a href="./services/#organizations" class="door door-org">
+        <div class="door-num">04</div>
+        <div class="door-kind">org · B2B only</div>
+        <h3>trustmatch inside your institution</h3>
+        <p class="door-lead">behavioral compatibility engine deployed for 5–50 people. 8 dimensions · 55 peer-reviewed citations. piloted inside a 60-person creative agency.</p>
+        <div class="door-lead-items">
+          <span class="door-item"><span class="door-item-price">$10–25k</span>trustmatch org deployment</span>
+        </div>
+        <div class="door-more">per-engagement · one priced exception · everywhere else TrustMatch is invisible →</div>
+      </a>
+    </div>
+
+    <p class="door-footer">all services live on <a href="./services/">/services</a> · the full progression from door to depth lives on <a href="./depths/">/depths</a></p>
+  </div>
+</section>
+
+<!-- ─────────────────────── BUILDING IN PUBLIC ─────────────── -->
+<!-- tender-tech signal · the cookie is the wink. -->
+<section class="oss-strip">
+  <div class="oss-inner">
+    <div class="oss-cookie" aria-hidden="true"></div>
+    <div class="oss-copy">
+      <div class="oss-kicker">signal · 005b · open source</div>
+      <h3>also building <em>maddie</em> in public.</h3>
+      <p>episodic memory engine · 59k fingerprinted episodes · 13k emergent wings. v0.1.0-alpha is live on github. rest of the kitchen is next.</p>
+    </div>
+    <a href="./open-source/" class="oss-cta">see what's cooking →</a>
+  </div>
+</section>
+
+<!-- ─────────────────────── EMAIL + FREE DOWNLOAD ─────────── -->
+<section class="signal-in">
+  <img class="bg-still" src="/museshift-preview/muse-assets/VISUALS/MOSHED/MUSESHIFT%205-moshed-06-16-18-14-39-298.png" alt="" aria-hidden="true">
+  <div class="signal-in-inner">
+    <div>
+      <div class="kicker">signal · 005c · free drop</div>
+      <h2>take the <em>CREATIVE REMAP</em> home.</h2>
+      <p class="lead">a 20-page workbook i made for when your work feels scattered. diagnostic prompts · body-first exercises · the exact questions i ask paying clients in session. yours, no strings.</p>
+      <div class="download-preview">
+        <span class="ico">⎘</span>
+        <div>
+          <b>pdf · 20 pages · 7.9 mb</b><br>
+          creative remap · diagnostic workbook<br>
+          <span style="color: var(--ink-dim); font-size: 11px;">drop your email and it's yours</span>
+        </div>
+      </div>
+    </div>
+    <form class="signal-in-form" id="emlist-form" novalidate autocomplete="on">
+      <div class="form-k">// free drop + occasional field updates</div>
+      <input type="email" id="emlist-email" name="email" required placeholder="you@wherever.com" autocomplete="email" inputmode="email">
+      <button type="submit" id="emlist-btn">get the workbook →</button>
+      <p class="note">one email. no daily newsletter. one-click unsubscribe. no tracking pixels.</p>
+      <div class="err" id="emlist-err"></div>
+      <div class="success" id="emlist-success">
+        <b style="color: var(--slime);">✓ you're in.</b><br>
+        click below for your copy · i also emailed it to you.
+        <br><a href="/museshift-preview/governed/downloads/creative-remap.pdf" download>download creative remap.pdf ↓</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ─────────────────────── DOCTRINE / GLYPHS ─────────────── -->
+<!-- lorde: master's tools. hooks: teaching to transgress. -->
+<section class="glyphs-section">
+  <div class="glyphs-inner">
+    <div class="glyphs-header">
+      <div>
+        <div class="kicker">signal · 006 · the eight</div>
+        <h2>how we <em>HOLD</em> the signal</h2>
+      </div>
+      <p class="cite">the <b>operating doctrine</b> behind every service. if something i build breaks one of these, it breaks the whole thing.</p>
+    </div>
+    <div class="glyph-grid">
+      <details class="glyph hot"><summary><div class="num">01</div><h4>the source owns the signal.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>your data stays with you. insight is returned to the source. one-click delete. always.</p><div class="tag">ritual</div></div></details>
+      <details class="glyph cool"><summary><div class="num">02</div><h4>coin your own language.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>if the existing vocabulary doesn't fit, we make a new one. FIELD states are named things, not therapeutic labels.</p><div class="tag">glitch</div></div></details>
+      <details class="glyph lime"><summary><div class="num">03</div><h4>test the limit. take the unlimited.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>the system errs toward letting you in, not gating you out. no scarcity-as-design.</p><div class="tag">bleed</div></div></details>
+      <details class="glyph pink"><summary><div class="num">04</div><h4>maintenance is the posture.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>the instrument lives on real servers that get patched. infrastructure is visible and named.</p><div class="tag">static</div></div></details>
+      <details class="glyph slime"><summary><div class="num">05</div><h4>memory as practice.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>what the system remembers about you is editable, surfaceable, deletable.</p><div class="tag">ritual</div></div></details>
+      <details class="glyph violet"><summary><div class="num">06</div><h4>measurement as armor.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>what gets read is your choice. precision is a form of protection · nothing quantified without you knowing why.</p><div class="tag">glamour</div></div></details>
+      <details class="glyph butter"><summary><div class="num">07</div><h4>time is a construct.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>no streaks. no "days in a row." your rhythm, not the app's.</p><div class="tag">glitch</div></div></details>
+      <details class="glyph chrome"><summary><div class="num">08</div><h4>refusal is design.</h4><span class="g-arrow" aria-hidden="true">▼</span></summary><div class="g-body"><p>every feature carries a refusal. care precedes growth. always.</p><div class="tag">static</div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── GOVERNANCE PANEL ──────────────── -->
+<!-- farocki: phantom images visible.
+     2026-04-21 · thinker-strip restyled as citation section · numbered footnotes · mono throughout. -->
+<section class="governance-section">
+  <div class="governance-inner">
+    <div class="lead">
+      <div class="kicker">signal · 007 · lineage</div>
+      <h2>the thinkers <em>UNDER</em> this</h2>
+      <p>the body of work this system stands on. certifications, seminar lineages, and the manifestos that made the vocabulary.</p>
+    </div>
+    <div class="citation-list" role="list" aria-label="thinkers and lineages">
+      <details class="cite-entry">
+        <summary><span class="cite-num">01</span><span class="cite-cat">polyvagal theory</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">stephen porges · deb dana.</span><span class="cite-note">foundation for the 7-state classification · autonomic read-outs as body data.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">02</span><span class="cite-cat">somatic experiencing</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">peter levine.</span><span class="cite-note">discharge and completion as non-pathologizing frames for overwhelm.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">03</span><span class="cite-cat">embodied trauma</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">bessel van der kolk.</span><span class="cite-note">the body keeps the score · quantified as a default assumption, not a flourish.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">04</span><span class="cite-cat">embodied cognition</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">francisco varela · antonio damasio.</span><span class="cite-note">cognition lives in the body. this is why FIELD reads states, not thoughts.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">05</span><span class="cite-cat">archetypal psychology</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">james hillman · c.g. jung.</span><span class="cite-note">states as characters, not diagnoses. FIELD names the archetype rather than labeling the person.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">06</span><span class="cite-cat">posthuman design</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">donna haraway · n. katherine hayles.</span><span class="cite-note">cyborg / distributed-cognition framing for the instrument · the body + the system, not body vs. system.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">07</span><span class="cite-cat">liberation pedagogy</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">bell hooks · paulo freire.</span><span class="cite-note">the user is the expert. the system returns insight to the source.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">08</span><span class="cite-cat">decolonial lineage</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">audre lorde · frantz fanon · sylvia wynter · gloria anzaldúa.</span><span class="cite-note">refusal as design · language-coining as sovereign act · FIELD states as new vocabulary.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">09</span><span class="cite-cat">glitch feminism</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">legacy russell.</span><span class="cite-note">error as authorship. datamosh as aesthetic protocol.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">10</span><span class="cite-cat">habit science</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">bj fogg.</span><span class="cite-note">tiny triggers over willpower · the 7-day trial architecture inherits this.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">11</span><span class="cite-cat">tao · flow</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">lao tzu.</span><span class="cite-note">refusal of forcing. deferral as design, not failure.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">12</span><span class="cite-cat">quantum consciousness</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">amit goswami.</span><span class="cite-note">states as fields, not fixed points. the engine reads superposition.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">13</span><span class="cite-cat">expressive arts</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">carl rogers.</span><span class="cite-note">unconditional regard as architecture. the instrument doesn't correct you.</span></div>
+      </details>
+      <details class="cite-entry">
+        <summary><span class="cite-num">14</span><span class="cite-cat">memory reconsolidation</span><span class="cite-arrow" aria-hidden="true">▼</span></summary>
+        <div class="cite-body"><span class="cite-name">bruce ecker.</span><span class="cite-note">memory is editable · which is why FIELD's record of you is editable, too.</span></div>
+      </details>
+    </div>
+    <p class="cite-foot">full bibliography on <a href="./methodology/">/methodology</a> · every state has specific peer-reviewed citations.</p>
+  </div>
+</section>
+
+<!-- ─────────────────────── FOOT ──────────────────────────── -->
+<section class="foot">
+  <div class="foot-inner">
+    <h2>if this reads as <em>TOO MUCH</em> · good.</h2>
+
+    <div class="foot-nav" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin: 26px 0; font-family: var(--mono); font-size: 12px;">
+      <div>
+        <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;">the work</div>
+        <a href="./what-is-field/" style="display: block; padding: 2px 0;">what is field</a>
+        <a href="./states/" style="display: block; padding: 2px 0;">the 7 states</a>
+        <a href="./doctrine/" style="display: block; padding: 2px 0;">the 8 doctrine</a>
+        <a href="./methodology/" style="display: block; padding: 2px 0;">methodology</a>
+      </div>
+      <div>
+        <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;">phases</div>
+        <a href="./ignition/" style="display: block; padding: 2px 0;">01 ignition</a>
+        <a href="./fuse/" style="display: block; padding: 2px 0;">02 fuse</a>
+        <a href="./sync/" style="display: block; padding: 2px 0;">03 sync</a>
+        <a href="./flow/" style="display: block; padding: 2px 0;">04 flow</a>
+        <a href="./field-phase/" style="display: block; padding: 2px 0;">05 field</a>
+      </div>
+      <div>
+        <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;">explore</div>
+        <a href="./depths/" style="display: block; padding: 2px 0;">depths</a>
+        <a href="./cases/" style="display: block; padding: 2px 0;">cases</a>
+        <a href="./about/" style="display: block; padding: 2px 0;">about</a>
+        <a href="./send-a-signal/" style="display: block; padding: 2px 0; color: var(--thermal-hot);">send a signal →</a>
+        <a href="./open-source/" style="display: block; padding: 2px 0; color: var(--butter, #f5c87c);">open source · maddie 🍪</a>
+        <a href="https://github.com/MUSESHIFT/maddie/releases/tag/v0.1.0-alpha" target="_blank" style="display: block; padding: 2px 0;">github release ↗</a>
+      </div>
+      <div>
+        <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;">terms</div>
+        <a href="./privacy/" style="display: block; padding: 2px 0;">privacy</a>
+        <a href="./terms/" style="display: block; padding: 2px 0;">terms</a>
+        <a href="./data-use/" style="display: block; padding: 2px 0;">data use</a>
+        <a href="./accessibility/" style="display: block; padding: 2px 0;">accessibility</a>
+        <a href="./refund/" style="display: block; padding: 2px 0;">refund</a>
+      </div>
+    </div>
+
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="./sitemap/">site map</a>
+    </div>
+    <div class="col">
+      <b>muse_shift llc</b> · massachusetts · incorporated november 2025 · proprietary ip, alexis monette. &copy; 2025–2026.<br>
+      <b>positioned from:</b> boston ·
+      <b>doctrine:</b> the source owns the signal ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ the source owns the signal ▲</span>
+  <span>muse_shift positioned from boston</span>
+  <span class="pink">▼ refusal is design ▼</span>
+  <span class="cool">felt · embodied · intelligence · living · data</span>
+  <span class="hot">▲ hold the frequency ▲</span>
+  <span>muse_shift positioned from boston</span>
+  <span class="pink">▼ refusal is design ▼</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const l = document.getElementById('liveTs'); if (l) l.textContent = ts;
+  const p = document.getElementById('panelTs'); if (p) p.textContent = ts;
+  const t = document.getElementById('tuned'); if (t) t.textContent = ts;
+  const pt = document.getElementById('posTuned'); if (pt) pt.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+
+// ═══ email list + free download ═══════════════════════════
+(function(){
+  const form = document.getElementById('emlist-form');
+  if (!form) return;
+  const btn = document.getElementById('emlist-btn');
+  const errBox = document.getElementById('emlist-err');
+  const successBox = document.getElementById('emlist-success');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox.classList.remove('show');
+    const email = document.getElementById('emlist-email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errBox.textContent = '// enter a valid email';
+      errBox.classList.add('show');
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'sending…';
+    try {
+      const r = await fetch('/museshift-preview/api/free-field-signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: email.split('@')[0],
+          phone_or_email: email,
+          intent: 'creative-remap-download',
+        }),
+      });
+      if (r.ok) {
+        form.querySelector('input').style.display = 'none';
+        form.querySelector('.form-k').style.display = 'none';
+        form.querySelector('.note').style.display = 'none';
+        btn.style.display = 'none';
+        successBox.classList.add('show');
+      } else {
+        errBox.textContent = '// something went sideways · try again';
+        errBox.classList.add('show');
+        btn.disabled = false; btn.textContent = 'get the workbook →';
+      }
+    } catch (err) {
+      errBox.textContent = '// network hiccup · try again';
+      errBox.classList.add('show');
+      btn.disabled = false; btn.textContent = 'get the workbook →';
+    }
+  });
+})();
+
+// live-pulse JS moved to /cases/ on 2026-04-21 · findings page owns live engine read-out
+
+// animated FIELD waves · slime / cool / hot distribution
+(function(){
+  const w = document.getElementById('waves'); if (!w) return;
+  const N = 60;
+  const arr = Array.from({length: N}, (_, i) => ({
+    v: 0.3 + 0.7 * Math.abs(Math.sin(i * 0.3) * Math.cos(i * 0.08) + (Math.random() - 0.5) * 0.2),
+    c: ['','hot','slime'][Math.floor(Math.random() * 3)]
+  }));
+  w.innerHTML = arr.map(x => `<div class="bar ${x.c}" style="height:${Math.floor(x.v*100)}%"></div>`).join('');
+  let tick = 0;
+  setInterval(() => {
+    const bars = w.children;
+    tick++;
+    for (let i = 0; i < bars.length; i++) {
+      const v = 0.3 + 0.7 * Math.abs(Math.sin((i + tick) * 0.28) * Math.cos((i + tick) * 0.08) + (Math.random() - 0.5) * 0.2);
+      bars[i].style.height = Math.floor(v * 100) + '%';
+    }
+  }, 260);
+})();
+
+// FIELD input · direct manipulation
+(function(){
+  const btn = document.getElementById('fieldRead');
+  const input = document.getElementById('fieldInput');
+  const bigEl = document.querySelector('.field-readout .big em');
+  const smallEl = document.querySelector('.field-readout .small');
+  const marker = document.querySelector('.field-spectrum .marker');
+  if (!btn || !input) return;
+  async function read() {
+    const text = input.value.trim(); if (!text) return;
+    btn.textContent = 'reading…'; btn.disabled = true;
+    try {
+      const r = await fetch('https://n8n.museshift.com/webhook/field-portal', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ text })
+      });
+      const d = await r.json();
+      if (d.state) {
+        const state = String(d.state).toUpperCase();
+        const stateLower = state.toLowerCase();
+        const glyphs = { SLICKVEIL: '◐', LOWLINE: '◌', SLIPCORE: '◎', FRAYMARK: '●', VOLTAGE: '◇', CLEARMARK: '○' };
+        bigEl.innerHTML = `${stateLower} <span style="color:var(--thermal-cool); font-family: var(--serif); font-style: italic; font-size: 0.55em;">${glyphs[state] || ''}</span>`;
+        smallEl.textContent = d.essence || d.definition || '→ tuned';
+        document.querySelectorAll('.state-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.state === state));
+      } else {
+        bigEl.textContent = 'fraymark';
+        smallEl.textContent = '→ edge of language';
+      }
+    } catch (e) {
+      bigEl.textContent = 'slickveil';
+      smallEl.textContent = '→ signal unreachable';
+    }
+    btn.textContent = 'read'; btn.disabled = false;
+  }
+  btn.addEventListener('click', read);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') read(); });
+})();
+
+// ═══ accordion · desktop-open, mobile-collapsed behavior ═══════
+// section 006 (glyph-grid) + section 007 (citation-list).
+// on desktop (>720px) all <details> stay open · on mobile they start collapsed.
+(function(){
+  const MOBILE_QUERY = window.matchMedia('(max-width: 720px)');
+  const targets = document.querySelectorAll('.glyph-grid > details.glyph, .citation-list > details.cite-entry');
+
+  function sync(){
+    const isMobile = MOBILE_QUERY.matches;
+    targets.forEach(d => {
+      if (isMobile) {
+        // collapse by default on mobile · don't touch user's manual toggles after first paint
+        if (!d.dataset.touched) d.removeAttribute('open');
+      } else {
+        d.setAttribute('open', '');
+      }
+    });
+  }
+  // mark user-touched so we don't undo their toggle during scroll/resize within mobile
+  targets.forEach(d => {
+    d.addEventListener('toggle', () => { d.dataset.touched = '1'; });
+  });
+
+  sync();
+  MOBILE_QUERY.addEventListener('change', () => {
+    // on viewport crossing the breakpoint, reset touched state so new mode takes effect
+    targets.forEach(d => { delete d.dataset.touched; });
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

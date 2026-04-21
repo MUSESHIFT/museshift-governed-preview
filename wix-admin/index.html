@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>muse_shift · wix admin · headless</title>
+<link rel="icon" type="image/png" href="/museshift-preview/governed/assets/maddie.png">
+<link rel="stylesheet" href="../shared.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&display=swap" rel="stylesheet">
+<script src="/museshift-preview/governed/nav.js" defer></script>
+<style>
+  .adm-page { min-height: 100vh; }
+
+  /* header */
+  .adm-head {
+    padding: 40px 36px 30px; border-bottom: 1px solid var(--chrome-mid);
+    background: radial-gradient(ellipse at 10% 0%, rgba(255,90,10,0.15), transparent 60%), var(--paper);
+  }
+  .adm-head-inner { max-width: 1600px; margin: 0 auto; }
+  .adm-head .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 8px; display: inline-block; margin-bottom: 14px;
+  }
+  .adm-head h1 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(36px, 5vw, 68px); line-height: 1;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .adm-head h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--highlighter); color: var(--deep-purple); padding: 0 10px;
+  }
+  .adm-head .sub { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); max-width: 72ch; line-height: 1.7; }
+
+  /* tabs */
+  .adm-tabs {
+    display: flex; gap: 0; border-bottom: 1px solid var(--chrome-mid);
+    padding: 0 36px; background: var(--paper-cool); overflow-x: auto;
+  }
+  .adm-tab {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 18px; color: var(--ink-soft); cursor: pointer; background: transparent; border: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
+  }
+  .adm-tab:hover { color: var(--ink); }
+  .adm-tab.is-active { color: var(--highlighter); border-bottom-color: var(--highlighter); }
+
+  /* body */
+  .adm-body { padding: 28px 36px 80px; max-width: 1600px; margin: 0 auto; }
+
+  .adm-toolbar {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    padding: 14px 0 20px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .adm-toolbar .count { color: var(--highlighter); font-size: 14px; letter-spacing: 0.02em; }
+  .adm-toolbar button {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 8px 14px; background: transparent; color: var(--ink); border: 1px solid var(--chrome-mid);
+    cursor: pointer;
+  }
+  .adm-toolbar button:hover { border-color: var(--thermal-hot); color: var(--thermal-hot); }
+  .adm-toolbar input[type=search] {
+    flex: 1; max-width: 320px;
+    background: var(--paper-cool); color: var(--ink); border: 1px solid var(--chrome-mid);
+    padding: 8px 12px; font-family: var(--mono); font-size: 12px;
+  }
+  .adm-toolbar input[type=search]:focus { outline: none; border-color: var(--thermal-hot); }
+
+  /* table */
+  .adm-tbl { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+  .adm-tbl th {
+    text-align: left; padding: 10px 12px; font-weight: 400;
+    color: var(--ink-dim); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    border-bottom: 1px solid var(--chrome-mid); background: var(--paper-cool); position: sticky; top: var(--nav-h, 62px); z-index: 5;
+  }
+  .adm-tbl td {
+    padding: 12px; border-bottom: 1px solid rgba(243, 236, 221, 0.08);
+    color: var(--ink-soft); vertical-align: top;
+  }
+  .adm-tbl tr:hover td { background: rgba(255, 90, 10, 0.04); color: var(--ink); }
+  .adm-tbl td.price { color: var(--highlighter); font-weight: 700; }
+  .adm-tbl td.name { color: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+  .adm-tbl td.status.live { color: var(--slime); }
+  .adm-tbl td.status.hidden { color: var(--ink-dim); }
+  .adm-tbl td a { color: var(--thermal-cool); text-decoration: none; }
+  .adm-tbl td a:hover { text-decoration: underline; }
+
+  .adm-empty {
+    padding: 60px 0; text-align: center; color: var(--ink-dim);
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  .pane { display: none; }
+  .pane.is-active { display: block; }
+
+  .adm-banner {
+    padding: 12px 16px; background: rgba(31,194,127,0.1); border-left: 3px solid var(--slime);
+    font-family: var(--mono); font-size: 12px; color: var(--ink); margin-bottom: 20px;
+  }
+  .adm-banner.warn { background: rgba(255,90,10,0.1); border-left-color: var(--thermal-hot); }
+
+  .muted { color: var(--ink-dim); }
+  .tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 2px 8px; border: 1px solid currentColor; margin-right: 4px; color: var(--ink-dim);
+  }
+  .tag.live { color: var(--slime); }
+  .tag.hidden { color: var(--ink-dim); }
+  .tag.butter { color: #f5c87c; }
+
+  /* row actions */
+  .adm-tbl td.actions { white-space: nowrap; text-align: right; }
+  .adm-tbl button.row-act {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 4px 8px; background: transparent; color: var(--ink-soft);
+    border: 1px solid var(--chrome-lo); cursor: pointer; margin-left: 4px;
+  }
+  .adm-tbl button.row-act:hover { border-color: var(--thermal-hot); color: var(--thermal-hot); }
+  .adm-tbl button.row-act.danger:hover { border-color: var(--pink); color: var(--pink); }
+
+  /* primary toolbar button */
+  .adm-toolbar button.primary {
+    background: var(--thermal-hot); color: var(--paper); border-color: var(--thermal-hot);
+    font-weight: 700;
+  }
+  .adm-toolbar button.primary:hover {
+    color: var(--paper); border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px);
+  }
+
+  /* banner */
+  .adm-flash {
+    padding: 10px 14px; margin: 0 0 14px; font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.04em; border-left: 3px solid var(--slime);
+    background: rgba(31,194,127,0.12); color: var(--ink);
+  }
+  .adm-flash.error { border-left-color: var(--thermal-hot); background: rgba(255,90,10,0.14); color: var(--ink); }
+
+  /* modal */
+  .adm-overlay {
+    position: fixed; inset: 0; z-index: 900;
+    background: rgba(5,4,3,0.82); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px; overflow-y: auto;
+  }
+  .adm-modal {
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--chrome-mid); border-top: 3px solid var(--thermal-hot);
+    width: 100%; max-width: 560px; max-height: calc(100vh - 80px); overflow-y: auto;
+    padding: 28px 30px; position: relative;
+    box-shadow: 8px 8px 0 rgba(255,90,10,0.25);
+  }
+  .adm-modal h3 {
+    font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.1;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .adm-modal .mod-kicker {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--thermal-hot); margin-bottom: 12px; display: block;
+  }
+  .adm-modal .mod-close {
+    position: absolute; top: 10px; right: 12px; background: transparent; border: none;
+    color: var(--ink-dim); font-family: var(--mono); font-size: 14px; cursor: pointer;
+  }
+  .adm-modal .mod-close:hover { color: var(--thermal-hot); }
+  .adm-modal label {
+    display: block; margin-top: 14px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .adm-modal input[type=text],
+  .adm-modal input[type=number],
+  .adm-modal textarea,
+  .adm-modal select {
+    width: 100%; margin-top: 5px; padding: 8px 10px;
+    background: var(--paper-cool); color: var(--ink);
+    border: 1px solid var(--chrome-mid);
+    font-family: var(--mono); font-size: 13px;
+  }
+  .adm-modal input:focus, .adm-modal textarea:focus, .adm-modal select:focus {
+    outline: none; border-color: var(--thermal-hot);
+  }
+  .adm-modal textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+  .adm-modal .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .adm-modal .chk {
+    display: flex; align-items: center; gap: 8px; margin-top: 14px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+  .adm-modal .chk input { margin: 0; }
+  .adm-modal .radio-group {
+    display: flex; flex-direction: column; gap: 6px; margin-top: 6px;
+    font-family: var(--mono); font-size: 12px; color: var(--ink);
+  }
+  .adm-modal .radio-group label {
+    display: flex; align-items: center; gap: 8px; margin: 0;
+    text-transform: none; letter-spacing: 0.02em; font-size: 12px; color: var(--ink);
+  }
+  .adm-modal .radio-group .sub-field { margin-left: 22px; margin-top: 6px; display: none; }
+  .adm-modal .radio-group .sub-field.on { display: block; }
+  .adm-modal .mod-actions {
+    display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px;
+    padding-top: 18px; border-top: 1px solid var(--chrome-lo);
+  }
+  .adm-modal .mod-actions button {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 9px 16px; background: transparent; color: var(--ink);
+    border: 1px solid var(--chrome-mid); cursor: pointer;
+  }
+  .adm-modal .mod-actions button:hover { border-color: var(--thermal-hot); color: var(--thermal-hot); }
+  .adm-modal .mod-actions button.cta {
+    background: var(--thermal-hot); color: var(--paper); border-color: var(--thermal-hot); font-weight: 700;
+  }
+  .adm-modal .mod-actions button.cta:hover {
+    color: var(--paper); border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px);
+  }
+  .adm-modal .mod-actions button[disabled] { opacity: 0.5; cursor: wait; }
+  .adm-modal .mod-err {
+    margin-top: 14px; padding: 8px 10px; background: rgba(255,90,10,0.12);
+    border-left: 3px solid var(--thermal-hot); font-family: var(--mono); font-size: 11px;
+    color: var(--ink); display: none;
+  }
+  .adm-modal .mod-err.on { display: block; }
+</style>
+</head>
+<body class="adm-page">
+
+<section class="adm-head">
+  <div class="adm-head-inner">
+    <div class="kicker">signal · admin · wix headless</div>
+    <h1>manage wix · <em>WITHOUT OPENING WIX</em>.</h1>
+    <p class="sub">
+      services · plans · bookings · members · orders. read-only first pass — wired live to Wix Bookings v2 + Pricing Plans v2. no more logging into wix.com to check what's happening.
+    </p>
+  </div>
+</section>
+
+<nav class="adm-tabs">
+  <button class="adm-tab is-active" data-pane="services">services</button>
+  <button class="adm-tab" data-pane="plans">plans</button>
+  <button class="adm-tab" data-pane="bookings">bookings</button>
+  <button class="adm-tab" data-pane="members">members</button>
+  <button class="adm-tab" data-pane="orders">orders</button>
+  <button class="adm-tab" data-pane="categories">categories</button>
+</nav>
+
+<div class="adm-body">
+
+  <!-- SERVICES -->
+  <section class="pane is-active" id="pane-services">
+    <div id="services-flash"></div>
+    <div class="adm-toolbar">
+      <span>services: <span class="count" id="services-count">—</span></span>
+      <input type="search" id="services-filter" placeholder="filter by name…">
+      <button onclick="loadServices()">↻ refresh</button>
+      <button class="primary" onclick="openServiceModal()">+ new service</button>
+    </div>
+    <table class="adm-tbl">
+      <thead><tr>
+        <th style="width: 26%">name</th>
+        <th>type</th>
+        <th>price</th>
+        <th>duration</th>
+        <th>status</th>
+        <th>tagline</th>
+        <th style="width: 1%">actions</th>
+      </tr></thead>
+      <tbody id="services-body"><tr><td colspan="7" class="adm-empty">loading…</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- PLANS -->
+  <section class="pane" id="pane-plans">
+    <div id="plans-flash"></div>
+    <div class="adm-toolbar">
+      <span>plans: <span class="count" id="plans-count">—</span></span>
+      <button onclick="loadPlans()">↻ refresh</button>
+      <button class="primary" onclick="openPlanModal()">+ new plan</button>
+    </div>
+    <table class="adm-tbl">
+      <thead><tr>
+        <th style="width: 28%">name</th>
+        <th>price</th>
+        <th>cycle</th>
+        <th>status</th>
+        <th>description</th>
+        <th style="width: 1%">actions</th>
+      </tr></thead>
+      <tbody id="plans-body"><tr><td colspan="6" class="adm-empty">click tab to load</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="pane" id="pane-bookings">
+    <div class="adm-toolbar">
+      <span>recent bookings: <span class="count" id="bookings-count">—</span></span>
+      <button onclick="loadBookings()">↻ refresh</button>
+    </div>
+    <table class="adm-tbl">
+      <thead><tr>
+        <th>date</th>
+        <th>service</th>
+        <th>contact</th>
+        <th>status</th>
+        <th>paid</th>
+      </tr></thead>
+      <tbody id="bookings-body"><tr><td colspan="5" class="adm-empty">click tab to load</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="pane" id="pane-members">
+    <div class="adm-toolbar">
+      <span>recent members: <span class="count" id="members-count">—</span></span>
+      <button onclick="loadMembers()">↻ refresh</button>
+    </div>
+    <table class="adm-tbl">
+      <thead><tr>
+        <th>name</th>
+        <th>email</th>
+        <th>joined</th>
+        <th>status</th>
+      </tr></thead>
+      <tbody id="members-body"><tr><td colspan="4" class="adm-empty">click tab to load</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="pane" id="pane-orders">
+    <div class="adm-toolbar">
+      <span>recent plan orders: <span class="count" id="orders-count">—</span></span>
+      <button onclick="loadOrders()">↻ refresh</button>
+    </div>
+    <table class="adm-tbl">
+      <thead><tr>
+        <th>date</th>
+        <th>plan</th>
+        <th>buyer</th>
+        <th>status</th>
+        <th>amount</th>
+      </tr></thead>
+      <tbody id="orders-body"><tr><td colspan="5" class="adm-empty">click tab to load</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="pane" id="pane-categories">
+    <div class="adm-toolbar">
+      <span>service categories: <span class="count" id="categories-count">—</span></span>
+      <button onclick="loadCategories()">↻ refresh</button>
+    </div>
+    <table class="adm-tbl">
+      <thead><tr>
+        <th>name</th>
+        <th>id</th>
+        <th>sort</th>
+      </tr></thead>
+      <tbody id="categories-body"><tr><td colspan="3" class="adm-empty">click tab to load</td></tr></tbody>
+    </table>
+  </section>
+
+</div>
+
+<script>
+  const API = '/museshift-preview/api/wix';
+
+  // tabs
+  const tabs = document.querySelectorAll('.adm-tab');
+  const panes = document.querySelectorAll('.pane');
+  const loaded = { services: false, plans: false, bookings: false, members: false, orders: false, categories: false };
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('is-active'));
+    panes.forEach(x => x.classList.remove('is-active'));
+    t.classList.add('is-active');
+    const name = t.dataset.pane;
+    document.getElementById('pane-' + name).classList.add('is-active');
+    if (!loaded[name]) {
+      if (name === 'services') loadServices();
+      if (name === 'plans') loadPlans();
+      if (name === 'bookings') loadBookings();
+      if (name === 'members') loadMembers();
+      if (name === 'orders') loadOrders();
+      if (name === 'categories') loadCategories();
+    }
+  }));
+
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function fmtDate(iso) { if (!iso) return '—'; try { return new Date(iso).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' }); } catch { return iso; } }
+  function price(pay) {
+    try {
+      const v = pay?.fixed?.price?.value ?? pay?.custom?.description ?? null;
+      const c = pay?.fixed?.price?.currency ?? 'USD';
+      if (!v) return '—';
+      return (c === 'USD' ? '$' : c + ' ') + v;
+    } catch { return '—'; }
+  }
+
+  async function jget(path) {
+    const r = await fetch(API + path, { credentials: 'include' });
+    return await r.json();
+  }
+
+  // --- services ---
+  let servicesCache = [];
+  async function loadServices() {
+    const tbody = document.getElementById('services-body');
+    tbody.innerHTML = '<tr><td colspan="7" class="adm-empty">loading…</td></tr>';
+    try {
+      const data = await jget('/services');
+      servicesCache = (data.services || []).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      renderServices(servicesCache);
+      loaded.services = true;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="7" class="adm-empty">error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+  function renderServices(list) {
+    document.getElementById('services-count').textContent = list.length;
+    const tbody = document.getElementById('services-body');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" class="adm-empty">no services</td></tr>'; return; }
+    tbody.innerHTML = list.map(s => {
+      const dur = s.schedule?.availabilityConstraints?.sessionDurations?.[0] ?? '—';
+      const status = s.hidden ? 'hidden' : 'live';
+      const toggleLabel = s.hidden ? 'unhide' : 'hide';
+      return `<tr>
+        <td class="name">${esc(s.name || '—')}</td>
+        <td>${esc(s.type || '—')}</td>
+        <td class="price">${price(s.payment)}</td>
+        <td>${dur}${typeof dur === 'number' ? 'min' : ''}</td>
+        <td class="status ${status}">${status}</td>
+        <td class="muted">${esc(s.tagLine || '')}</td>
+        <td class="actions">
+          <button class="row-act" onclick="openServiceModal('${esc(s.id)}')">edit</button>
+          <button class="row-act" onclick="toggleServiceHidden('${esc(s.id)}')">${toggleLabel}</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+  document.getElementById('services-filter').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim();
+    renderServices(q ? servicesCache.filter(s => (s.name || '').toLowerCase().includes(q)) : servicesCache);
+  });
+
+  // --- plans ---
+  async function loadPlans() {
+    const tbody = document.getElementById('plans-body');
+    tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">loading…</td></tr>';
+    try {
+      const data = await jget('/plans');
+      const list = (data.plans || []).sort((a,b) => (a.name||'').localeCompare(b.name||''));
+      document.getElementById('plans-count').textContent = list.length;
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">no plans</td></tr>'; return; }
+      tbody.innerHTML = list.map(p => {
+        const pricing = p.pricing || {};
+        let priceStr = '—'; let cycle = '—';
+        if (pricing.price?.value !== undefined) priceStr = '$' + pricing.price.value;
+        if (pricing.subscription) cycle = `every ${pricing.subscription.cycleDuration?.count||1} ${(pricing.subscription.cycleDuration?.unit||'MONTH').toLowerCase()}`;
+        else if (pricing.singlePaymentForDuration) cycle = `${pricing.singlePaymentForDuration.count} ${(pricing.singlePaymentForDuration.unit||'day').toLowerCase()}`;
+        else if (pricing.singlePaymentUnlimited) cycle = 'unlimited';
+        const status = p.archived ? 'archived' : (p.public ? 'live' : 'private');
+        const canArchive = !p.archived;
+        return `<tr>
+          <td class="name">${esc(p.name||'—')}</td>
+          <td class="price">${priceStr}</td>
+          <td>${cycle}</td>
+          <td class="status ${status==='live'?'live':'hidden'}">${status}</td>
+          <td class="muted">${esc((p.description||'').slice(0,120))}${p.description && p.description.length>120?'…':''}</td>
+          <td class="actions">${canArchive ? `<button class="row-act danger" onclick="archivePlan('${esc(p.id)}', '${esc((p.name||'').replace(/'/g, "\\'"))}')">archive</button>` : '<span class="muted">·</span>'}</td>
+        </tr>`;
+      }).join('');
+      loaded.plans = true;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="6" class="adm-empty">error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  // --- bookings ---
+  async function loadBookings() {
+    const tbody = document.getElementById('bookings-body');
+    tbody.innerHTML = '<tr><td colspan="5" class="adm-empty">loading…</td></tr>';
+    try {
+      const data = await jget('/bookings');
+      const list = data.bookings || [];
+      document.getElementById('bookings-count').textContent = list.length;
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="5" class="adm-empty">no bookings</td></tr>'; return; }
+      tbody.innerHTML = list.map(b => {
+        const when = b.bookedEntity?.slot?.startDate || b._createdDate;
+        const svc = b.bookedEntity?.title || '—';
+        const contact = b.contactDetails?.firstName ? `${b.contactDetails.firstName} ${b.contactDetails.lastName||''}` : (b.contactDetails?.email || '—');
+        const status = b.status || '—';
+        const paid = b.paymentStatus || '—';
+        return `<tr>
+          <td>${fmtDate(when)}</td>
+          <td class="name">${esc(svc)}</td>
+          <td>${esc(contact)}</td>
+          <td><span class="tag ${status==='CONFIRMED'?'live':''}">${esc(status)}</span></td>
+          <td class="muted">${esc(paid)}</td>
+        </tr>`;
+      }).join('');
+      loaded.bookings = true;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="5" class="adm-empty">error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  // --- members ---
+  async function loadMembers() {
+    const tbody = document.getElementById('members-body');
+    tbody.innerHTML = '<tr><td colspan="4" class="adm-empty">loading…</td></tr>';
+    try {
+      const data = await jget('/members');
+      const list = data.members || [];
+      document.getElementById('members-count').textContent = list.length;
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="4" class="adm-empty">no members</td></tr>'; return; }
+      tbody.innerHTML = list.map(m => {
+        const name = m.contact?.firstName ? `${m.contact.firstName} ${m.contact.lastName||''}` : (m.profile?.nickname || m.loginEmail || '—');
+        const email = m.loginEmail || '—';
+        const joined = m._createdDate;
+        const status = m.status || '—';
+        return `<tr>
+          <td class="name">${esc(name)}</td>
+          <td>${esc(email)}</td>
+          <td>${fmtDate(joined)}</td>
+          <td><span class="tag ${status==='APPROVED'?'live':''}">${esc(status)}</span></td>
+        </tr>`;
+      }).join('');
+      loaded.members = true;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="4" class="adm-empty">error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  // --- orders ---
+  async function loadOrders() {
+    const tbody = document.getElementById('orders-body');
+    tbody.innerHTML = '<tr><td colspan="5" class="adm-empty">loading…</td></tr>';
+    try {
+      const data = await jget('/orders');
+      const list = data.orders || [];
+      document.getElementById('orders-count').textContent = list.length;
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="5" class="adm-empty">no orders</td></tr>'; return; }
+      tbody.innerHTML = list.map(o => {
+        const when = o._createdDate;
+        const plan = o.planName || o.planId || '—';
+        const buyer = o.buyer?.memberId || '—';
+        const status = o.status || '—';
+        const amt = o.pricing?.prices?.[0]?.amount?.total ? '$' + o.pricing.prices[0].amount.total : '—';
+        return `<tr>
+          <td>${fmtDate(when)}</td>
+          <td class="name">${esc(plan)}</td>
+          <td class="muted">${esc(buyer)}</td>
+          <td><span class="tag ${status==='ACTIVE'?'live':''}">${esc(status)}</span></td>
+          <td class="price">${amt}</td>
+        </tr>`;
+      }).join('');
+      loaded.orders = true;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="5" class="adm-empty">error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  // --- categories ---
+  async function loadCategories() {
+    const tbody = document.getElementById('categories-body');
+    tbody.innerHTML = '<tr><td colspan="3" class="adm-empty">loading…</td></tr>';
+    try {
+      const data = await jget('/categories');
+      const list = data.categories || [];
+      document.getElementById('categories-count').textContent = list.length;
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="3" class="adm-empty">no categories</td></tr>'; return; }
+      tbody.innerHTML = list.map(c => `<tr>
+        <td class="name">${esc(c.name||'—')}</td>
+        <td class="muted">${esc(c.id||'')}</td>
+        <td>${c.sortOrder ?? '—'}</td>
+      </tr>`).join('');
+      loaded.categories = true;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="3" class="adm-empty">error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  // ──────────────────────────────────────────────────────────
+  // WRITE OPS
+  // ──────────────────────────────────────────────────────────
+
+  const STAFF_ID = 'a947b552-52be-4a4c-b8ad-68e858abf433';
+
+  async function jsend(method, path, body) {
+    const r = await fetch(API + path, {
+      method,
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const text = await r.text();
+    let json = null;
+    try { json = text ? JSON.parse(text) : {}; } catch { json = { raw: text }; }
+    if (!r.ok) {
+      const msg = (json && (json.message || json.details?.applicationError?.description || json.error)) || `http ${r.status}`;
+      const err = new Error(msg);
+      err.status = r.status; err.body = json;
+      throw err;
+    }
+    return json;
+  }
+
+  function flash(paneName, msg, isError) {
+    const host = document.getElementById(paneName + '-flash');
+    if (!host) return;
+    host.innerHTML = `<div class="adm-flash${isError ? ' error' : ''}">${esc(msg)}</div>`;
+    setTimeout(() => { if (host.firstChild) host.innerHTML = ''; }, 4000);
+  }
+
+  // modal infrastructure
+  let activeOverlay = null;
+  function closeModal() {
+    if (activeOverlay && activeOverlay.parentNode) activeOverlay.parentNode.removeChild(activeOverlay);
+    activeOverlay = null;
+    document.removeEventListener('keydown', escHandler);
+  }
+  function escHandler(e) { if (e.key === 'Escape') closeModal(); }
+  function openOverlay(innerHtml) {
+    closeModal();
+    const ov = document.createElement('div');
+    ov.className = 'adm-overlay';
+    ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(); });
+    const modal = document.createElement('div');
+    modal.className = 'adm-modal';
+    modal.innerHTML = innerHtml;
+    ov.appendChild(modal);
+    document.body.appendChild(ov);
+    activeOverlay = ov;
+    document.addEventListener('keydown', escHandler);
+    return modal;
+  }
+
+  // ── SERVICES ────────────────────────────────────────────────
+
+  function serviceModalHtml(svc) {
+    const isEdit = !!svc;
+    const name = svc?.name || '';
+    const desc = svc?.description || '';
+    const tag = svc?.tagLine || '';
+    const pv = svc?.payment?.fixed?.price?.value ?? '';
+    const dur = svc?.schedule?.availabilityConstraints?.sessionDurations?.[0] ?? 60;
+    const hidden = !!svc?.hidden;
+    return `
+      <button class="mod-close" onclick="closeModal()" aria-label="close">[ esc ]</button>
+      <span class="mod-kicker">${isEdit ? 'edit service' : 'new service'}</span>
+      <h3>${isEdit ? esc(name || 'untitled') : 'new appointment service'}</h3>
+      <form id="svc-form" onsubmit="return false;">
+        <label>name *</label>
+        <input type="text" name="name" value="${esc(name)}" required maxlength="200">
+
+        <label>tagline</label>
+        <input type="text" name="tagLine" value="${esc(tag)}" maxlength="200">
+
+        <label>description</label>
+        <textarea name="description">${esc(desc)}</textarea>
+
+        <div class="row-2">
+          <div>
+            <label>price (usd)</label>
+            <input type="number" name="price" value="${esc(pv)}" min="0" step="1">
+          </div>
+          <div>
+            <label>duration (min)</label>
+            <input type="number" name="duration" value="${esc(dur)}" min="5" step="5">
+          </div>
+        </div>
+
+        <label class="chk"><input type="checkbox" name="hidden" ${hidden ? 'checked' : ''}> hidden from public booking</label>
+
+        <div class="mod-err" id="svc-err"></div>
+        <div class="mod-actions">
+          <button type="button" onclick="closeModal()">cancel</button>
+          <button type="submit" class="cta" id="svc-submit">${isEdit ? 'save changes' : 'create service'}</button>
+        </div>
+      </form>
+    `;
+  }
+
+  function openServiceModal(id) {
+    const svc = id ? servicesCache.find(s => s.id === id) : null;
+    const modal = openOverlay(serviceModalHtml(svc));
+    const form = modal.querySelector('#svc-form');
+    const submit = modal.querySelector('#svc-submit');
+    const errBox = modal.querySelector('#svc-err');
+
+    form.addEventListener('submit', async () => {
+      errBox.classList.remove('on'); errBox.textContent = '';
+      submit.disabled = true; submit.textContent = svc ? 'saving…' : 'creating…';
+      try {
+        const fd = new FormData(form);
+        const name = (fd.get('name') || '').toString().trim();
+        const tagLine = (fd.get('tagLine') || '').toString().trim();
+        const description = (fd.get('description') || '').toString();
+        const priceRaw = (fd.get('price') || '').toString().trim();
+        const duration = parseInt(fd.get('duration'), 10) || 60;
+        const hidden = fd.get('hidden') === 'on';
+        if (!name) throw new Error('name is required');
+
+        if (svc) {
+          // PATCH: only changed fields
+          const updates = { id: svc.id, revision: svc.revision };
+          const paths = [];
+          if (name !== (svc.name || '')) { updates.name = name; paths.push('name'); }
+          if (tagLine !== (svc.tagLine || '')) { updates.tagLine = tagLine; paths.push('tagLine'); }
+          if (description !== (svc.description || '')) { updates.description = description; paths.push('description'); }
+          const currentPrice = svc.payment?.fixed?.price?.value ?? '';
+          if (priceRaw !== '' && priceRaw !== String(currentPrice)) {
+            updates.payment = {
+              ...svc.payment,
+              fixed: { ...(svc.payment?.fixed || {}), price: { value: String(priceRaw), currency: 'USD' } },
+            };
+            paths.push('payment');
+          }
+          const currentDur = svc.schedule?.availabilityConstraints?.sessionDurations?.[0];
+          if (duration !== currentDur) {
+            updates.schedule = {
+              ...(svc.schedule || {}),
+              availabilityConstraints: {
+                ...(svc.schedule?.availabilityConstraints || {}),
+                durations: [{ minutes: duration }],
+                sessionDurations: [duration],
+                timeBetweenSessions: svc.schedule?.availabilityConstraints?.timeBetweenSessions ?? 0,
+              },
+            };
+            paths.push('schedule');
+          }
+          if (hidden !== !!svc.hidden) { updates.hidden = hidden; paths.push('hidden'); }
+
+          if (!paths.length) { closeModal(); flash('services', 'no changes to save'); return; }
+
+          await jsend('PATCH', '/services/' + encodeURIComponent(svc.id), {
+            service: updates,
+            fieldMask: { paths },
+          });
+          flash('services', 'service updated · ' + name);
+        } else {
+          // POST: full spec
+          const spec = {
+            name,
+            description,
+            tagLine,
+            type: 'APPOINTMENT',
+            payment: {
+              rateType: 'FIXED',
+              fixed: { price: { value: String(priceRaw || '0'), currency: 'USD' } },
+              options: { online: true, inPerson: false },
+            },
+            onlineBooking: { enabled: true },
+            hidden,
+            staffMemberIds: [STAFF_ID],
+            schedule: {
+              availabilityConstraints: {
+                durations: [{ minutes: duration }],
+                sessionDurations: [duration],
+                timeBetweenSessions: 0,
+              },
+            },
+          };
+          // reuse category from first existing service, if any
+          const withCat = servicesCache.find(s => s.category?.id);
+          if (withCat) spec.category = { id: withCat.category.id };
+
+          await jsend('POST', '/services', { service: spec });
+          flash('services', 'service created · ' + name);
+        }
+
+        closeModal();
+        await loadServices();
+      } catch (err) {
+        errBox.textContent = err.message || 'failed';
+        errBox.classList.add('on');
+        submit.disabled = false;
+        submit.textContent = svc ? 'save changes' : 'create service';
+      }
+    });
+  }
+
+  async function toggleServiceHidden(id) {
+    const svc = servicesCache.find(s => s.id === id);
+    if (!svc) return;
+    const next = !svc.hidden;
+    try {
+      await jsend('PATCH', '/services/' + encodeURIComponent(id), {
+        service: { id: svc.id, revision: svc.revision, hidden: next },
+        fieldMask: { paths: ['hidden'] },
+      });
+      flash('services', (next ? 'hidden · ' : 'unhidden · ') + (svc.name || 'service'));
+      await loadServices();
+    } catch (err) {
+      flash('services', 'toggle failed · ' + (err.message || 'error'), true);
+    }
+  }
+
+  // ── PLANS ───────────────────────────────────────────────────
+
+  function planModalHtml() {
+    return `
+      <button class="mod-close" onclick="closeModal()" aria-label="close">[ esc ]</button>
+      <span class="mod-kicker">new plan</span>
+      <h3>new pricing plan</h3>
+      <form id="plan-form" onsubmit="return false;">
+        <label>name *</label>
+        <input type="text" name="name" required maxlength="200">
+
+        <label>description</label>
+        <textarea name="description"></textarea>
+
+        <label>price (usd)</label>
+        <input type="number" name="price" value="0" min="0" step="1">
+
+        <label>billing type</label>
+        <div class="radio-group" id="plan-billing">
+          <label><input type="radio" name="billing" value="unlimited" checked> single payment · unlimited access</label>
+          <label><input type="radio" name="billing" value="duration"> single payment · fixed duration</label>
+          <div class="sub-field" data-for="duration">
+            <div class="row-2">
+              <div>
+                <label>count</label>
+                <input type="number" name="durationCount" value="7" min="1">
+              </div>
+              <div>
+                <label>unit</label>
+                <select name="durationUnit">
+                  <option value="DAY">day</option>
+                  <option value="MONTH">month</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <label><input type="radio" name="billing" value="subscription"> recurring subscription</label>
+          <div class="sub-field" data-for="subscription">
+            <div class="row-2">
+              <div>
+                <label>every</label>
+                <input type="number" name="subCount" value="1" min="1">
+              </div>
+              <div>
+                <label>unit</label>
+                <select name="subUnit">
+                  <option value="MONTH">month</option>
+                  <option value="DAY">day</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <label class="chk"><input type="checkbox" name="public" checked> public (visible on site)</label>
+
+        <div class="mod-err" id="plan-err"></div>
+        <div class="mod-actions">
+          <button type="button" onclick="closeModal()">cancel</button>
+          <button type="submit" class="cta" id="plan-submit">create plan</button>
+        </div>
+      </form>
+    `;
+  }
+
+  function openPlanModal() {
+    const modal = openOverlay(planModalHtml());
+    const form = modal.querySelector('#plan-form');
+    const submit = modal.querySelector('#plan-submit');
+    const errBox = modal.querySelector('#plan-err');
+    const billingRadios = modal.querySelectorAll('input[name="billing"]');
+    function syncSubFields() {
+      const val = modal.querySelector('input[name="billing"]:checked')?.value;
+      modal.querySelectorAll('.sub-field').forEach(el => {
+        el.classList.toggle('on', el.dataset.for === val);
+      });
+    }
+    billingRadios.forEach(r => r.addEventListener('change', syncSubFields));
+    syncSubFields();
+
+    form.addEventListener('submit', async () => {
+      errBox.classList.remove('on'); errBox.textContent = '';
+      submit.disabled = true; submit.textContent = 'creating…';
+      try {
+        const fd = new FormData(form);
+        const name = (fd.get('name') || '').toString().trim();
+        if (!name) throw new Error('name is required');
+        const description = (fd.get('description') || '').toString();
+        const priceVal = (fd.get('price') || '0').toString().trim();
+        const billing = (fd.get('billing') || 'unlimited').toString();
+        const isPublic = fd.get('public') === 'on';
+
+        const pricing = { price: { value: String(priceVal || '0'), currency: 'USD' } };
+        if (billing === 'unlimited') {
+          pricing.singlePaymentUnlimited = true;
+        } else if (billing === 'duration') {
+          pricing.singlePaymentForDuration = {
+            count: parseInt(fd.get('durationCount'), 10) || 7,
+            unit: (fd.get('durationUnit') || 'DAY').toString(),
+          };
+        } else {
+          pricing.subscription = {
+            cycleDuration: {
+              count: parseInt(fd.get('subCount'), 10) || 1,
+              unit: (fd.get('subUnit') || 'MONTH').toString(),
+            },
+            cycleCount: 0,
+          };
+        }
+
+        const spec = { name, description, pricing, public: isPublic };
+        await jsend('POST', '/plans', { plan: spec });
+        flash('plans', 'plan created · ' + name);
+        closeModal();
+        await loadPlans();
+      } catch (err) {
+        errBox.textContent = err.message || 'failed';
+        errBox.classList.add('on');
+        submit.disabled = false;
+        submit.textContent = 'create plan';
+      }
+    });
+  }
+
+  async function archivePlan(id, name) {
+    if (!confirm(`archive plan · ${name}?\n\npricing plans v2 has no unarchive. use "+ new plan" to recreate if needed.`)) return;
+    try {
+      await jsend('POST', '/plans/' + encodeURIComponent(id) + '/archive', {});
+      flash('plans', 'archived · ' + name);
+      await loadPlans();
+    } catch (err) {
+      flash('plans', 'archive failed · ' + (err.message || 'error'), true);
+    }
+  }
+
+  // initial load
+  loadServices();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · services</title>
+<link rel="icon" type="image/png" href="/museshift-preview/governed/assets/maddie.png">
+<link rel="stylesheet" href="../shared.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  .svc-page { min-height: 100vh; background: var(--paper); }
+
+  /* ═══ HERO ═══ */
+  .svc-hero {
+    padding: 80px 24px 50px;
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(10,9,8,0.86), rgba(10,9,8,0.96)),
+      url("/museshift-preview/muse-assets/glitched/cinder-vaporwave-01.png") center/cover no-repeat;
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .svc-hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  .svc-hero .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--highlighter); border-top: 2px solid currentColor; padding-top: 10px;
+    display: inline-block; margin-bottom: 14px;
+  }
+  .svc-hero h1 {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(40px, 6.2vw, 80px); line-height: 0.98;
+    color: var(--ink); max-width: 20ch; text-wrap: balance; margin-bottom: 22px;
+  }
+  .svc-hero h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--thermal-hot); color: var(--paper); padding: 0 12px;
+  }
+  .svc-hero p.lead {
+    font-family: var(--mono); font-size: 14px; color: var(--ink);
+    max-width: 62ch; line-height: 1.7;
+    background: rgba(10,9,8,0.55); padding: 14px 16px;
+    border-left: 3px solid var(--highlighter);
+  }
+  .svc-hero p.lead b { color: var(--highlighter); font-weight: 700; }
+
+  /* ═══ JUMP ═══ */
+  .svc-jump {
+    position: sticky; top: 62px; z-index: 40;
+    display: flex; gap: 6px; padding: 12px 24px; flex-wrap: wrap;
+    background: rgba(10,9,8,0.88); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .svc-jump .now {
+    color: var(--ink-dim); padding: 5px 11px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .svc-jump a {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 11px; border: 1px solid var(--chrome-mid); color: var(--ink-soft); text-decoration: none;
+  }
+  .svc-jump a:hover { border-color: var(--thermal-hot); color: var(--thermal-hot); }
+
+  /* ═══ STEP (per-section wrapper) ═══ */
+  /* the vertical line connects the 4 steps on the left */
+  .svc-track {
+    position: relative;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 24px 0 80px;
+  }
+  .svc-track::before {
+    content: ''; position: absolute;
+    left: 40px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg,
+      var(--thermal-hot) 0 25%,
+      var(--pink) 25% 50%,
+      var(--highlighter) 50% 75%,
+      var(--slime) 75% 100%);
+    opacity: 0.85;
+  }
+  @media (max-width: 820px) {
+    .svc-track { padding: 0 16px 0 46px; }
+    .svc-track::before { left: 18px; }
+  }
+
+  .svc-step {
+    position: relative;
+    padding: 60px 0 50px;
+    scroll-margin-top: 120px;
+  }
+  .svc-step + .svc-step { border-top: 1px dashed var(--chrome-lo); }
+  .svc-step .step-dot {
+    position: absolute; left: -48px; top: 74px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--thermal-hot);
+    box-shadow: 0 0 0 4px var(--paper), 0 0 20px currentColor;
+  }
+  @media (max-width: 820px) { .svc-step .step-dot { left: -34px; top: 70px; width: 14px; height: 14px; border-width: 2px; } }
+  #subscribe .step-dot { border-color: var(--thermal-hot); color: var(--thermal-hot); }
+  #sessions .step-dot { border-color: var(--pink); color: var(--pink); }
+  #projects .step-dot { border-color: var(--highlighter); color: var(--highlighter); }
+  #organizations .step-dot { border-color: var(--slime); color: var(--slime); }
+
+  .svc-step .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px;
+    display: inline-block; margin-bottom: 12px;
+  }
+  #sessions .kicker { color: var(--pink); }
+  #projects .kicker { color: var(--highlighter); }
+  #organizations .kicker { color: var(--slime); }
+
+  .svc-step h2 {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(32px, 4.4vw, 54px); line-height: 1.02;
+    color: var(--ink); max-width: 20ch; text-wrap: balance;
+    margin-bottom: 10px;
+  }
+  .svc-step h2 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    font-size: 0.72em; padding: 0 10px;
+    background: var(--thermal-hot); color: var(--paper);
+  }
+  #sessions h2 em { background: var(--pink); color: var(--ink); }
+  #projects h2 em { background: var(--highlighter); color: var(--deep-purple); }
+  #organizations h2 em { background: var(--slime); color: var(--deep-purple); }
+
+  .svc-step .step-lead {
+    font-family: var(--mono); font-size: 13px; line-height: 1.75;
+    color: var(--ink-soft); max-width: 62ch; margin-bottom: 32px;
+  }
+
+  /* ═══ CARD GRID ═══ */
+  .svc-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px; background: var(--chrome-mid);
+    border: 1px solid var(--chrome-mid);
+  }
+  .svc-card {
+    background: linear-gradient(180deg, #141114, #0a0908);
+    padding: 24px 22px 20px;
+    display: flex; flex-direction: column;
+    min-height: 260px; position: relative;
+  }
+  .svc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--thermal-hot);
+  }
+  #sessions .svc-card::before { background: var(--pink); }
+  #projects .svc-card::before { background: var(--highlighter); }
+  #organizations .svc-card::before { background: var(--slime); }
+
+  .svc-card .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    margin-bottom: 10px;
+  }
+  .svc-card h3 {
+    font-family: var(--serif); font-style: italic;
+    font-size: 22px; line-height: 1.15; color: var(--ink);
+    flex: 1;
+  }
+  .svc-card .price-stamp {
+    font-family: var(--display);
+    font-size: 18px; letter-spacing: 0.02em; line-height: 1;
+    background: var(--highlighter); color: var(--deep-purple);
+    padding: 6px 9px;
+    white-space: nowrap;
+  }
+  .svc-card .meta {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 14px;
+  }
+  .svc-card .meta b { color: var(--ink-soft); }
+  .svc-card .body {
+    font-family: var(--mono); font-size: 12px; line-height: 1.65;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .svc-card .body b { color: var(--ink); font-weight: 700; }
+
+  .svc-card .cta {
+    align-self: flex-start;
+    margin-top: 18px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 10px 16px; border: 2px solid var(--ink);
+    background: var(--pink); color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .svc-card .cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+    color: var(--ink);
+  }
+  .svc-card .cta.primary { background: var(--thermal-hot); color: var(--paper); }
+  .svc-card .cta.ghost { background: transparent; color: var(--ink); border-color: var(--chrome-mid); }
+
+  /* free card · stands apart */
+  .svc-card.free {
+    border-color: var(--slime);
+    box-shadow: 4px 4px 0 rgba(31,194,127,0.25);
+    background: linear-gradient(180deg, rgba(31,194,127,0.08), rgba(10,9,8,0.6));
+    position: relative;
+  }
+  .svc-card.free::before {
+    content: 'FREE · START HERE'; position: absolute; top: -12px; left: 16px;
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.16em;
+    color: #0a0908; background: var(--slime); padding: 3px 10px;
+  }
+  .svc-card.free h3 { color: var(--slime); }
+  .price-stamp.free-stamp { background: var(--slime); color: #0a0908; }
+  .cta.free-cta { background: var(--slime); color: #0a0908; border-color: #0a0908; }
+  .cta.free-cta:hover { color: #0a0908; }
+
+  /* ═══ NEXT-STEP caption ═══ */
+  .next-step {
+    margin-top: 28px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--thermal-hot);
+    background: rgba(255, 90, 10, 0.05);
+    font-family: var(--mono); font-size: 12px; line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .next-step b { color: var(--ink); font-weight: 700; }
+  .next-step a { color: var(--thermal-hot); }
+  #sessions .next-step { border-left-color: var(--pink); background: rgba(255,30,122,0.05); }
+  #sessions .next-step a { color: var(--pink); }
+  #projects .next-step { border-left-color: var(--highlighter); background: rgba(248,255,55,0.05); }
+  #projects .next-step a { color: var(--highlighter); }
+  #organizations .next-step { border-left-color: var(--slime); background: rgba(31,194,127,0.05); }
+  #organizations .next-step a { color: var(--slime); }
+
+  /* ═══ FOOT (not the site foot — the page close) ═══ */
+  .svc-close {
+    padding: 60px 24px 80px;
+    background: var(--paper-cool);
+    border-top: 1px solid var(--chrome-mid);
+  }
+  .svc-close-inner { max-width: 900px; margin: 0 auto; }
+  .svc-close h3 {
+    font-family: var(--serif); font-style: italic;
+    font-size: 26px; line-height: 1.2; color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .svc-close p {
+    font-family: var(--mono); font-size: 13px; line-height: 1.8;
+    color: var(--ink-soft); max-width: 62ch;
+  }
+  .svc-close a { color: var(--thermal-hot); }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body class="svc-page">
+
+<!-- ═══ HERO ═══ -->
+<section class="svc-hero">
+  <div class="svc-hero-inner">
+    <div class="kicker">signal · services · pick a step</div>
+    <h1>four steps · <em>PICK ONE</em>.</h1>
+    <p class="lead">everything i offer, ordered by commitment. <b>subscribe</b> for ongoing somatic support, <b>book</b> an hour for one thing, <b>hire</b> me for a scoped project, or <b>deploy</b> trustmatch inside your org.</p>
+  </div>
+</section>
+
+<!-- ═══ JUMP ═══ -->
+<nav class="svc-jump" aria-label="jump to section">
+  <span class="now">jump:</span>
+  <a href="#subscribe">01 subscribe</a>
+  <a href="#sessions">02 sessions</a>
+  <a href="#projects">03 projects</a>
+  <a href="#organizations">04 organizations</a>
+</nav>
+
+<div class="svc-track">
+
+<!-- ═══ 01 SUBSCRIBE ═══ -->
+<section class="svc-step" id="subscribe">
+  <span class="step-dot" aria-hidden="true"></span>
+  <div class="kicker">signal · 001 · subscribe</div>
+  <h2>start the <em>INSTRUMENT</em>.</h2>
+  <p class="step-lead">FIELD is an ongoing somatic reading delivered by sms and a live dashboard. one text a day, tuned to your state. start free for 7 days · subscribe if it fits.</p>
+
+  <div class="svc-cards">
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>FIELD · 7-day trial</h3>
+        <span class="price-stamp">$0</span>
+      </div>
+      <div class="meta"><b>7 days</b> · sms · free</div>
+      <div class="body">one text a day · somatic prompts tuned to your state · no pitch · texts stop after 7 days unless you subscribe.</div>
+      <a class="cta primary" href="../send-a-signal/?intent=field-trial">start free →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>FIELD · base</h3>
+        <span class="price-stamp">$33/mo</span>
+      </div>
+      <div class="meta"><b>monthly</b> · sms + dashboard</div>
+      <div class="body">the full instrument · daily somatic classification · dashboard + sms · unlimited access.</div>
+      <a class="cta" href="../send-a-signal/?intent=field-base">subscribe →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>FIELD + voice</h3>
+        <span class="price-stamp">$55/mo</span>
+      </div>
+      <div class="meta"><b>monthly</b> · sms + voice notes</div>
+      <div class="body">FIELD base + weekly 2-min voice note from alexis · batch-recorded · human warmth layer.</div>
+      <a class="cta" href="../send-a-signal/?intent=field-voice">subscribe →</a>
+    </div>
+
+  </div>
+
+  <div class="next-step">
+    FIELD running consistently for a month and you want depth past the daily signal? <b>the next step is <a href="#projects">the container</a></b> · 3 months of FIELD + sessions + async voice + cosmic map · the full stack.
+  </div>
+</section>
+
+<!-- ═══ 02 SESSIONS ═══ -->
+<section class="svc-step" id="sessions">
+  <span class="step-dot" aria-hidden="true"></span>
+  <div class="kicker">signal · 002 · sessions</div>
+  <h2>book time · <em>1:1 OR ASYNC</em>.</h2>
+  <p class="step-lead">one-hour zooms and async pdf deliverables. good for a specific question, a transition, or a map of your nervous system × chart.</p>
+
+  <div class="svc-cards">
+
+    <div class="svc-card free">
+      <div class="card-head">
+        <h3>free FIELD reading</h3>
+        <span class="price-stamp free-stamp">$0</span>
+      </div>
+      <div class="meta"><b>30 min</b> · 1:1 · zoom · no pitch</div>
+      <div class="body">i read the signal · you name what you're carrying · we see what state you're in. no follow-up sales pressure · one per person.</div>
+      <a class="cta free-cta" href="../send-a-signal/?intent=free-reading">book free →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>the check-in</h3>
+        <span class="price-stamp">$77</span>
+      </div>
+      <div class="meta"><b>45 min</b> · 1:1 · zoom</div>
+      <div class="body">45-min zoom · one thing you walk away with · voice-note follow-up within 48h.</div>
+      <a class="cta" href="../send-a-signal/?intent=book-check-in">book →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>cosmic circuitry profile</h3>
+        <span class="price-stamp">$444</span>
+      </div>
+      <div class="meta"><b>async</b> · full version · 5 days</div>
+      <div class="body">full version · birth chart × nervous system profile × signal mapping report · 5 business days.</div>
+      <a class="cta" href="../send-a-signal/?intent=book-cosmic-profile">book →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>cosmic circuitry lite</h3>
+        <span class="price-stamp">$44</span>
+      </div>
+      <div class="meta"><b>async</b> · pdf · 5 days</div>
+      <div class="body">pdf only · 5-day turnaround · for when you want the map, not the conversation.</div>
+      <a class="cta" href="../send-a-signal/?intent=book-cosmic-lite">book →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>AI tuning</h3>
+        <span class="price-stamp">$200</span>
+      </div>
+      <div class="meta"><b>60 min</b> · 1:1 · zoom</div>
+      <div class="body">1:1 zoom · bring your AI problem · we fix it together.</div>
+      <a class="cta" href="../send-a-signal/?intent=book-ai-tuning">book →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>stack audit</h3>
+        <span class="price-stamp">$444</span>
+      </div>
+      <div class="meta"><b>async</b> · pdf · 7 days</div>
+      <div class="body">i review your AI + automation setup · pdf with recommendations · 7 business days.</div>
+      <a class="cta" href="../send-a-signal/?intent=book-stack-audit">book →</a>
+    </div>
+
+  </div>
+
+  <div class="next-step">
+    one session landed and you want an ongoing relationship, not more one-offs? <b>the next step is <a href="#projects">the container or a retainer</a></b> · recurring time · i become part of how you work.
+  </div>
+</section>
+
+<!-- ═══ 03 PROJECTS ═══ -->
+<section class="svc-step" id="projects">
+  <span class="step-dot" aria-hidden="true"></span>
+  <div class="kicker">signal · 003 · projects</div>
+  <h2>scoped <em>ENGAGEMENTS</em>.</h2>
+  <p class="step-lead">shape emerges from the person. intake → agreement → work → synthesis. everything custom.</p>
+
+  <div class="svc-cards">
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>the container</h3>
+        <span class="price-stamp">$222/mo</span>
+      </div>
+      <div class="meta"><b>3-mo min</b> · sessions + FIELD + voice</div>
+      <div class="body">2 sessions/mo + FIELD access + async voice + cosmic circuitry · nervous-system mapping → creative strategy → systems building.</div>
+      <a class="cta" href="../send-a-signal/?intent=project-container">inquire →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>creative direction</h3>
+        <span class="price-stamp">$500–5k+</span>
+      </div>
+      <div class="meta"><b>scoped</b> · multi-phase</div>
+      <div class="body">multi-phase engagement · visual · brand · UX · strategy · scope emerges from the person.</div>
+      <a class="cta" href="../send-a-signal/?intent=project-creative-direction">inquire →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>the system</h3>
+        <span class="price-stamp">$1.5k+</span>
+      </div>
+      <div class="meta"><b>2–3 weeks</b> · n8n + AI + automations</div>
+      <div class="body">n8n + AI + automations scoped to your business · i write the worker · you own it.</div>
+      <a class="cta" href="../send-a-signal/?intent=project-the-system">inquire →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>the full build</h3>
+        <span class="price-stamp">$3k+</span>
+      </div>
+      <div class="meta"><b>4–6 weeks</b> · brand + site + tech</div>
+      <div class="body">brand + site + tech + AI + automations · one coherent nervous system for a whole business.</div>
+      <a class="cta" href="../send-a-signal/?intent=project-full-build">inquire →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>agent companion</h3>
+        <span class="price-stamp">$3k+</span>
+      </div>
+      <div class="meta"><b>bespoke</b> · autonomous agent</div>
+      <div class="body">CINDER-pattern autonomous agent tuned to you · your own nervous-system intelligence running in the background.</div>
+      <a class="cta" href="../send-a-signal/?intent=project-agent-companion">inquire →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>studio retainer</h3>
+        <span class="price-stamp">$1.5k/mo</span>
+      </div>
+      <div class="meta"><b>3-mo min</b> · 10–12 hrs/mo</div>
+      <div class="body">10–12 hrs/mo · creative + tech together · natural progression after a system or full build.</div>
+      <a class="cta" href="../send-a-signal/?intent=project-studio-retainer">inquire →</a>
+    </div>
+
+  </div>
+
+  <div class="next-step">
+    hiring for a team or an institution? <b>the next step is <a href="#organizations">organizational deployment</a></b> · trustmatch inside your org.
+  </div>
+</section>
+
+<!-- ═══ 04 ORGANIZATIONS ═══ -->
+<section class="svc-step" id="organizations">
+  <span class="step-dot" aria-hidden="true"></span>
+  <div class="kicker">signal · 004 · organizations</div>
+  <h2>for <em>TEAMS</em>.</h2>
+  <p class="step-lead">enterprise only · B2B engagements for 5–50 people.</p>
+
+  <div class="svc-cards">
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>trustmatch · organizational deployment</h3>
+        <span class="price-stamp">$10–25k</span>
+      </div>
+      <div class="meta"><b>per engagement</b> · 5–50 people · B2B</div>
+      <div class="body">behavioral compatibility engine deployed inside your organization · 5–50 people · 8 dimensions + archetype + risk flags · piloted internally.</div>
+      <a class="cta" href="../send-a-signal/?intent=trustmatch-org">request brief →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>creative direction · enterprise</h3>
+        <span class="price-stamp">$25–100k</span>
+      </div>
+      <div class="meta"><b>multi-quarter</b> · embedded · brand + UX + strategy</div>
+      <div class="body">agency-scale creative direction for orgs mid-rebuild or mid-launch · embedded across brand, product, and narrative · quarterly engagement · delivers a coherent nervous system for the whole operation.</div>
+      <a class="cta" href="../send-a-signal/?intent=enterprise-creative">request brief →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="card-head">
+        <h3>automation & AI · enterprise deployment</h3>
+        <span class="price-stamp">$25–100k</span>
+      </div>
+      <div class="meta"><b>multi-quarter</b> · n8n · custom agents · workflow rebuilds</div>
+      <div class="body">enterprise version of the system · audit your operational stack, rebuild the workflows that bleed time, deploy custom AI agents tuned to your team's patterns. retainer-backed. you own every key.</div>
+      <a class="cta" href="../send-a-signal/?intent=enterprise-automation">request brief →</a>
+    </div>
+
+  </div>
+
+  <div class="next-step">
+    not sure which step fits? <b><a href="../send-a-signal/">send a signal</a></b> · describe what you're working on · i reply within 2 business days.
+  </div>
+</section>
+
+</div><!-- /svc-track -->
+
+<!-- ═══ CLOSE ═══ -->
+<section class="svc-close">
+  <div class="svc-close-inner">
+    <h3>not sure where to start?</h3>
+    <p>
+      most people start with the <a href="#subscribe">FIELD 7-day trial</a> · it's free and the quickest read of whether this works for you.<br>
+      want to talk it through first? <a href="../send-a-signal/">send a signal</a> · i reply within 2 business days.<br>
+      want to see the work? <a href="../cases/">cases</a> · real engagements, real outcomes.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ FOOT ═══ -->
+<footer class="foot" style="background: linear-gradient(180deg, rgba(10,9,8,0.9), rgba(5,4,3,0.97)), url('/museshift-preview/muse-assets/glitched/logo-melt-01.png') center/cover no-repeat;">
+  <div class="foot-inner">
+    <h2>the signal stays with the <em>SOURCE</em>.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a> ·
+      <a href="../">home</a> ·
+      <a href="../services/">services</a> ·
+      <a href="../doctrine/">doctrine</a> ·
+      <a href="../privacy/">privacy</a> ·
+      <a href="../terms/">terms</a> ·
+      <a href="https://github.com/MUSESHIFT/maddie/releases/tag/v0.1.0-alpha" target="_blank">maddie ↗</a>
+    </div>
+    <div class="col">
+      <b>muse_shift llc</b> · massachusetts · incorporated november 2025.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

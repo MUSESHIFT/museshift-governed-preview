@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · member signup
+  headless Wix auth. sets ms_session httpOnly cookie on our domain.
+  POSTs to /museshift-preview/api/auth/signup
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>sign up · muse_shift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/museshift-preview/governed/shared.css">
+<script src="/museshift-preview/governed/nav.js" defer></script>
+<style>
+  .auth-wrap {
+    min-height: calc(100vh - 120px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 20px;
+  }
+  .auth-card {
+    width: 100%; max-width: 460px;
+    background: var(--paper-cool);
+    border: 1px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--pink);
+    padding: 40px 32px 36px;
+    position: relative;
+  }
+  .auth-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg,
+      var(--pink) 0 25%,
+      var(--thermal-hot) 25% 50%,
+      var(--highlighter) 50% 75%,
+      var(--slime) 75% 100%);
+  }
+  .auth-card .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--pink);
+    border-top: 2px solid currentColor; padding-top: 10px;
+    display: inline-block; margin-bottom: 14px;
+  }
+  .auth-card h1 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 44px; line-height: 1.02; margin-bottom: 6px;
+  }
+  .auth-card h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 0 10px; font-size: 32px;
+  }
+  .auth-card .sub {
+    font-family: var(--mono); color: var(--ink-soft); font-size: 13px;
+    margin-bottom: 26px;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%; padding: 12px 14px; font-family: var(--mono); font-size: 14px;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--chrome-lo); outline: none;
+    transition: border-color 0.12s;
+  }
+  .field input:focus { border-color: var(--pink); }
+  .btn-submit {
+    width: 100%; padding: 14px; margin-top: 8px;
+    background: var(--pink); color: var(--paper);
+    border: none; font-family: var(--display); text-transform: uppercase;
+    font-size: 14px; letter-spacing: 0.08em; cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .btn-submit:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn-submit:disabled { opacity: 0.5; cursor: wait; transform: none; box-shadow: 4px 4px 0 var(--ink); }
+  .err {
+    border: 1px solid var(--thermal-hot);
+    background: rgba(255, 90, 10, 0.08);
+    color: var(--thermal-hot);
+    padding: 12px 14px; font-family: var(--mono); font-size: 12px;
+    margin-bottom: 18px; display: none;
+  }
+  .err.show { display: block; }
+  .ok {
+    border: 1px solid var(--slime);
+    background: rgba(31, 194, 127, 0.08);
+    color: var(--slime);
+    padding: 12px 14px; font-family: var(--mono); font-size: 12px;
+    margin-bottom: 18px; display: none;
+  }
+  .ok.show { display: block; }
+  .auth-links {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid var(--chrome-lo);
+    font-family: var(--mono); font-size: 12px;
+    color: var(--ink-dim);
+  }
+  .auth-links a { color: var(--ink-soft); }
+  .auth-links a:hover { color: var(--thermal-hot); }
+  .hint { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); margin-top: 4px; }
+  /* social login */
+  .btn-social {
+    width: 100%; padding: 13px 14px; margin-bottom: 10px;
+    background: var(--ink); color: var(--paper);
+    border: 2px solid var(--paper-cool);
+    font-family: var(--mono); text-transform: uppercase;
+    font-size: 13px; letter-spacing: 0.12em; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    text-decoration: none;
+    transition: border-color 0.12s, color 0.12s, box-shadow 0.12s;
+    box-shadow: 3px 3px 0 var(--chrome-mid);
+  }
+  .btn-social:hover {
+    border-color: var(--thermal-hot);
+    color: var(--thermal-hot);
+    box-shadow: 5px 5px 0 var(--thermal-hot);
+  }
+  .btn-social svg { flex: none; }
+  .social-note {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-dim);
+    text-align: center; margin-bottom: 20px; line-height: 1.4;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-dim);
+    margin: 6px 0 18px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--chrome-lo);
+  }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="kicker">create account</div>
+    <h1>join the <em>signal</em></h1>
+    <p class="sub">one account · dashboard, FIELD, palace, book history.</p>
+
+    <div id="err" class="err"></div>
+    <div id="ok" class="ok"></div>
+
+    <p class="hint" style="margin: -6px 0 16px; text-align: center;">
+      already have an account? <a href="/museshift-preview/governed/login/" style="color: var(--thermal-hot);">log in with a magic link →</a>
+    </p>
+
+    <a id="google-btn" class="btn-social" href="/museshift-preview/api/auth/google/start">
+      <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.17-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.79 2.72v2.26h2.9c1.7-1.57 2.69-3.88 2.69-6.62z"/>
+        <path fill="#34A853" d="M9 18c2.43 0 4.47-.81 5.96-2.18l-2.9-2.26c-.8.54-1.83.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.93v2.33A9 9 0 0 0 9 18z"/>
+        <path fill="#FBBC05" d="M3.95 10.7A5.41 5.41 0 0 1 3.66 9c0-.59.1-1.16.29-1.7V4.96H.93A8.99 8.99 0 0 0 0 9c0 1.45.35 2.82.93 4.04l3.02-2.34z"/>
+        <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.42 0 9 0A9 9 0 0 0 .93 4.96L3.95 7.3C4.66 5.16 6.65 3.58 9 3.58z"/>
+      </svg>
+      sign up with google
+    </a>
+
+    <a id="apple-btn" class="btn-social" href="/museshift-preview/api/auth/apple/start">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/>
+      </svg>
+      sign up with apple
+    </a>
+
+    <p class="social-note">either option creates your account · no password to remember · picks up FIELD subscriptions automatically</p>
+
+    <div class="auth-links">
+      already have an account? <a href="/museshift-preview/governed/login/">log in →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // surface callback errors from social oauth
+  const urlErr = new URLSearchParams(location.search).get('error');
+  if (urlErr) {
+    const errBox = document.getElementById('err');
+    const map = {
+      oauth_start_failed: 'social sign-up unavailable · try the other button',
+      google_exchange_failed: 'google sign-up failed · try apple or email avm@alexismonette.com',
+      apple_exchange_failed: 'apple sign-up failed · try google or email avm@alexismonette.com',
+      state_expired: 'session expired · try again',
+      missing_code: 'sign-up did not complete · try again',
+    };
+    if (errBox) {
+      errBox.textContent = '// ' + (map[urlErr] || 'sign-up error · try again');
+      errBox.classList.add('show');
+      history.replaceState({}, '', location.pathname);
+    }
+  }
+</script>
+
+</body>
+</html>

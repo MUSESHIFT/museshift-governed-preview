@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · member login
+  PRIMARY: magic-link (passwordless) — works for every account, including wix-google signups.
+  SECONDARY: google button (wix-brokered OAuth), email+password (hidden until revealed).
+  POSTs to /museshift-preview/api/auth/magic/request and /api/auth/login.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>log in · muse_shift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/museshift-preview/governed/shared.css">
+<script src="/museshift-preview/governed/nav.js" defer></script>
+<style>
+  .auth-wrap {
+    min-height: calc(100vh - 120px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 20px;
+  }
+  .auth-card {
+    width: 100%; max-width: 480px;
+    background: var(--paper-cool);
+    border: 1px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--thermal-hot);
+    padding: 40px 32px 36px;
+    position: relative;
+  }
+  .auth-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg,
+      var(--thermal-hot) 0 25%,
+      var(--pink) 25% 50%,
+      var(--highlighter) 50% 75%,
+      var(--thermal-cool) 75% 100%);
+  }
+  .auth-card .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--thermal-hot);
+    border-top: 2px solid currentColor; padding-top: 10px;
+    display: inline-block; margin-bottom: 14px;
+  }
+  .auth-card h1 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 44px; line-height: 1.02; margin-bottom: 6px;
+  }
+  .auth-card h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 0 10px; font-size: 32px;
+  }
+  .auth-card .sub {
+    font-family: var(--mono); color: var(--ink-soft); font-size: 13px;
+    margin-bottom: 26px;
+  }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%; padding: 12px 14px; font-family: var(--mono); font-size: 14px;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--chrome-lo); outline: none;
+    transition: border-color 0.12s;
+  }
+  .field input:focus { border-color: var(--thermal-hot); }
+
+  /* magic-link primary form */
+  .magic-row {
+    display: flex; gap: 0; align-items: stretch;
+    border: 1px solid var(--chrome-lo);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .magic-row:focus-within { border-color: var(--thermal-hot); box-shadow: 4px 4px 0 var(--thermal-hot); }
+  .magic-row input {
+    flex: 1; padding: 14px 14px; font-family: var(--mono); font-size: 14px;
+    background: var(--paper); color: var(--ink);
+    border: none; outline: none;
+  }
+  .magic-row button {
+    flex: none; padding: 0 18px;
+    background: var(--thermal-hot); color: var(--paper);
+    border: none; font-family: var(--display); text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.1em; cursor: pointer;
+    transition: background 0.12s;
+    white-space: nowrap;
+  }
+  .magic-row button:hover { background: var(--pink); }
+  .magic-row button:disabled { opacity: 0.5; cursor: wait; }
+  .magic-note {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-dim);
+    margin-top: 12px; line-height: 1.55;
+  }
+
+  .btn-submit {
+    width: 100%; padding: 14px; margin-top: 8px;
+    background: var(--thermal-hot); color: var(--paper);
+    border: none; font-family: var(--display); text-transform: uppercase;
+    font-size: 14px; letter-spacing: 0.08em; cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .btn-submit:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn-submit:disabled { opacity: 0.5; cursor: wait; transform: none; box-shadow: 4px 4px 0 var(--ink); }
+
+  .err {
+    border: 1px solid var(--thermal-hot);
+    background: rgba(255, 90, 10, 0.08);
+    color: var(--thermal-hot);
+    padding: 12px 14px; font-family: var(--mono); font-size: 12px;
+    margin-bottom: 18px; display: none;
+  }
+  .err.show { display: block; }
+
+  .sent-card {
+    border: 1px solid var(--slime);
+    background: rgba(31, 194, 127, 0.06);
+    padding: 18px 18px 16px;
+    font-family: var(--mono); font-size: 13px; color: var(--ink-soft);
+    display: none;
+  }
+  .sent-card.show { display: block; }
+  .sent-card .dot {
+    color: var(--slime); font-size: 18px; line-height: 1; vertical-align: -2px;
+    margin-right: 8px;
+  }
+  .sent-card strong { color: var(--ink); }
+  .sent-card .addr {
+    display: block; margin: 10px 0 12px; padding: 10px 12px;
+    background: var(--paper); color: var(--ink);
+    border: 1px dashed var(--chrome-lo); font-size: 12px;
+  }
+  .sent-card .resend {
+    display: inline-block; margin-top: 6px;
+    color: var(--ink-dim); font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .sent-card .resend a { color: var(--thermal-hot); cursor: pointer; }
+  .sent-card .resend span { color: var(--ink-dim); }
+
+  .warn-banner {
+    border: 1px solid var(--highlighter);
+    background: rgba(248, 255, 55, 0.08);
+    color: var(--highlighter);
+    padding: 10px 14px; font-family: var(--mono); font-size: 12px;
+    margin-bottom: 18px; display: none;
+    letter-spacing: 0.02em;
+  }
+  .warn-banner.show { display: block; }
+
+  .auth-links {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid var(--chrome-lo);
+    display: flex; justify-content: space-between; flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono); font-size: 12px;
+  }
+  .auth-links a { color: var(--ink-soft); }
+  .auth-links a:hover { color: var(--thermal-hot); }
+
+  /* social login */
+  .btn-social {
+    width: 100%; padding: 13px 14px; margin-bottom: 10px;
+    background: var(--ink); color: var(--paper);
+    border: 2px solid var(--paper-cool);
+    font-family: var(--mono); text-transform: uppercase;
+    font-size: 13px; letter-spacing: 0.12em; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    text-decoration: none;
+    transition: border-color 0.12s, color 0.12s, box-shadow 0.12s;
+    box-shadow: 3px 3px 0 var(--chrome-mid);
+  }
+  .btn-social:hover {
+    border-color: var(--thermal-hot);
+    color: var(--thermal-hot);
+    box-shadow: 5px 5px 0 var(--thermal-hot);
+  }
+  .btn-social svg { flex: none; }
+
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-dim);
+    margin: 24px 0 18px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--chrome-lo);
+  }
+
+  .toggle-pw {
+    display: block; text-align: center; margin-top: 12px;
+    font-family: var(--mono); font-size: 12px; color: var(--ink-dim);
+    cursor: pointer; text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+  .toggle-pw:hover { color: var(--thermal-hot); }
+  .pw-form { display: none; margin-top: 16px; }
+  .pw-form.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="kicker">sign in</div>
+    <h1>welcome <em>back</em></h1>
+    <p class="sub">your signal · your instrument · your palace.</p>
+
+    <div id="warn-banner" class="warn-banner"></div>
+    <div id="err" class="err"></div>
+
+    <!-- PRIMARY: magic-link -->
+    <form id="magic-form" novalidate autocomplete="on">
+      <div class="field">
+        <label for="magic-email">email</label>
+        <div class="magic-row">
+          <input type="email" id="magic-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@somewhere.com" />
+          <button id="magic-submit" type="submit">send link</button>
+        </div>
+      </div>
+      <p class="magic-note">
+        drop your email · check your inbox · click the link. no password, ever.
+      </p>
+    </form>
+
+    <!-- sent confirmation (replaces form on success) -->
+    <div id="sent-card" class="sent-card">
+      <span class="dot">●</span><strong>check your email.</strong>
+      <span>the link expires in 15 minutes.</span>
+      <span class="addr" id="sent-addr"></span>
+      <div class="resend">
+        <span id="resend-countdown">didn't get it? send again in 20s</span>
+        <a id="resend-link" style="display:none" onclick="resendMagic()">didn't get it? send again</a>
+      </div>
+    </div>
+
+    <div class="divider">other ways in</div>
+
+    <a id="google-btn" class="btn-social" href="/museshift-preview/api/auth/google/start">
+      <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.17-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.79 2.72v2.26h2.9c1.7-1.57 2.69-3.88 2.69-6.62z"/>
+        <path fill="#34A853" d="M9 18c2.43 0 4.47-.81 5.96-2.18l-2.9-2.26c-.8.54-1.83.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.93v2.33A9 9 0 0 0 9 18z"/>
+        <path fill="#FBBC05" d="M3.95 10.7A5.41 5.41 0 0 1 3.66 9c0-.59.1-1.16.29-1.7V4.96H.93A8.99 8.99 0 0 0 0 9c0 1.45.35 2.82.93 4.04l3.02-2.34z"/>
+        <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.42 0 9 0A9 9 0 0 0 .93 4.96L3.95 7.3C4.66 5.16 6.65 3.58 9 3.58z"/>
+      </svg>
+      continue with google
+    </a>
+
+    <a id="apple-btn" class="btn-social" href="/museshift-preview/api/auth/apple/start">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/>
+      </svg>
+      continue with apple
+    </a>
+
+    <div class="auth-links">
+      <a href="/museshift-preview/governed/signup/">no account? sign up →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const magicForm = document.getElementById('magic-form');
+  const magicBtn = document.getElementById('magic-submit');
+  const magicInput = document.getElementById('magic-email');
+  const sentCard = document.getElementById('sent-card');
+  const sentAddr = document.getElementById('sent-addr');
+  const errBox = document.getElementById('err');
+  const warnBanner = document.getElementById('warn-banner');
+
+  const NEXT = new URLSearchParams(location.search).get('next') || 'dashboard';
+  const NEXT_URL = '/museshift-preview/governed/' + NEXT.replace(/^\/+/, '') + '/';
+
+  let lastMagicEmail = '';
+  let resendLocked = false;
+
+  function showErr(msg) {
+    errBox.textContent = '// ' + msg;
+    errBox.classList.add('show');
+  }
+  function clearErr() { errBox.classList.remove('show'); errBox.textContent = ''; }
+  function showWarn(msg) {
+    warnBanner.textContent = '// ' + msg;
+    warnBanner.classList.add('show');
+  }
+
+  // surface callback errors
+  const urlErr = new URLSearchParams(location.search).get('error');
+  if (urlErr === 'magic_link_expired') {
+    showWarn('that link expired · request a new one');
+    history.replaceState({}, '', location.pathname);
+  } else if (urlErr) {
+    const map = {
+      oauth_start_failed: 'social sign-in unavailable · try magic-link',
+      google_exchange_failed: 'google sign-in failed · try magic-link instead',
+      apple_exchange_failed: 'apple sign-in failed · try magic-link instead',
+      state_expired: 'session expired · try signing in again',
+      missing_code: 'sign-in did not complete · try again',
+    };
+    showErr(map[urlErr] || 'sign-in error · try again');
+    history.replaceState({}, '', location.pathname);
+  }
+
+  // magic-link submit
+  magicForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErr();
+    const email = magicInput.value.trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showErr('enter a valid email address');
+      return;
+    }
+    magicBtn.disabled = true;
+    magicBtn.textContent = 'sending…';
+    try {
+      const r = await fetch('/museshift-preview/api/auth/magic/request', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.ok) {
+        lastMagicEmail = email;
+        sentAddr.textContent = 'sent to: ' + email;
+        magicForm.style.display = 'none';
+        sentCard.classList.add('show');
+        startResendCooldown();
+      } else {
+        showErr(data.error || 'could not send link · try again');
+        magicBtn.disabled = false;
+        magicBtn.textContent = 'send link';
+      }
+    } catch (err) {
+      showErr('network error · check connection');
+      magicBtn.disabled = false;
+      magicBtn.textContent = 'send link';
+    }
+  });
+
+  function startResendCooldown() {
+    resendLocked = true;
+    const countdown = document.getElementById('resend-countdown');
+    const link = document.getElementById('resend-link');
+    let secs = 20;
+    countdown.textContent = 'didn\u2019t get it? send again in ' + secs + 's';
+    countdown.style.display = '';
+    link.style.display = 'none';
+    const iv = setInterval(() => {
+      secs--;
+      if (secs <= 0) {
+        clearInterval(iv);
+        resendLocked = false;
+        countdown.style.display = 'none';
+        link.style.display = '';
+      } else {
+        countdown.textContent = 'didn\u2019t get it? send again in ' + secs + 's';
+      }
+    }, 1000);
+  }
+
+  async function resendMagic() {
+    if (resendLocked || !lastMagicEmail) return;
+    resendLocked = true;
+    try {
+      await fetch('/museshift-preview/api/auth/magic/request', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: lastMagicEmail }),
+      });
+      startResendCooldown();
+    } catch (_) { /* silent */ }
+  }
+  window.resendMagic = resendMagic;
+</script>
+
+</body>
+</html>

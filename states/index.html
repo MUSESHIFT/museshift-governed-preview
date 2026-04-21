@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · the seven · nervous system states</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #0a0908;
+  --paper-cool: #141114;
+  --paper-deeper: #050403;
+  --ink: #f3ecdd;
+  --ink-soft: #b8ada8;
+  --ink-dim: #706558;
+  --thermal-hot: #ff5a0a;
+  --thermal-cool: #0086ff;
+  --highlighter: #f8ff37;
+  --pink: #ff1e7a;
+  --slime: #1fc27f;
+  --chrome-hi: #d9d5d9;
+  --chrome-mid: #5a555a;
+  --chrome-lo: #2a272a;
+  --deep-purple: #140425;
+  --mono: "Space Mono", monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", sans-serif;
+  --crt: "VT323", monospace;
+  --body: "Inter", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");
+  mix-blend-mode: screen;
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.02) 2px 3px);
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+
+.nav-top {
+  padding: 14px 24px; border-bottom: 1px solid var(--chrome-mid);
+  background: var(--paper-cool);
+  display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline;
+  font-family: var(--mono); font-size: 12px;
+}
+.nav-top .loc { font-weight: 700; letter-spacing: 0.05em; }
+.nav-top a.back { color: var(--thermal-cool); }
+.nav-top .sp { flex: 1; }
+.nav-top .live { color: var(--thermal-hot); }
+
+.hero-states {
+  padding: 80px 24px 50px; border-bottom: 1px solid var(--chrome-mid);
+  position: relative; overflow: hidden;
+}
+.hero-states .bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  z-index: 0; opacity: 0.32; filter: saturate(1.25) hue-rotate(-10deg);
+}
+.hero-states::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 75% 25%, rgba(0,134,255,0.2), transparent 55%),
+    radial-gradient(ellipse at 25% 80%, rgba(255,30,122,0.15), transparent 55%),
+    linear-gradient(180deg, rgba(10,9,8,0.5) 0%, rgba(10,9,8,0.88) 100%);
+}
+.hero-states::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.03) 3px 4px);
+}
+.hero-states > *:not(.bg-video) { position: relative; z-index: 2; }
+.hero-states .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 14px;
+}
+.hero-states h1 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.95;
+  max-width: 22ch; margin-bottom: 22px; text-wrap: balance;
+}
+.hero-states h1 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--highlighter); color: var(--deep-purple); padding: 0 10px;
+}
+.hero-states p {
+  font-family: var(--body); font-size: 16px; max-width: 72ch; color: var(--ink-soft); line-height: 1.7;
+}
+.hero-states p b { color: var(--ink); }
+
+.quick-jump {
+  padding: 14px 24px; border-bottom: 1px solid var(--chrome-mid);
+  display: flex; gap: 6px; flex-wrap: wrap; background: var(--paper-cool);
+  position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
+}
+.quick-jump a {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 11px; border: 1px solid var(--chrome-mid); color: var(--ink-soft); text-decoration: none;
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.quick-jump a:hover { border-color: var(--sc); color: var(--sc); }
+.quick-jump a .jump-glyph { font-family: var(--serif); font-size: 14px; color: var(--sc); }
+
+.state-section { padding: 70px 24px 60px; border-bottom: 1px solid var(--chrome-mid); scroll-margin-top: 60px; }
+.state-section:nth-child(even) .state-body { background: linear-gradient(180deg, rgba(255,255,255,0.015), transparent); }
+
+.state-banner {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: flex-start;
+  padding-left: 18px; border-left: 8px solid var(--sc); margin-bottom: 36px;
+}
+.glyph-big {
+  font-family: var(--serif); font-size: clamp(100px, 13vw, 180px); line-height: 0.75; color: var(--sc);
+  text-shadow: 0 0 60px var(--sc), 0 0 20px var(--sc);
+}
+.state-ident h2 {
+  font-family: var(--display); font-size: clamp(44px, 6vw, 96px); text-transform: uppercase;
+  letter-spacing: -0.025em; color: var(--ink); line-height: 0.85; margin: 8px 0 16px;
+}
+.state-kicker {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sc);
+}
+.state-definition {
+  font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3;
+  color: var(--sc); max-width: 54ch; margin-bottom: 16px;
+}
+.state-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.badge {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 9px; border: 1px solid var(--chrome-mid); color: var(--ink-soft);
+}
+.badge-tier { border-color: var(--sc); color: var(--sc); background: rgba(255,255,255,0.03); }
+
+.heat-strip { display: flex; gap: 3px; align-items: center; margin-bottom: 10px; }
+.heat-stop { width: 20px; height: 10px; background: var(--chrome-lo); border: 1px solid var(--chrome-mid); }
+.heat-stop.on { background: var(--sc); box-shadow: 0 0 8px var(--sc); }
+.heat-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); margin-left: 8px; }
+
+.aliases-block { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); line-height: 1.7; max-width: 64ch; margin-top: 6px; }
+.aliases-block b { color: var(--ink); letter-spacing: 0.05em; }
+
+.state-colors { display: flex; flex-direction: column; gap: 6px; }
+.sw { display: block; width: 64px; height: 24px; border: 1px solid var(--ink); }
+
+.state-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 900px) { .state-body { grid-template-columns: 1fr; } .state-banner { grid-template-columns: 1fr; } }
+
+h4 {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--thermal-hot); border-bottom: 1px solid var(--chrome-mid); padding-bottom: 6px; margin-bottom: 14px;
+}
+
+.verbs-block { border: 1px solid var(--chrome-mid); padding: 18px; margin-bottom: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); }
+.verb-row { display: grid; grid-template-columns: 90px 1fr; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+.verb-row:last-child { margin-bottom: 0; }
+.verb-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); padding-top: 5px; }
+.verb-list { display: flex; gap: 4px; flex-wrap: wrap; }
+.verb { font-family: var(--mono); font-size: 12px; padding: 4px 8px; border-radius: 2px; letter-spacing: 0.02em; }
+.verb-ok { background: rgba(31, 194, 127, 0.18); color: var(--slime); border: 1px solid rgba(31, 194, 127, 0.5); }
+.verb-no { background: rgba(255, 30, 122, 0.15); color: var(--pink); border: 1px solid rgba(255, 30, 122, 0.4); text-decoration: line-through; text-decoration-color: rgba(255,30,122,0.7); }
+
+.intervention-block { border: 1px solid var(--sc); padding: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); }
+.int-row { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+.int-row:last-child { border-bottom: none; }
+.int-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sc); padding-top: 2px; }
+.int-v { font-family: var(--mono); font-size: 12px; color: var(--ink); line-height: 1.55; }
+.int-v.serif { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--sc); letter-spacing: 0.01em; }
+
+.signal-block { border: 1px solid var(--chrome-mid); padding: 18px; }
+.dims { display: grid; grid-template-columns: 1fr; gap: 0; max-height: 560px; overflow-y: auto; }
+.dims::-webkit-scrollbar { width: 6px; }
+.dims::-webkit-scrollbar-thumb { background: var(--chrome-mid); }
+.dim { display: grid; grid-template-columns: 160px 1fr; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--chrome-mid); }
+.dim .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-dim); padding-top: 2px; }
+.dim .v { font-family: var(--mono); font-size: 12px; color: var(--ink); line-height: 1.55; }
+
+.refs-block { padding: 14px 18px 0; }
+.refs-block p { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
+
+.foot { padding: 70px 24px 80px; background: var(--paper-cool); border-top: 2px solid var(--thermal-hot); }
+.foot-inner { max-width: 1000px; margin: 0 auto; }
+.foot h2 { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.15; margin-bottom: 20px; text-wrap: balance; max-width: 30ch; }
+.foot .contact { font-family: var(--mono); font-size: 13px; }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="nav-top">
+  <span class="loc">MUSE_SHIFT · states</span>
+  <a href="../" class="back">← back to positioning</a>
+  <span class="sp"></span>
+  <span class="live">● 7 states · ~35 signal dimensions each · polyvagal + embodied cognition + quantum</span>
+</div>
+
+<header class="hero-states">
+  <video class="bg-video" autoplay muted loop playsinline preload="metadata">
+    <source src="/museshift-preview/muse-assets/MOTION/MUSESHIFT%204.mp4" type="video/mp4">
+  </video>
+  <div class="kicker">signal · the six + one · a proprietary taxonomy</div>
+  <h1>the <em>states</em> your body was already in, named.</h1>
+  <p>
+    six nervous-system states + one dissociative — the taxonomy FIELD classifies you into. each one has ~35 signal dimensions: <b>vagal mode, HRV signature, brain waves, DMN activity, body zones, muscle tone, breath, gaze, temperature, cognitive pattern, time perception, defense mechanism, creative behavior, block pattern, polarity, element, chakra, astrological house, quantum principle, intervention goal/approach/risk, microshift protocol, verbs allowed and banned.</b> built from polyvagal theory (Porges), somatic experiencing (Levine), van der Kolk's interoceptive training, embodied cognition (Varela / Damasio), and 19,000+ indexed journal entries.
+  </p>
+</header>
+
+<nav class="quick-jump">
+<a href="#slickveil" style="--sc: #3b82f6;"><span class="jump-glyph">◐</span> slickveil</a>
+<a href="#lowline" style="--sc: #78909c;"><span class="jump-glyph">◌</span> lowline</a>
+<a href="#slipcore" style="--sc: #00ff66;"><span class="jump-glyph">◎</span> slipcore</a>
+<a href="#fraymark" style="--sc: #ff5500;"><span class="jump-glyph">●</span> fraymark</a>
+<a href="#voltage" style="--sc: #ffcc00;"><span class="jump-glyph">◇</span> voltage</a>
+<a href="#clearmark" style="--sc: #40e0d0;"><span class="jump-glyph">○</span> clearmark</a>
+<a href="#other_place" style="--sc: #b0a8c0;"><span class="jump-glyph">✕</span> other place</a>
+</nav>
+
+
+<section class="state-section" id="slickveil" style="--sc: #3b82f6; --sc2: #9b59b6;">
+  <div class="state-banner">
+    <div class="glyph-big">◐</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 1 of 7 · dorsal vagal freeze</div>
+      <h2>slickveil</h2>
+      <div class="state-definition">dorsal freeze, fog, shutdown. system went offline.</div>
+      <div class="state-badges"><span class="badge badge-tier">core</span><span class="badge badge-mode">mode · sensor</span><span class="badge badge-phase">phase · enter</span><span class="badge badge-tone">tone · muffled</span></div>
+      <div class="heat-strip" title="heat: frozen"><span class="heat-stop on" title="frozen"></span><span class="heat-stop " title="cold"></span><span class="heat-stop " title="cool"></span><span class="heat-stop " title="warm"></span><span class="heat-stop " title="hot"></span><span class="heat-stop " title="molten"></span><span class="heat-label">frozen</span></div>
+      <div class="aliases-block"><div><b>previously:</b> Stagnation, The Other Place, pre-Shift inertia state</div><div><b>aliases:</b> freeze/shutdown state (dorsal vagal immobility), The Other Place (stuck loop of false comfort)</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #3b82f6" title="primary"></span>
+      <span class="sw" style="background: #9b59b6" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">soften</span><span class="verb verb-ok">shield</span><span class="verb verb-ok">slow</span><span class="verb verb-ok">dim</span><span class="verb verb-ok">filter</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">analyze</span><span class="verb verb-no">decide</span><span class="verb verb-no">plan</span><span class="verb verb-no">optimize</span><span class="verb verb-no">reflect</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Gentle activation, reconnection to body - initiate phase transition</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Titrated, slow, external co-regulation first</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Pushing too fast deepens freeze</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">listen to white noise or hum softly for one minute</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">pre-IGNITION</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 33 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">dorsal vagal complex (unmyelinated)</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Prolonged ANS dorsal vagal shutdown (freeze response), causing energetic output to flatline (Porges, 2011)</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Primal protective mechanism - feigning death, energy conservation</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">Low variability, slow rate - reduced HRV signaling dysregulated ANS</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Reduced dopamine and serotonin activity, manifesting as lethargy or emptiness (anhedonia)</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Dominant slow brain wave states (theta/delta)</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Heightened DMN activity, fostering rumination and impeding generative thought</span></div>
+<div class="dim"><span class="k">neuroplasticity</span><span class="v">Inhibited - shutdown inhibits higher cognitive functions and true neuroplasticity</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">Root and lower-body shutdown - gut</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">Face (cranial suppression)</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">Heavy eyelids, shallow breath, general heaviness or 'gravity of the familiar'</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Collapsed, heavy</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Shallow, held, barely perceptible</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Slumped, curled inward</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Unfocused, distant, downcast</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Cold, numb</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">Freeze, numbness, guarded stillness - muted affect where emotions feel 'slicked over'</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Reality 'veiled' by illusion - cognitive distortion despite recognizing stagnation</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Blank, foggy, 'what's the point' - persistent DMN fuels rigid thought patterns</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Suspended, static, looping - cognitive distortion exacerbated by DMN rumination</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">Dissociation, withdrawal - profound physiological withdrawal from adaptive challenge</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">Inaction and illusion - narrate or rationalize instead of acting</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">None or mechanical - no meaningful creative output</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Meaningless, too heavy - energy stuck in repetitive thought loops</span></div>
+<div class="dim"><span class="k">block pattern</span><span class="v">Total freeze - self-deception prevents entry into flow state</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">1 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Can persist for days/weeks - persists indefinitely without external intervention</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Inward - energy implodes and stagnates</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Earth - solidity and inertia</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Root (Muladhara)</span></div>
+<div class="dim"><span class="k">astrological house</span><span class="v">Twelfth House</span></div>
+<div class="dim"><span class="k">astrological sign</span><span class="v">Pisces</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">Decoherence - potential collapsed by rigid self-observation</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>Festinger 1957 (Cognitive Dissonance); Porges 2011 (Polyvagal Theory); Levine (trauma immobility); Van der Kolk 2014</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="state-section" id="lowline" style="--sc: #78909c; --sc2: #4b0082;">
+  <div class="state-banner">
+    <div class="glyph-big">◌</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 2 of 7 · low dorsal deliberate</div>
+      <h2>lowline</h2>
+      <div class="state-definition">low dorsal, deliberate slow, measured depletion. empty tank.</div>
+      <div class="state-badges"><span class="badge badge-tier">experimental</span><span class="badge badge-mode">mode · sensor</span><span class="badge badge-phase">phase · enter</span><span class="badge badge-tone">tone · quiet</span></div>
+      <div class="heat-strip" title="heat: cold"><span class="heat-stop " title="frozen"></span><span class="heat-stop on" title="cold"></span><span class="heat-stop " title="cool"></span><span class="heat-stop " title="warm"></span><span class="heat-stop " title="hot"></span><span class="heat-stop " title="molten"></span><span class="heat-label">cold</span></div>
+      <div class="aliases-block"><div><b>previously:</b> n/a - MuseShift coined term</div><div><b>aliases:</b> Deliberate slow, conservation mode</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #78909c" title="primary"></span>
+      <span class="sw" style="background: #4b0082" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">rest</span><span class="verb verb-ok">slow</span><span class="verb verb-ok">receive</span><span class="verb verb-ok">yield</span><span class="verb verb-ok">pause</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">push</span><span class="verb verb-no">force</span><span class="verb verb-no">demand</span><span class="verb verb-no">override</span><span class="verb verb-no">rush</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Honor the pause</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Patience, gentle invitation</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Mistaking for SLICKVEIL</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">close your eyes. let something support you for 30 seconds.</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">pre-IGNITION</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 33 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">Low dorsal deliberate</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Deliberate slow state - low activation careful measured movement (MuseShift Research, 2024)</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Energy preservation</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">Slow, steady, low variability</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Conserved neurotransmitter activity</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Theta/alpha mix</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Moderate - contemplative engagement</span></div>
+<div class="dim"><span class="k">neuroplasticity</span><span class="v">Incubation - pathways resting</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">Limbs</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">Pelvis</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">Heaviness without numbness, deliberate slowness</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Slow, heavy but not collapsed</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Slow, shallow, measured</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Still, grounded</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Inward, contemplative</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Cool</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">Patience, resignation, acceptance</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Muted but present</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Slow, methodical, contemplative</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Stretched but not frozen</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">Withdrawal with awareness</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">Contemplation, incubation</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">Minimal but intentional</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Patience, not forcing</span></div>
+<div class="dim"><span class="k">block pattern</span><span class="v">Chosen pause, not stuck</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">1.5 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Can persist</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Inward</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Earth</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Root</span></div>
+<div class="dim"><span class="k">astrological house</span><span class="v">Fourth House</span></div>
+<div class="dim"><span class="k">astrological sign</span><span class="v">Cancer</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">Low energy conservation</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>MuseShift Research 2024; Polyvagal Theory</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="state-section" id="slipcore" style="--sc: #00ff66; --sc2: #ffd700;">
+  <div class="state-banner">
+    <div class="glyph-big">◎</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 3 of 7 · sympathetic rising</div>
+      <h2>slipcore</h2>
+      <div class="state-definition">sympathetic rising, restless, building momentum. something is trying to move.</div>
+      <div class="state-badges"><span class="badge badge-tier">core</span><span class="badge badge-mode">mode · sensor</span><span class="badge badge-phase">phase · translate</span><span class="badge badge-tone">tone · quick</span></div>
+      <div class="heat-strip" title="heat: warm"><span class="heat-stop " title="frozen"></span><span class="heat-stop " title="cold"></span><span class="heat-stop " title="cool"></span><span class="heat-stop on" title="warm"></span><span class="heat-stop " title="hot"></span><span class="heat-stop " title="molten"></span><span class="heat-label">warm</span></div>
+      <div class="aliases-block"><div><b>previously:</b> Momentum (Sync State) - activation phase following stagnation</div><div><b>aliases:</b> 'slipcore rising' (onset of momentum), 'slippery core' (unstable motion at center of change)</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #00ff66" title="primary"></span>
+      <span class="sw" style="background: #ffd700" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">glide</span><span class="verb verb-ok">dip</span><span class="verb verb-ok">sense</span><span class="verb verb-ok">trace</span><span class="verb verb-ok">hover</span><span class="verb verb-ok">name</span><span class="verb verb-ok">pick</span><span class="verb verb-ok">ground</span><span class="verb verb-ok">move</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">analyze</span><span class="verb verb-no">decide</span><span class="verb verb-no">plan</span><span class="verb verb-no">optimize</span><span class="verb verb-no">wait</span><span class="verb verb-no">sit</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Channel energy, focus momentum - harness slipcore energy</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Movement first, then containment - short protocols, grounding after bursts</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Suppressing causes explosion or collapse</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">stand up. sit down. complete.</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">IGNITION (Translate stage)</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 33 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">Sympathetic activation beginning</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Shift from dorsal vagal shutdown to sympathetic mobilization, without ventral vagal co-regulation (Porges, 2011)</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Readiness for action - mobilization and preparation</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">Increasing rate, moderate variability - dynamic unanchored state</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Highly active catecholamines (adrenaline, noradrenaline) releasing</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Dynamic brain wave states (beta or emergent gamma) - active processing</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Beginning to disengage - momentary disengagements from DMN</span></div>
+<div class="dim"><span class="k">neuroplasticity</span><span class="v">Highly engaged - seeking new neural pathways but without fixed synaptic destination</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">Lower torso - gut (butterflies and nervous stomach)</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">Limbs (urge to pace/fidget), solar plexus region energizing</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">Butterflies, buzzing, restlessness, itchy energy, compulsion to move</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Activating, restless - muscles prepare</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Quickening, shorter inhales</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Leaning forward, fidgeting</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Scanning, alert</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Warming, flushing</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">Anxiety, restlessness, inner conflict - 'energy moving but unsure where'</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Mix of excitement and unease - jittery, impatient</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Racing, planning, listing, scattered</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Staccato bursts - speeding up, urgency</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">Distraction, busywork, avoidance through action</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">Micro-action and experimentation - 'forces you to break loop with tiny jolts'</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">Scattered, unrefined, lots of ideas - creates tangible proof of movement</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Urgent but unfocused - trial and error to build momentum</span></div>
+<div class="dim"><span class="k">block pattern</span><span class="v">Too many directions, can't commit - starting many, finishing none</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">3 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Hours to days - successive episodes drive incremental progress</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Outward (initiatory) - energy moves outward in fits and starts</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Air - movement and changeability and instability</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Sacral (Svadhisthana)</span></div>
+<div class="dim"><span class="k">astrological house</span><span class="v">First House</span></div>
+<div class="dim"><span class="k">astrological sign</span><span class="v">Aries</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">Rapid coherence/decoherence oscillation - potential actions briefly coherent</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>Fogg 2019 (Tiny Habits); Newton's first law; Porges 2011; CBT behavioral activation; Systems Theory emergence</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="state-section" id="fraymark" style="--sc: #ff5500; --sc2: #00d4d4;">
+  <div class="state-banner">
+    <div class="glyph-big">●</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 4 of 7 · sympathetic → ventral</div>
+      <h2>fraymark</h2>
+      <div class="state-definition">edge state, threshold, active transformation. edges dissolving.</div>
+      <div class="state-badges"><span class="badge badge-tier">core</span><span class="badge badge-mode">mode · architect</span><span class="badge badge-phase">phase · transmit</span><span class="badge badge-tone">tone · crackling</span></div>
+      <div class="heat-strip" title="heat: hot"><span class="heat-stop " title="frozen"></span><span class="heat-stop " title="cold"></span><span class="heat-stop " title="cool"></span><span class="heat-stop " title="warm"></span><span class="heat-stop on" title="hot"></span><span class="heat-stop " title="molten"></span><span class="heat-label">hot</span></div>
+      <div class="aliases-block"><div><b>previously:</b> Ignition (Fuse State) - critical 'point of no return' transformation phase</div><div><b>aliases:</b> In-Between - liminal state straddling collapse of old self and creation of new</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #ff5500" title="primary"></span>
+      <span class="sw" style="background: #00d4d4" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">mark</span><span class="verb verb-ok">declare</span><span class="verb verb-ok">signal</span><span class="verb verb-ok">name</span><span class="verb verb-ok">contain</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">analyze</span><span class="verb verb-no">decide</span><span class="verb verb-no">plan</span><span class="verb verb-no">optimize</span><span class="verb verb-no">reflect</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Safe completion of activation cycle - ensures safety and integration</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Containment + expression, witness without fixing</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Incomplete discharge loops back, retraumatization</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">write down one thing that is ending or changing right now</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">FUSE (melting and catalyzing)</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 33 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">Sympathetic peak transitioning to ventral vagal</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Sympathetic climax leading toward ventral integration - peak arousal forcing expression, immediately shifting toward ventral vagal after peak (Porges 2011)</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Completing fight/flight cycle - completion of thwarted response</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">High rate, then rapid shift to regulation</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Cascade of adrenaline and cortisol leading to profound brief shift</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Heightened gamma brain wave states - linked to peak insight</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Temporarily disrupted - enables radical cognitive restructuring</span></div>
+<div class="dim"><span class="k">neuroplasticity</span><span class="v">Rapid neuroplasticity - intense experiences trigger rapid neural rewiring, significant rewiring of old structures</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">Solar plexus (Manipura) - 'core ignition' and explosion of personal power</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">Heart and throat center - chest aching/releasing, shaking voice</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">Tremors, heat in chest/throat, shaking shoulders, sobbing, shouting, trembling</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Activated, trembling, shaking</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Deep, fast, cathartic</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Expansive, charged</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Intense, focused or wild</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Hot, burning, sweating</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">One faces vulnerability or intense emotion directly (frayed), beginning integration</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Profoundly authentic catharsis - uncomfortable but authentic</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Clarity through intensity, revelation - sudden knowing, breakthrough insights</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Climactic moment - singular event or short window of profound change</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">Expression itself - externalization prevents regression</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">Destroying to rebuild, radical edits - breaking through blocks</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">Raw, powerful, unpolished but true</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Urgent, essential, life or death</span></div>
+<div class="dim"><span class="k">block pattern</span><span class="v">Breaking through blocks violently - confronting shadows</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">4 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Minutes to hours - brief, transitioning into stabilization</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Outward (explosive) - outward blast of energy</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Fire - alchemical element burning away old</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Solar Plexus (Manipura)</span></div>
+<div class="dim"><span class="k">astrological house</span><span class="v">Eighth House</span></div>
+<div class="dim"><span class="k">astrological sign</span><span class="v">Scorpio</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">Phase transition, observer effect - possibilities de-cohere and re-cohere</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>Van der Kolk 2014; Lewin 1947 (Change Theory); Porges 1994; Siegel 2010; Csikszentmihalyi 1990; Campbell 1949 (Hero's Journey)</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="state-section" id="voltage" style="--sc: #ffcc00; --sc2: #8b5cf6;">
+  <div class="state-banner">
+    <div class="glyph-big">◇</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 5 of 7 · ventral peak</div>
+      <h2>voltage</h2>
+      <div class="state-definition">ventral peak, creative overflow, alive. coherent flow.</div>
+      <div class="state-badges"><span class="badge badge-tier">core</span><span class="badge badge-mode">mode · architect</span><span class="badge badge-phase">phase · field</span><span class="badge badge-tone">tone · electric</span></div>
+      <div class="heat-strip" title="heat: molten"><span class="heat-stop " title="frozen"></span><span class="heat-stop " title="cold"></span><span class="heat-stop " title="cool"></span><span class="heat-stop " title="warm"></span><span class="heat-stop " title="hot"></span><span class="heat-stop on" title="molten"></span><span class="heat-label">molten</span></div>
+      <div class="aliases-block"><div><b>previously:</b> Expansion - final energetic stage of outward radiation</div><div><b>aliases:</b> Flow State (Flow Psychology), Broadcast Mode, Signal State</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #ffcc00" title="primary"></span>
+      <span class="sw" style="background: #8b5cf6" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">surge</span><span class="verb verb-ok">spark</span><span class="verb verb-ok">channel</span><span class="verb verb-ok">build</span><span class="verb verb-ok">create</span><span class="verb verb-ok">transmit</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">slow</span><span class="verb verb-no">dim</span><span class="verb verb-no">wait</span><span class="verb verb-no">retreat</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Sustain, channel, share without depleting</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Rhythm, boundaries, rest cycles - schedule recovery</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Burnout, over-giving, crash</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">stomp your feet or clap your hands three times</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">FLOW → SYNC → FIELD</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 33 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">Ventral vagal activation with sympathetic tone</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Regulated high-energy state - social engagement system online ensuring safety, sympathetic provides fuel without triggering fight-or-flight (Porges 2011)</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Social engagement + mobilization - creative flow, broadcasting</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">High variability, coherent rhythm - optimal, elevated but steady</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Elevated dopamine and serotonin - optimized release</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Alpha/theta synergy, Gamma/high Beta for intense focus</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Quieted/suppressed - DMN quiets fostering heightened focus</span></div>
+<div class="dim"><span class="k">neuroplasticity</span><span class="v">Optimal - brain rewires during peak creative moments, brain in creative hyperdrive</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">Upper body and surrounding field - chest with widespread warmth</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">Throat (free communication), face (bright eyes), hands (tingling)</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">'Heat under skin', tingling in hands and head, upright posture, bright eyes</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Alive, responsive, fluid - engaged but not tense</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Full, rhythmic, easy - strong breathing</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Open, tall, grounded but light - upright, expansive</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Bright, present, connective</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Warm, glowing - widespread warmth</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">High arousal with positive/dynamic tone - excitement, inspiration, confidence</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Radiant and impactful - outward-facing emotional state</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Clear, creative, making connections</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Flow state, timeless - deep engagement leads to time distortion</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">None needed - open, authentic expression</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">Embodied creation and sharing - actively creating, performing</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">Peak volume and authenticity - high, inspired, effortless</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Play, gift, expression - uninhibited, joyful</span></div>
+<div class="dim"><span class="k">block pattern</span><span class="v">None - just channel, deep flow</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">5 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Minutes to hours - sustained but requires recovery</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Outward (radiating) - energy fully directs outward</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Water - flowing and adaptive creativity</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Throat (Vishuddha)</span></div>
+<div class="dim"><span class="k">astrological house</span><span class="v">Fifth House</span></div>
+<div class="dim"><span class="k">astrological sign</span><span class="v">Leo</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">High coherence, observer effect, broadcasting signal</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>Csikszentmihalyi 1990 (Flow); Maslow 1968; Rogers 1954; hooks &amp; Freire; Porges; neuroscience peak states</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="state-section" id="clearmark" style="--sc: #40e0d0; --sc2: #ff7f7f;">
+  <div class="state-banner">
+    <div class="glyph-big">○</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 6 of 7 · ventral regulated</div>
+      <h2>clearmark</h2>
+      <div class="state-definition">ventral regulated, sustainable flow, stable. grounded integration.</div>
+      <div class="state-badges"><span class="badge badge-tier">experimental</span><span class="badge badge-mode">mode · architect</span><span class="badge badge-phase">phase · field</span><span class="badge badge-tone">tone · clear</span></div>
+      <div class="heat-strip" title="heat: cool"><span class="heat-stop " title="frozen"></span><span class="heat-stop " title="cold"></span><span class="heat-stop on" title="cool"></span><span class="heat-stop " title="warm"></span><span class="heat-stop " title="hot"></span><span class="heat-stop " title="molten"></span><span class="heat-label">cool</span></div>
+      <div class="aliases-block"><div><b>previously:</b> n/a - MuseShift coined term</div><div><b>aliases:</b> Regulated state, sustainable flow</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #40e0d0" title="primary"></span>
+      <span class="sw" style="background: #ff7f7f" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">ground</span><span class="verb verb-ok">center</span><span class="verb verb-ok">hold</span><span class="verb verb-ok">anchor</span><span class="verb verb-ok">integrate</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">rush</span><span class="verb verb-no">push</span><span class="verb verb-no">force</span><span class="verb verb-no">override</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Maintain without forcing</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Gentle rhythm, self-care</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Complacency, stagnation</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">feel your feet on the ground. name one thing you know for sure.</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">SYNC</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 33 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">Ventral vagal stable</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Regulated sustainable state - ventral vagal stable creative output (MuseShift Research, 2024)</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Social engagement and rest</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">High variability with slow steady rate</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Balanced dopamine and serotonin</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Alpha dominant with stable patterns</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Low - healthy DMN regulation</span></div>
+<div class="dim"><span class="k">neuroplasticity</span><span class="v">Stable - maintaining established pathways</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">Chest</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">Face</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">Groundedness, ease, quiet aliveness</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Relaxed, present</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Slow, full, rhythmic</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Upright, easy</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Soft, present</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Neutral, comfortable</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">Contentment, peace, quiet joy</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Stable and clear and accessible</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Clear, present, organized</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Normal, flowing</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">Healthy boundaries</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">Steady output, refinement</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">Consistent, polished</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Sustainable, meaningful</span></div>
+<div class="dim"><span class="k">block pattern</span><span class="v">Minor, navigable</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">2 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Sustainable</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Balanced</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Water</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Heart</span></div>
+<div class="dim"><span class="k">astrological house</span><span class="v">Second House</span></div>
+<div class="dim"><span class="k">astrological sign</span><span class="v">Taurus</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">Sustained coherence</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>MuseShift Research 2024; Polyvagal Theory</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="state-section" id="other_place" style="--sc: #b0a8c0; --sc2: #DBFF00;">
+  <div class="state-banner">
+    <div class="glyph-big">✕</div>
+    <div class="state-ident">
+      <div class="state-kicker">state · 7 of 7 · liminal frequency</div>
+      <h2>other place</h2>
+      <div class="state-definition">the place you go when not in your body. dissociation, between worlds.</div>
+      <div class="state-badges"><span class="badge badge-tier">special</span><span class="badge badge-mode">mode · sensor</span><span class="badge badge-phase">phase · enter</span><span class="badge badge-tone">tone · distant</span></div>
+      
+      <div class="aliases-block"><div><b>previously:</b> The Other Place (original name)</div><div><b>aliases:</b> Dissociation, liminal space, not-here</div></div>
+    </div>
+    <div class="state-colors">
+      <span class="sw" style="background: #b0a8c0" title="primary"></span>
+      <span class="sw" style="background: #DBFF00" title="complement"></span>
+    </div>
+  </div>
+
+  <div class="state-body">
+    <div class="body-primary">
+      
+<div class="verbs-block">
+  <h4>language · what the body wants</h4>
+  <div class="verb-row"><span class="verb-label">allowed</span><div class="verb-list"><span class="verb verb-ok">notice</span><span class="verb verb-ok">sense</span><span class="verb verb-ok">ground</span><span class="verb verb-ok">anchor</span><span class="verb verb-ok">return</span></div></div>
+  <div class="verb-row"><span class="verb-label">banned</span><div class="verb-list"><span class="verb verb-no">analyze</span><span class="verb verb-no">process</span><span class="verb verb-no">push</span><span class="verb verb-no">demand</span></div></div>
+</div>
+      
+<div class="intervention-block">
+  <h4>intervention</h4>
+  <div class="int-row"><span class="int-k">goal</span><span class="int-v">Gentle return to body</span></div>
+  <div class="int-row"><span class="int-k">approach</span><span class="int-v">Grounding, sensory anchors, safety first</span></div>
+  <div class="int-row"><span class="int-k">risk</span><span class="int-v">Forcing return too fast</span></div>
+  <div class="int-row"><span class="int-k">microshift</span><span class="int-v serif">try a 30-second body scan, simply noticing sensations without naming them</span></div>
+  <div class="int-row"><span class="int-k">protocols</span><span class="int-v">n/a</span></div>
+</div>
+    </div>
+    <div class="body-secondary">
+      <div class="signal-block">
+        <h4>signal detail · 29 dimensions</h4>
+        <div class="dims"><div class="dim"><span class="k">vagal mode</span><span class="v">n/a - dissociative</span></div>
+<div class="dim"><span class="k">nervous system</span><span class="v">Dissociative protection from overwhelm - not a nervous system state but a location/experience</span></div>
+<div class="dim"><span class="k">polyvagal function</span><span class="v">Survival through disconnection</span></div>
+<div class="dim"><span class="k">HRV signature</span><span class="v">Irregular or undetectable</span></div>
+<div class="dim"><span class="k">neurotransmitters</span><span class="v">Disconnected from normal patterns</span></div>
+<div class="dim"><span class="k">brain waves</span><span class="v">Variable or absent</span></div>
+<div class="dim"><span class="k">DMN activity</span><span class="v">Variable</span></div>
+<div class="dim"><span class="k">body zone · primary</span><span class="v">None (outside body)</span></div>
+<div class="dim"><span class="k">body zone · secondary</span><span class="v">None</span></div>
+<div class="dim"><span class="k">physical sensations</span><span class="v">Floating, watching, unreal, dream-like, time distortion</span></div>
+<div class="dim"><span class="k">muscle tone</span><span class="v">Disconnected</span></div>
+<div class="dim"><span class="k">breath</span><span class="v">Irregular or held</span></div>
+<div class="dim"><span class="k">posture</span><span class="v">Variable</span></div>
+<div class="dim"><span class="k">gaze</span><span class="v">Absent, unfocused</span></div>
+<div class="dim"><span class="k">temperature felt</span><span class="v">Absent</span></div>
+<div class="dim"><span class="k">emotional code</span><span class="v">Detached, observing - sometimes peaceful, sometimes terrifying</span></div>
+<div class="dim"><span class="k">emotional tone</span><span class="v">Removed, watching not feeling</span></div>
+<div class="dim"><span class="k">cognitive pattern</span><span class="v">Fragmented or absent</span></div>
+<div class="dim"><span class="k">time perception</span><span class="v">Distorted, non-linear</span></div>
+<div class="dim"><span class="k">defense</span><span class="v">Total disconnection</span></div>
+<div class="dim"><span class="k">creative behavior</span><span class="v">None</span></div>
+<div class="dim"><span class="k">creative output</span><span class="v">None</span></div>
+<div class="dim"><span class="k">relationship to work</span><span class="v">Disconnected</span></div>
+<div class="dim"><span class="k">energy index</span><span class="v">0 / 5</span></div>
+<div class="dim"><span class="k">duration</span><span class="v">Unknown</span></div>
+<div class="dim"><span class="k">polarity</span><span class="v">Neither</span></div>
+<div class="dim"><span class="k">element</span><span class="v">Void</span></div>
+<div class="dim"><span class="k">chakra</span><span class="v">Crown (disconnected)</span></div>
+<div class="dim"><span class="k">quantum principle</span><span class="v">Observer effect fixing unevolving reality - rigid self-observation</span></div>
+</div>
+      </div>
+      <div class="refs-block"><h4>key references</h4><p>Trauma-informed approaches; Quantum Information Theory (observer effect)</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>every state is a reading. the reading is the whole thing.</h2>
+    <p class="contact"><a href="../">← back to positioning</a> · <a href="mailto:hi@museshift.com">hi@museshift.com</a></p>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · refund policy
+  IMPORTANT: This is a draft — Alexis should have a lawyer review before relying on it in any dispute.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · refund policy</title>
+<meta name="description" content="refund rules for subscriptions, sessions, bespoke engagements, and async deliverables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #0a0908; --paper-cool: #141114; --ink: #f3ecdd; --ink-soft: #d4cabf; --ink-dim: #706558;
+  --thermal-hot: #ff5a0a; --thermal-cool: #0086ff; --highlighter: #f8ff37; --pink: #ff1e7a;
+  --violet: #7d3db6; --slime: #1fc27f; --deep-purple: #140425;
+  --chrome-hi: #d9d5d9; --chrome-mid: #8c868c; --chrome-lo: #3d383d;
+  --mono: "Space Mono", "SF Mono", Menlo, monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", ui-sans-serif;
+  --crt: "VT323", "Space Mono", monospace;
+  --body: "Space Mono", "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.65; overflow-x: hidden; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>"); mix-blend-mode: screen; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.015) 2px 3px); }
+
+.position-bar { border-bottom: 1px solid var(--ink); padding: 14px 24px; display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline; font-family: var(--mono); font-size: 12px; background: var(--paper-cool); }
+.position-bar .loc { font-weight: 700; letter-spacing: 0.05em; }
+.position-bar .meta { color: var(--ink-dim); }
+.position-bar .live { color: var(--thermal-hot); }
+.position-bar .live::before { content: '●'; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
+.position-bar .spacer { flex: 1; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.site-nav { padding: 12px 24px; border-bottom: 1px solid var(--chrome-lo); background: var(--paper); display: flex; gap: 20px; flex-wrap: wrap; align-items: baseline; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+.site-nav .brand { font-family: var(--display); font-size: 14px; letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.site-nav .brand:hover { color: var(--thermal-hot); }
+.site-nav a { color: var(--ink-soft); text-decoration: none; }
+.site-nav a:hover { color: var(--thermal-hot); }
+.site-nav .sp { flex: 1; }
+
+.legal { max-width: 720px; margin: 0 auto; padding: 60px 24px 40px; }
+.legal .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 18px; }
+.legal h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 10px; text-wrap: balance; }
+.legal h1 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--highlighter); color: var(--deep-purple); padding: 0 10px; font-size: 0.82em; }
+.legal .stamp { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); margin-bottom: 34px; letter-spacing: 0.04em; border-bottom: 1px dashed var(--chrome-lo); padding-bottom: 14px; }
+.legal .stamp b { color: var(--ink-soft); }
+.legal .tldr { background: var(--paper-cool); border-left: 3px solid var(--thermal-hot); padding: 16px 18px; margin-bottom: 36px; font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+.legal .tldr b { color: var(--highlighter); }
+.legal .tldr-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--thermal-hot); margin-bottom: 8px; display: block; }
+.legal h2 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 12px; margin-top: 40px; margin-bottom: 14px; display: inline-block; }
+.legal h3 { font-family: var(--display); font-size: 15px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); margin-top: 22px; margin-bottom: 8px; }
+.legal p { font-family: var(--body); font-size: 14px; line-height: 1.75; color: var(--ink); margin-bottom: 14px; }
+.legal p b { color: var(--highlighter); font-weight: 700; }
+.legal ul, .legal ol { margin: 10px 0 18px 0; padding-left: 0; list-style: none; }
+.legal ul li, .legal ol li { font-family: var(--body); font-size: 14px; line-height: 1.7; padding-left: 22px; position: relative; margin-bottom: 8px; }
+.legal ul li::before { content: '·'; position: absolute; left: 6px; top: -2px; color: var(--thermal-hot); font-size: 20px; }
+.legal ol { counter-reset: n; }
+.legal ol li { counter-increment: n; }
+.legal ol li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--mono); font-size: 11px; color: var(--thermal-hot); }
+.legal li b { color: var(--ink); }
+.legal .callout { border: 1px dashed var(--chrome-mid); padding: 14px 16px; margin: 20px 0; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+.legal .callout b { color: var(--ink); }
+
+.legal .table { border: 1px solid var(--chrome-lo); margin: 18px 0; font-family: var(--mono); font-size: 12px; }
+.legal .table .row { display: grid; grid-template-columns: 220px 1fr; border-bottom: 1px solid var(--chrome-lo); }
+.legal .table .row:last-child { border-bottom: 0; }
+.legal .table .row .k { padding: 10px 14px; background: var(--paper-cool); color: var(--highlighter); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; border-right: 1px solid var(--chrome-lo); }
+.legal .table .row .v { padding: 10px 14px; color: var(--ink); line-height: 1.55; }
+
+.legal-foot { border-top: 1px solid var(--chrome-lo); margin-top: 60px; padding: 40px 24px 30px; max-width: 900px; margin-left: auto; margin-right: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); line-height: 1.8; }
+.legal-foot .legal-siblings { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+.legal-foot .legal-siblings a { color: var(--ink-soft); text-decoration: none; }
+.legal-foot .legal-siblings a:hover { color: var(--thermal-hot); }
+.legal-foot .llc { color: var(--ink-dim); }
+.legal-foot .llc b { color: var(--ink-soft); }
+.legal-foot .back { display: inline-block; margin-bottom: 16px; color: var(--thermal-cool); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.legal-foot .back:hover { color: var(--thermal-hot); }
+
+.hazard-bottom { background: var(--ink); color: var(--highlighter); border-top: 2px solid var(--highlighter); border-bottom: 2px solid var(--highlighter); padding: 10px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.hazard-bottom .scroll { display: inline-block; padding-left: 100%; animation: marquee-left 40s linear infinite; }
+.hazard-bottom span { margin: 0 14px; }
+.hazard-bottom .hot { color: var(--thermal-hot); }
+.hazard-bottom .pink { color: var(--pink); }
+.hazard-bottom .cool { color: var(--thermal-cool); }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+@media (max-width: 720px) {
+  .position-bar { padding: 10px 16px; gap: 14px; font-size: 11px; }
+  .position-bar .meta { display: none; }
+  .site-nav { padding: 10px 16px; gap: 14px; }
+  .legal { padding: 40px 16px 30px; }
+  .legal .table .row { grid-template-columns: 130px 1fr; }
+}
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT</span>
+  <span class="meta">positioned from: boston</span>
+  <span class="meta">file: /refund</span>
+  <span class="spacer"></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<nav class="site-nav">
+  <a class="brand" href="/">muse_shift</a>
+  <a href="/what-is-field/">field</a>
+  <a href="/doctrine/">doctrine</a>
+  <a href="/about/">about</a>
+  <span class="sp"></span>
+  <a href="mailto:be@museshift.com">be@museshift.com</a>
+</nav>
+
+<main class="legal">
+  <span class="kicker">legal · 005 · refund policy</span>
+  <h1>the <em>rules</em> for getting money back.</h1>
+  <div class="stamp">
+    <b>last updated:</b> 2026-04-20 · <b>version:</b> 1.0 · <b>entity:</b> muse_shift llc, massachusetts
+  </div>
+
+  <div class="tldr">
+    <span class="tldr-label">▲ the short version</span>
+    <b>subscriptions:</b> cancel any time, prorated for the unused period · no retroactive refunds on sms already sent. <b>sessions:</b> full refund if you cancel more than 24h out, 50% within 24h, nothing for no-shows. <b>bespoke work:</b> follows the statement of work. <b>async deliverables:</b> refund if we have not started, nothing once delivered.
+  </div>
+
+  <h2>01 · field · sms subscriptions</h2>
+  <h3>tiers this covers</h3>
+  <p>
+    daily pulse, field base, depths · any monthly or annual sms subscription delivered through the field instrument.
+  </p>
+  <h3>how refunds work</h3>
+  <ol>
+    <li><b>cancel any time.</b> from the dashboard or by emailing <a href="mailto:be@museshift.com">be@museshift.com</a>.</li>
+    <li><b>no retroactive refunds on messages already sent.</b> sms has already been delivered by the carrier; we can not recall it.</li>
+    <li><b>prorated refund for the unused portion</b> of the current billing cycle. if you cancel 10 days into a 30-day cycle, you get 20/30 of the period back.</li>
+    <li><b>annual subscribers:</b> prorated for whole months remaining, rounded down.</li>
+    <li>refunds are returned to the original payment method within 10 business days.</li>
+  </ol>
+
+  <h2>02 · sessions · one-on-one calls</h2>
+  <h3>what counts as a session</h3>
+  <p>
+    any scheduled live call · nervous-system translation, creative direction intake, trustmatch synthesis delivery, or check-in session.
+  </p>
+  <h3>cancellation schedule</h3>
+  <div class="table">
+    <div class="row"><div class="k">&gt; 24 h notice</div><div class="v">full refund · or rescheduled at no charge.</div></div>
+    <div class="row"><div class="k">&lt; 24 h notice</div><div class="v">50% refund. the other 50% covers held time.</div></div>
+    <div class="row"><div class="k">no-show</div><div class="v">no refund. the full session fee is forfeited.</div></div>
+    <div class="row"><div class="k">we cancel &lt; 24 h</div><div class="v">full refund or free reschedule, your choice.</div></div>
+  </div>
+  <p>
+    session packages (e.g. 4-pack, 8-pack) follow the same rules per individual session. unused sessions in a package expire 12 months after purchase; within that window they are refundable at the single-session rate for any sessions not yet held.
+  </p>
+
+  <h2>03 · bespoke engagements</h2>
+  <p>
+    creative direction, cosmic circuitry, trustmatch b2b deployments, and any work contracted under a statement of work (sow) are governed by the refund terms inside that sow · not this page.
+  </p>
+  <p>
+    if the sow is silent on refunds, the following default applies:
+  </p>
+  <ul>
+    <li>deposits are <b>non-refundable</b> once work has begun (the kickoff meeting counts as beginning work).</li>
+    <li>prepaid milestone payments are refundable only for milestones not yet delivered.</li>
+    <li>termination for our cause (material failure to deliver, extended non-response) gets a full refund of undelivered milestones plus 10% for the inconvenience.</li>
+    <li>termination for convenience by you refunds undelivered milestones net of work-in-progress already performed.</li>
+  </ul>
+
+  <h2>04 · async deliverables</h2>
+  <h3>what this covers</h3>
+  <p>
+    fixed-fee async work: scoped cosmic circuitry, written custom protocols, one-off audits, digital downloads.
+  </p>
+  <h3>refund rules</h3>
+  <ul>
+    <li><b>not started yet?</b> full refund.</li>
+    <li><b>in progress?</b> partial refund based on the percentage of work already performed, determined in good faith by us. we show our work.</li>
+    <li><b>delivered?</b> no refund once the final file or document is sent to you.</li>
+    <li>digital downloads are non-refundable once the download link is accessed · standard us saas practice for licensable digital goods.</li>
+  </ul>
+
+  <h2>05 · how to request a refund</h2>
+  <div class="callout">
+    email <a href="mailto:be@museshift.com">be@museshift.com</a> · subject line <b>refund</b>.<br><br>
+    include: your email on file, the subscription / session / sow the refund relates to, and a one-line reason (for our own learning · not a gate).<br><br>
+    we respond within <b>3 business days</b> and process approved refunds within <b>10 business days</b> back to the original payment method.
+  </div>
+
+  <h2>06 · chargebacks</h2>
+  <p>
+    if you have a concern, email us first. we will almost always sort it out. filing a chargeback without contacting us costs us more than the original charge (stripe fees + admin) and will result in your account being suspended pending resolution. good-faith mistakes happen; we are talking about abuse.
+  </p>
+
+  <h2>07 · exceptions</h2>
+  <p>
+    we reserve the right to grant refunds outside this policy where the situation warrants it (illness, emergency, our own failure). we also reserve the right to refuse refund requests that appear to be fraudulent or part of a pattern of abuse. requests are documented and handled consistently.
+  </p>
+
+  <h2>08 · questions</h2>
+  <p>
+    email <a href="mailto:be@museshift.com">be@museshift.com</a>. we read everything. this policy is governed by the same massachusetts law that governs our <a href="/terms/">terms of service</a>.
+  </p>
+</main>
+
+<footer class="legal-foot">
+  <a class="back" href="/">← back to muse_shift</a>
+  <div class="legal-siblings">
+    <a href="/privacy/">privacy</a>
+    <a href="/terms/">terms</a>
+    <a href="/accessibility/">accessibility</a>
+    <a href="/data-use/">data use</a>
+    <a href="/refund/">refund</a>
+  </div>
+  <div class="llc">
+    <b>muse_shift llc</b> · a massachusetts limited liability company · incorporated november 2025 · operated from boston · <b>be@museshift.com</b><br>
+    the signal stays with the source.
+  </div>
+</footer>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ cancel any time ▲</span>
+  <span>muse_shift positioned from boston</span>
+  <span class="pink">▼ email first · we will sort it out ▼</span>
+  <span class="cool">felt · embodied · intelligence · living · data</span>
+  <span class="hot">▲ prorated refunds on unused time ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const l = document.getElementById('liveTs'); if (l) l.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

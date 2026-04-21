@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · about
+  alexis monette · MUSESHIFT llc · creative director + AI strategy lead at a 60-person creative agency
+  first-person, short, sharp.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · about · alexis monette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .page-hero { --glitch-bg: url("../../muse-assets/glitched/cinder-melt-01.png"); }
+  .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,9,8,0.85) 0%, rgba(10,9,8,0.95) 100%), var(--glitch-bg) center/cover no-repeat; }
+
+  .name-plate {
+    display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end;
+    margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid);
+  }
+  .name-plate .np-name {
+    font-family: var(--display); font-size: clamp(36px, 6vw, 68px); text-transform: uppercase; line-height: 0.88;
+    letter-spacing: -0.025em; color: var(--ink);
+  }
+  .name-plate .np-name .hot { color: var(--thermal-hot); }
+  .name-plate .np-meta {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-soft);
+    text-align: right;
+  }
+  .name-plate .np-meta b { color: var(--highlighter); }
+  @media (max-width: 640px) { .name-plate { grid-template-columns: 1fr; } .name-plate .np-meta { text-align: left; } }
+
+  .role-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid);
+  }
+  .role-grid > .role {
+    background: #0e0b0c; padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; position: relative;
+  }
+  .role::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--thermal-hot); }
+  .role:nth-child(2)::before { background: var(--thermal-cool); }
+  .role:nth-child(3)::before { background: var(--highlighter); }
+  .role:nth-child(4)::before { background: var(--pink); }
+  .role .r-cat {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-dim);
+  }
+  .role h5 {
+    font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.15; color: var(--ink);
+  }
+  .role p { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--ink); }
+  .role .period {
+    margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--chrome-mid);
+    font-family: var(--mono); font-size: 10px; color: var(--thermal-hot); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .signal-row {
+    display: grid; grid-template-columns: 180px 1fr; gap: 20px;
+    padding: 12px 0; border-bottom: 1px dashed var(--chrome-mid); align-items: baseline;
+  }
+  .signal-row .s-k {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--thermal-hot);
+  }
+  .signal-row .s-v {
+    font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink);
+  }
+  .signal-row .s-v b { color: var(--highlighter); }
+  @media (max-width: 640px) { .signal-row { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc"><a href="../">MUSE_SHIFT</a></span>
+  <span class="meta">section · about</span>
+  <span class="meta">author · alexis monette</span>
+  <span class="meta">entity · MUSESHIFT llc · ma · nov 2025</span>
+  <span class="spacer"></span>
+  <span class="back"><a href="../">← back to index</a></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<section class="page-hero with-glitch">
+  <div class="hero-inner">
+    <div class="kicker">signal · the author · positioned</div>
+    <h1>i'm alexis. i build <em class="hot">nervous systems</em> for creative work.</h1>
+    <p class="lead">
+      creative director + AI strategist + system-builder. <b>MUSESHIFT llc</b> is my entity · Massachusetts single-member LLC, active since <b>November 2025</b>, EIN verified. i also lead creative direction and AI strategy at <b>a 60-person creative agency</b>. this page is the first-person summary of what i do and why the work is shaped this way.
+    </p>
+
+    <div class="name-plate">
+      <div class="np-name">alexis <span class="hot">monette</span></div>
+      <div class="np-meta">
+        based · <b>boston</b><br>
+        pronouns · <b>they</b> or by name<br>
+        archetype · <b>the architect</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · 001 · the roles i hold</div>
+    <h2>four roles. <em class="cool">one</em> operator.</h2>
+    <p class="lede">i hold more than one thing at once. the <strong>agency seat</strong>, the <strong>independent practice</strong>, the <strong>AI governance seat</strong>, and the <strong>MUSESHIFT ecosystem</strong>. each informs the others. none of them are side projects.</p>
+
+    <div class="role-grid">
+      <div class="role">
+        <div class="r-cat">role · agency</div>
+        <h5>creative director at a 60-person creative agency</h5>
+        <p>multicultural agency · campaign work across digital, social, TV, print, OOH, experiential · for fortune-500 brand clients in finance, auto, and spirits.</p>
+        <div class="period">may 2022 → present</div>
+      </div>
+      <div class="role">
+        <div class="r-cat">role · governance</div>
+        <h5>AI strategy + governance lead</h5>
+        <p>authored the agency's 20-page AI policy (may 2025). co-authored the Human Edge framework. designed + delivered the 2026 training curriculum · 4 sessions, feb-mar 2026. biweekly governance meetings. workfront admin · 33 users.</p>
+        <div class="period">2025 → present</div>
+      </div>
+      <div class="role">
+        <div class="r-cat">role · independent</div>
+        <h5>creative systems director + AI technologist</h5>
+        <p>independent practice under MUSESHIFT LLC. creative direction · brand strategy · system architecture · workflow orchestration · agent engineering. scoped bespoke engagements · see the <a href="../book/" style="color: var(--thermal-hot); text-decoration-thickness: 2px;">services catalog</a>.</p>
+        <div class="period">jan 2022 → present</div>
+      </div>
+      <div class="role">
+        <div class="r-cat">role · builder</div>
+        <h5>MUSESHIFT ecosystem</h5>
+        <p>FIELD · trustmatch · cosmic circuitry · the studio · the container · the system · the full build. one coherent set of instruments. this site is one surface of that ecosystem.</p>
+        <div class="period">nov 2025 → live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section with-glitch" style="--glitch-bg: url('../../muse-assets/glitched/logo-datamosh-01.png');">
+  <div class="sec-inner">
+    <div class="kicker">signal · 002 · what i actually do</div>
+    <h2>i <em class="lime">read</em> systems, and i <em class="hot">build</em> them.</h2>
+    <p>the through-line across everything · i find the pattern underneath what's happening. sometimes the pattern is in a brand's voice. sometimes it's in a team's trust architecture. sometimes it's in a nervous system. i name it, then i build the structure that holds it. i write the copy, i ship the n8n flows, i direct the photoshoot, i author the AI policy, and i run the governance meetings. the seams between the work are the work.</p>
+
+    <div>
+      <div class="signal-row"><span class="s-k">creative direction</span><span class="s-v">multicultural advertising · brand strategy · art direction · campaign development · event creative · prop design · production budgeting · on-the-ground execution.</span></div>
+      <div class="signal-row"><span class="s-k">AI strategy</span><span class="s-v"><b>policy authorship</b> · governance frameworks · training design + delivery · approved tools curation · AI tagging systems · language watchlists · risk modeling.</span></div>
+      <div class="signal-row"><span class="s-k">system architecture</span><span class="s-v">n8n workflow orchestration · agent engineering · autonomous AI (CINDER) · MCP server design · qdrant vector stores · nocodb schema.</span></div>
+      <div class="signal-row"><span class="s-k">somatic literacy</span><span class="s-v">polyvagal theory trained (porges · dana). somatic experiencing literate. trauma-informed. FIELD state vocabulary is my own.</span></div>
+      <div class="signal-row"><span class="s-k">craft</span><span class="s-v">typography · zine design · book arts · ephemera · identity + web · copywriting · creative coaching.</span></div>
+      <div class="signal-row"><span class="s-k">campaigns (partial)</span><span class="s-v">ford explorer (telly 2025) · F-150 barbershop (telly 2025) · NMMFI belonging + impact (32 cultural moments) · pernod ricard · TD bank (shorty award) · out the trunk (telly 2024).</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · 003 · the ecosystem</div>
+    <h2>MUSESHIFT is <em class="hot">here</em>. everything else lives at alexismonette.com.</h2>
+    <p>this site · museshift.com · is the <b>client product surface</b>. FIELD, trustmatch, the container, the studio, the full build. work that sells · work that runs inside organizations · work that has a price.</p>
+    <p>the rest of the ecosystem · the parts that are research and world-building · lives one site over at <a href="https://alexismonette.com" style="color: var(--thermal-hot); text-decoration-thickness: 2px;"><b>alexismonette.com</b></a>. <b>CINDER</b> (my autonomous AI agent, living publicly as starfish on moltbook · 101K karma, 10,277 lines of nervous system), <b>MemPalace</b> + <b>madeleine</b> (episodic memory addons, built on milla jovovich + ben sigman's open-source tool), <b>Candybrat</b> (aesthetic world + coming game), <b>Heart Code</b> (aesthetic operating system + zine, v25). <b>glyph engine</b> lives at glyph.museshift.com · a free public generative typography tool i built.</p>
+    <p>i also hold an <b>agency seat</b> · separate from MUSESHIFT but not separate from me · creative direction + AI governance work. before that i had a prior agency life doing beauty work for global brands (launch campaigns, celebrity talent shoots, sub-brand collabs). those campaigns are prior-agency projects, not MuseShift.</p>
+  </div>
+</section>
+
+<section class="page-section with-glitch" style="--glitch-bg: url('../../muse-assets/glitched/cinder-chromatic-01.png');">
+  <div class="sec-inner">
+    <div class="kicker">signal · 004 · how to work with me</div>
+    <h2>four <em class="pink">doors</em> · one vetting process.</h2>
+    <p>every engagement starts with <b>trustmatch under the hood</b>. i read you before i scope. this is not optional · it's how i protect the work and protect you. the reading tells me what fits. then we talk scope.</p>
+
+    <div class="role-grid">
+      <div class="role">
+        <div class="r-cat">door · body-first</div>
+        <h5>FIELD subscription</h5>
+        <p>$0 trial, $33/mo base. daily SMS tuned to your rhythm. start here if you want to learn your own nervous system before we build anything.</p>
+        <div class="period">self-serve</div>
+      </div>
+      <div class="role">
+        <div class="r-cat">door · one session</div>
+        <h5>the check-in</h5>
+        <p>$55-77. 45-min zoom. one thing you walk away with. voice-note summary within 48h. good if you want a reading of a specific moment.</p>
+        <div class="period">low-commitment</div>
+      </div>
+      <div class="role">
+        <div class="r-cat">door · extended</div>
+        <h5>the container · creative direction</h5>
+        <p>$222-333/mo or $500-5k+ per scoped project. when we build something together. creative, brand, tech, or all three.</p>
+        <div class="period">3-month min · scoped</div>
+      </div>
+      <div class="role">
+        <div class="r-cat">door · b2b</div>
+        <h5>trustmatch org deployment</h5>
+        <p>$10-25k per engagement. behavioral compatibility engine inside your organization. 5-50 people. <a href="../methodology/" style="color: var(--thermal-hot);">read the methodology →</a></p>
+        <div class="period">60-person creative agency · in pilot</div>
+      </div>
+    </div>
+    <p style="margin-top: 20px;">i don't take every engagement. trustmatch produces a <b>proceed / test / contain / exit</b> recommendation before i agree to work. if we're not a fit, i'll tell you · and i'll say what i think would be a fit instead.</p>
+  </div>
+</section>
+
+<section class="page-section cream">
+  <div class="sec-inner">
+    <div class="kicker">signal · 005 · positioned from</div>
+    <h2>boston. not neutral. <em>NOT</em> anywhere.</h2>
+    <p style="color: var(--paper);">i work from boston. the work is shaped by living where i live and surviving what i've survived. the doctrine uses the word <b style="background: var(--highlighter); color: var(--deep-purple); padding: 0 4px;">situated</b> on purpose. there is no god-trick here · no view from nowhere. what the system sees, it sees from a specific body, at a specific desk, in a specific city. that's the point. you should position too.</p>
+    <p class="quote" style="color: var(--paper); font-family: var(--serif); font-size: clamp(18px, 2vw, 26px); border-left-color: var(--pink);">the body knew first. the instrument listens. the signal stays with the source.</p>
+  </div>
+</section>
+
+<section class="related-nav">
+  <div class="rn-inner">
+    <h3>related signal</h3>
+    <div class="rn-grid">
+      <a class="rn-card" href="../book/">
+        <div class="rn-kicker">the book</div>
+        <div class="rn-title">what i can do · services catalog</div>
+      </a>
+      <a class="rn-card" href="../cases/">
+        <div class="rn-kicker">the cases</div>
+        <div class="rn-title">client arcs · consent-cleared only</div>
+      </a>
+      <a class="rn-card" href="../doctrine/">
+        <div class="rn-kicker">the doctrine</div>
+        <div class="rn-title">eight principles · how i hold the work</div>
+      </a>
+      <a class="rn-card" href="https://alexismonette.com">
+        <div class="rn-kicker">the other site</div>
+        <div class="rn-title">alexismonette.com · research + ecosystem</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>get in touch. <em>OR</em> don't.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">all signals</a>
+    </div>
+    <div class="col">
+      <b>entity:</b> MUSESHIFT LLC · Massachusetts single-member · active nov 2025 ·
+      <b>role:</b> creative director + AI strategy lead at a 60-person creative agency ·
+      <b>doctrine:</b> the source owns the signal ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ alexis monette · positioned from boston ▲</span>
+  <span class="cool">creative director + AI strategist</span>
+  <span class="pink">▼ MUSESHIFT llc · active nov 2025 ▼</span>
+  <span>agency seat · creative direction + AI governance</span>
+  <span class="hot">▲ the architect · they / them ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date(); const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  for (const id of ['liveTs','tuned']) { const el = document.getElementById(id); if (el) el.textContent = ts; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

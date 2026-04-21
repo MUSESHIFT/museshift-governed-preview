@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · depths
+  visual 6-service progression + trustmatch org exception.
+  FIELD Trial $0 → Base $33/mo → Check-in $55 → Cosmic $33-44 → Container $222-333/mo
+  → Creative Direction $500-5k+ → TrustMatch Org $10-25k
+  data from NocoDB table meq4d8kfihi6bqo
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · the depths · pricing ladder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .page-hero { --glitch-bg: url("../../muse-assets/glitched/chrome-vaporwave-01.png"); }
+  .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,9,8,0.85) 0%, rgba(10,9,8,0.95) 100%), var(--glitch-bg) center/cover no-repeat; }
+
+  /* depth chart */
+  .depth-section { padding: 70px 24px 90px; position: relative; background: var(--paper); border-bottom: 1px solid var(--chrome-mid); }
+  .depth-inner { max-width: 1200px; margin: 0 auto; }
+
+  .depth-chart { display: flex; flex-direction: column; gap: 2px; margin: 30px 0; }
+
+  .depth-rung {
+    display: grid; grid-template-columns: 120px 60px 1fr 180px; gap: 0;
+    border: 1px solid var(--chrome-mid); background: #0e0b0c;
+    position: relative; overflow: hidden;
+  }
+  .depth-rung.rung-1 { --rung-color: var(--slime); margin-right: 0; }
+  .depth-rung.rung-2 { --rung-color: var(--thermal-cool); margin-right: 40px; }
+  .depth-rung.rung-3 { --rung-color: var(--highlighter); margin-right: 80px; }
+  .depth-rung.rung-4 { --rung-color: var(--thermal-hot); margin-right: 120px; }
+  .depth-rung.rung-5 { --rung-color: var(--pink); margin-right: 160px; }
+  .depth-rung.rung-6 { --rung-color: var(--violet); margin-right: 200px; }
+  .depth-rung.rung-7 { --rung-color: var(--ink); margin-right: 240px; background: linear-gradient(90deg, #0e0b0c, rgba(255,90,10,0.08)); }
+
+  .depth-rung::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: var(--rung-color);
+  }
+  .depth-rung .d-tier {
+    padding: 22px 16px; background: rgba(255,255,255,0.02);
+    border-right: 1px solid var(--chrome-mid);
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .depth-rung .d-tier .tn {
+    font-family: var(--crt); font-size: 48px; line-height: 0.9; color: var(--rung-color);
+    text-shadow: 0 0 12px currentColor;
+  }
+  .depth-rung .d-tier .tlbl {
+    font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-dim);
+  }
+
+  .depth-rung .d-glyph {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 36px; color: var(--rung-color);
+    border-right: 1px solid var(--chrome-mid);
+    text-shadow: 0 0 14px currentColor;
+  }
+
+  .depth-rung .d-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .depth-rung .d-body .d-kind {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--rung-color);
+  }
+  .depth-rung .d-body h4 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.1; color: var(--ink);
+  }
+  .depth-rung .d-body p {
+    font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--ink-soft); max-width: 60ch;
+  }
+  .depth-rung .d-body .status {
+    margin-top: 4px;
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .depth-rung .d-body .status.live { color: var(--slime); }
+  .depth-rung .d-body .status.planned { color: var(--thermal-hot); }
+  .depth-rung .d-body .status.pilot { color: var(--highlighter); }
+  .depth-rung .d-body .status.designed { color: var(--thermal-cool); }
+
+  .depth-rung .d-price {
+    padding: 22px 18px; border-left: 1px solid var(--chrome-mid);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right;
+    background: rgba(0,0,0,0.25);
+  }
+  .depth-rung .d-price .pval {
+    font-family: var(--display); font-size: clamp(22px, 2.4vw, 32px); line-height: 1; color: var(--ink); letter-spacing: -0.02em;
+  }
+  .depth-rung .d-price .punit {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--rung-color); margin-top: 6px;
+  }
+
+  /* axis label */
+  .depth-axis {
+    display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-dim); margin: 16px 0 8px;
+  }
+  .depth-axis .shallow { color: var(--slime); }
+  .depth-axis .deep { color: var(--pink); }
+
+  @media (max-width: 820px) {
+    .depth-rung { grid-template-columns: 1fr; }
+    .depth-rung .d-tier, .depth-rung .d-glyph { border-right: none; border-bottom: 1px solid var(--chrome-mid); }
+    .depth-rung .d-price { border-left: none; border-top: 1px solid var(--chrome-mid); align-items: flex-start; text-align: left; }
+    .depth-rung.rung-1, .depth-rung.rung-2, .depth-rung.rung-3, .depth-rung.rung-4, .depth-rung.rung-5, .depth-rung.rung-6, .depth-rung.rung-7 { margin-right: 0; }
+    .depth-rung .d-tier { flex-direction: row; align-items: baseline; gap: 12px; }
+  }
+
+  /* quick-scan row */
+  .price-summary {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--chrome-mid);
+    border: 1px solid var(--chrome-mid); margin-top: 20px;
+  }
+  .price-summary > .ps {
+    background: #0e0b0c; padding: 14px 12px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .ps .ps-tier {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-dim);
+  }
+  .ps .ps-price {
+    font-family: var(--display); font-size: 16px; color: var(--ink); line-height: 1.1;
+  }
+  @media (max-width: 820px) { .price-summary { grid-template-columns: 1fr 1fr; } }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc"><a href="../">MUSE_SHIFT</a></span>
+  <span class="meta">section · the depths</span>
+  <span class="meta">seven tiers · $0 → $25k</span>
+  <span class="meta">every price is the real price</span>
+  <span class="spacer"></span>
+  <span class="back"><a href="../">← back to index</a></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<section class="page-hero with-glitch">
+  <div class="hero-inner">
+    <div class="kicker">signal · the depths · pricing ladder</div>
+    <h1>depth is not <em class="hot">PRICE</em>. depth is <em class="pink">COMMITMENT</em>.</h1>
+    <p class="lead">
+      seven tiers. $0 at the shallow end, $25,000 at the deepest. every rung is real · each one has a status on the card (live · pilot · designed · planned · on-request). the deeper the rung, the more the <b>trustmatch reading</b> shapes the engagement. every price is the real price. nothing is priced to hide extras.
+    </p>
+  </div>
+</section>
+
+<section class="depth-section">
+  <div class="depth-inner">
+    <div class="depth-axis">
+      <span class="shallow">← shallow · self-serve · start here</span>
+      <span class="deep">deep · long-arc · trustmatch-vetted →</span>
+    </div>
+
+    <div class="depth-chart">
+
+      <!-- rung 1 -->
+      <div class="depth-rung rung-1">
+        <div class="d-tier">
+          <div class="tn">01</div>
+          <div class="tlbl">entry · free</div>
+        </div>
+        <div class="d-glyph">◌</div>
+        <div class="d-body">
+          <div class="d-kind">subscription · trial · 7 days</div>
+          <h4>FIELD 7-day trial</h4>
+          <p>seven days of one text a day. somatic + spiritual prompts. pulse notifications via ntfy. no pitch. texts stop after 7 days unless you subscribe. the door · everyone starts here.</p>
+          <div class="status live">● live · self-serve</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$0</div>
+          <div class="punit">free</div>
+        </div>
+      </div>
+
+      <!-- rung 2 -->
+      <div class="depth-rung rung-2">
+        <div class="d-tier">
+          <div class="tn">02</div>
+          <div class="tlbl">base · monthly</div>
+        </div>
+        <div class="d-glyph">◐</div>
+        <div class="d-body">
+          <div class="d-kind">subscription · monthly · adaptive</div>
+          <h4>FIELD base</h4>
+          <p>daily SMS tuned to your rhythm by the judgment engine. adaptive cadence · some days more scaffolding, some days less. you text when you need it, about whatever's happening. cancel anytime.</p>
+          <div class="status live">● live</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$33</div>
+          <div class="punit">per month</div>
+        </div>
+      </div>
+
+      <!-- rung 3 -->
+      <div class="depth-rung rung-3">
+        <div class="d-tier">
+          <div class="tn">03</div>
+          <div class="tlbl">session · one-time</div>
+        </div>
+        <div class="d-glyph">◎</div>
+        <div class="d-body">
+          <div class="d-kind">session · 1:1 zoom · 45 min</div>
+          <h4>the check-in</h4>
+          <p>45-minute zoom. one thing you walk away with. voice-note summary delivered within 48h so the insight stays in your ear. i read your trustmatch profile before the session, so we skip the context-setting and get straight to the reading.</p>
+          <div class="status live">● live</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$55-77</div>
+          <div class="punit">per session</div>
+        </div>
+      </div>
+
+      <!-- rung 4 -->
+      <div class="depth-rung rung-4">
+        <div class="d-tier">
+          <div class="tn">04</div>
+          <div class="tlbl">async · pdf</div>
+        </div>
+        <div class="d-glyph">●</div>
+        <div class="d-body">
+          <div class="d-kind">async · deliverable · 5 business days</div>
+          <h4>cosmic circuitry lite</h4>
+          <p>birth chart crossed with nervous-system profile. PDF delivered in 5 business days. intake form → manual synthesis → pdf. for when you want the map, not the conversation.</p>
+          <div class="status pilot">● pilot · PDF gen pending</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$33-44</div>
+          <div class="punit">per synthesis</div>
+        </div>
+      </div>
+
+      <!-- rung 5 -->
+      <div class="depth-rung rung-5">
+        <div class="d-tier">
+          <div class="tn">05</div>
+          <div class="tlbl">container · 3mo min</div>
+        </div>
+        <div class="d-glyph">◇</div>
+        <div class="d-body">
+          <div class="d-kind">container · individual · 3-month minimum</div>
+          <h4>the container</h4>
+          <p>2 sessions/mo + FIELD access + async voice support + full cosmic circuitry. three-month minimum. arc: <b>nervous-system mapping → creative strategy → systems building</b>. the engagement where we actually build something together. first cohort opening.</p>
+          <div class="status designed">● designed · first cohort opening</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$222-333</div>
+          <div class="punit">per month · 3mo min</div>
+        </div>
+      </div>
+
+      <!-- rung 6 -->
+      <div class="depth-rung rung-6">
+        <div class="d-tier">
+          <div class="tn">06</div>
+          <div class="tlbl">creative direction</div>
+        </div>
+        <div class="d-glyph">○</div>
+        <div class="d-body">
+          <div class="d-kind">bespoke · multi-phase · scoped</div>
+          <h4>creative direction</h4>
+          <p>intake → agreement → work → synthesis. scope emerges from the person. visual, brand, UX, or strategy · whatever trustmatch says fits. each client has their own arc. real clients · a boston salon owner (product-bespoke · live pilot). other engagements pending consent.</p>
+          <div class="status live">● live</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$500-5k+</div>
+          <div class="punit">per engagement</div>
+        </div>
+      </div>
+
+      <!-- rung 7 -->
+      <div class="depth-rung rung-7">
+        <div class="d-tier">
+          <div class="tn">07</div>
+          <div class="tlbl">org · b2b only</div>
+        </div>
+        <div class="d-glyph">✦</div>
+        <div class="d-body">
+          <div class="d-kind">consulting · B2B · the one priced exception</div>
+          <h4>trustmatch org deployment</h4>
+          <p>behavioral compatibility engine deployed inside your organization. 5-50 people. 8 dimensions + archetype + energetic state + risk flags. 55 peer-reviewed citations. piloted inside <b>a 60-person creative agency</b>. everywhere else trustmatch runs as the invisible engine behind other services. this is the only tier where it's named on the invoice.</p>
+          <div class="status pilot">● pilot · 60-person creative agency</div>
+        </div>
+        <div class="d-price">
+          <div class="pval">$10k-25k</div>
+          <div class="punit">per engagement</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="price-summary">
+      <div class="ps"><div class="ps-tier">01 · trial</div><div class="ps-price">$0</div></div>
+      <div class="ps"><div class="ps-tier">02 · base</div><div class="ps-price">$33/mo</div></div>
+      <div class="ps"><div class="ps-tier">03 · check-in</div><div class="ps-price">$55-77</div></div>
+      <div class="ps"><div class="ps-tier">04 · cosmic</div><div class="ps-price">$33-44</div></div>
+      <div class="ps"><div class="ps-tier">05 · container</div><div class="ps-price">$222-333/mo</div></div>
+      <div class="ps"><div class="ps-tier">06 · creative</div><div class="ps-price">$500-5k+</div></div>
+      <div class="ps"><div class="ps-tier">07 · org</div><div class="ps-price">$10-25k</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section with-glitch" style="--glitch-bg: url('../../muse-assets/glitched/cinder-vaporwave-01.png');">
+  <div class="sec-inner">
+    <div class="kicker">signal · how to read this</div>
+    <h2>the ladder is <em class="lime">NOT</em> a funnel.</h2>
+    <p>most people stay on one rung. <b>FIELD base</b> is where most subscribers live · one text a day, $33/mo, no upsell cascade. if you never want anything else, that's the right depth. the deeper tiers exist because <b>some problems can't be handled by one text a day</b> · they need structured engagement, a contract, and trustmatch reading us both before we start.</p>
+    <p>what the depths <b>are</b> · a map of how much of my attention the work will take, and how much of yours. rung 01 takes almost none · rung 07 takes months of sustained operator attention, readiness assessment, and real change inside an organization.</p>
+    <p>what the depths are <b>not</b> · a ranking. rung 02 isn't worse than rung 05. they're different shapes. most people need rung 02. a few orgs need rung 07. the one priced exception at the bottom exists because TrustMatch as an organizational deployment is <b>the only context where the engine itself is named on the invoice</b> · everywhere else it runs invisibly, under every service above it.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · the gifted tier</div>
+    <h2>there's an <em class="pink">eighth</em> tier. it's free. and it's not public.</h2>
+    <p>separate from the ladder · <b>FIELD gifted</b>. $0 permanent access. hand-picked by me. same product as the paid base tier. it exists because <b>refusal is design</b> (principle 08) · the thing not-sold is a real part of how MUSESHIFT works. gifted users get the full FIELD experience with no obligation and no expiration.</p>
+    <p>gifted isn't on the public menu because <b>requesting it would break what it is</b>. i pick who gets it based on who i'm watching, who shows up in the work, who the system is shaped around. silent, not transactional.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · additional tech tiers</div>
+    <h2>for people building their <em class="cool">OWN</em> system.</h2>
+    <p>outside the client-arc ladder above, there are a few tech-infrastructure offerings for people who want to build something of their own. these are on-request rather than self-serve · each one is scoped to the client.</p>
+
+    <ul>
+      <li><b>the system</b> · n8n + ai + automations for your business. 2-3 week sprint. i write the worker, i hand you the keys. <b>$1.5-3k</b>.</li>
+      <li><b>the full build</b> · brand + site + tech + ai + automations. 4-6 weeks. one coherent nervous system for a whole business. <b>$3-5k+</b>.</li>
+      <li><b>studio retainer</b> · 10-12 hrs/mo. creative and tech together. natural progression after a first build. <b>$1.5k/mo · 3-month min</b>.</li>
+      <li><b>mempalace buildout</b> · your own palace instance · journals + signals imported, fingerprinted, arranged into rooms (madeleine episodic memory). <b>$500-1.5k + $22/mo hosting</b>.</li>
+      <li><b>agent companion</b> · CINDER-pattern autonomous agent, tuned to you. your own nervous-system intelligence in the background. <b>$3k+ · TBD</b>.</li>
+    </ul>
+
+    <p>these tiers don't have a place on the depth ladder above because they're not about depth of relationship · they're about depth of technical scope. if you want to see them in context, the <a href="../book/" style="color: var(--thermal-hot);"><b>services catalog</b></a> lays out every offering on one page.</p>
+  </div>
+</section>
+
+<section class="related-nav">
+  <div class="rn-inner">
+    <h3>related signal</h3>
+    <div class="rn-grid">
+      <a class="rn-card" href="../what-is-field/">
+        <div class="rn-kicker">the instrument</div>
+        <div class="rn-title">what FIELD actually is · before you subscribe</div>
+      </a>
+      <a class="rn-card" href="../book/">
+        <div class="rn-kicker">the book</div>
+        <div class="rn-title">services catalog · every offering in one place</div>
+      </a>
+      <a class="rn-card" href="../methodology/">
+        <div class="rn-kicker">the methodology</div>
+        <div class="rn-title">trustmatch · what rung 07 actually is</div>
+      </a>
+      <a class="rn-card" href="../doctrine/">
+        <div class="rn-kicker">the doctrine</div>
+        <div class="rn-title">why refusal (gifted tier) is design</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>start <em>SHALLOW</em>. stay shallow if that's where you live.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">all signals</a>
+    </div>
+    <div class="col">
+      <b>seven public tiers</b> · $0 → $25k ·
+      <b>eighth tier:</b> gifted · not requestable ·
+      <b>additional tech tiers</b> on request ·
+      <b>data source:</b> nocodb table meq4d8kfihi6bqo ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ every price is the real price ▲</span>
+  <span class="cool">shallow is not less · it's differently shaped</span>
+  <span class="pink">▼ rung 07 is the one priced exception ▼</span>
+  <span>trustmatch reads before we scope</span>
+  <span class="hot">▲ refusal is design ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date(); const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  for (const id of ['liveTs','tuned']) { const el = document.getElementById(id); if (el) el.textContent = ts; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

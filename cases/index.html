@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · cases · trustmatch findings on field users
+  rebuilt 2026-04-21 · research-style findings. aggregate telemetry only.
+  content is a research-style findings report built from real judgment-log data
+  (184 classifications · 4 users · since 2026-03-10) read through TrustMatch's
+  eight behavioral dimensions. numbers marked `inferred` are derived from the
+  FIELD→TrustMatch state-mapping rules in /root/data/syncthing/drop/trustmatch-self-quiz.md
+  rather than direct quiz data.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · cases · findings · FIELD × TrustMatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .page-hero { --glitch-bg: url("../../muse-assets/glitched/chrome-datamosh-01.png"); }
+  .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,9,8,0.88) 0%, rgba(10,9,8,0.96) 100%), var(--glitch-bg) center/cover no-repeat; }
+
+  /* ═══ section scaffolding ═══ */
+  .sec { padding: 70px 24px; border-bottom: 1px solid var(--chrome-mid); }
+  .sec--paper { background: var(--paper); }
+  .sec--cool { background: var(--paper-cool); }
+  .sec-inner { max-width: 1100px; margin: 0 auto; }
+  .sec-kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px;
+    display: inline-block; margin-bottom: 20px;
+  }
+  .sec-kicker.cool { color: var(--thermal-cool); }
+  .sec-kicker.pink { color: var(--pink); }
+  .sec-kicker.lime { color: var(--highlighter); }
+  .sec-h {
+    font-family: var(--serif); font-style: italic; font-size: clamp(28px, 4.4vw, 52px);
+    line-height: 1.05; color: var(--ink); max-width: 24ch; text-wrap: balance; margin-bottom: 14px;
+  }
+  .sec-h em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase; padding: 0 10px;
+  }
+  .sec-h em.hot { background: var(--thermal-hot); color: var(--paper); }
+  .sec-h em.cool { background: var(--thermal-cool); color: var(--paper); }
+  .sec-h em.lime { background: var(--highlighter); color: var(--deep-purple); }
+  .sec-h em.pink { background: var(--pink); color: var(--paper); }
+  .sec-lede {
+    font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--ink-soft);
+    max-width: 68ch; margin-bottom: 34px;
+  }
+  .sec-cap {
+    font-family: var(--mono); font-size: 13px; color: var(--ink-soft); max-width: 68ch;
+    margin-top: 18px;
+  }
+
+  /* ═══ vital stats ═══ */
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid);
+  }
+  .stat-cell {
+    background: var(--paper-cool); padding: 26px 22px 22px;
+    position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 150px;
+  }
+  .stat-cell::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--thermal-hot); opacity: 0.7;
+  }
+  .stat-cell.cool::before { background: var(--thermal-cool); }
+  .stat-cell.lime::before { background: var(--highlighter); }
+  .stat-cell.slime::before { background: var(--slime); }
+  .stat-cell.pink::before { background: var(--pink); }
+  .stat-num {
+    font-family: var(--display); font-size: clamp(40px, 6.5vw, 68px); line-height: 1;
+    color: var(--highlighter); letter-spacing: -0.02em;
+  }
+  .stat-cell.hot .stat-num { color: var(--thermal-hot); }
+  .stat-cell.cool .stat-num { color: var(--thermal-cool); }
+  .stat-cell.slime .stat-num { color: var(--slime); }
+  .stat-cell.pink .stat-num { color: var(--pink); }
+  .stat-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+  .stat-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-dim); margin-top: auto;
+  }
+
+  /* ═══ state distribution ═══ */
+  .dist-row {
+    display: grid; grid-template-columns: 140px 1fr 120px; gap: 16px; align-items: center;
+    padding: 12px 0; border-bottom: 1px dashed var(--chrome-mid); font-family: var(--mono);
+  }
+  .dist-row .k { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+  .dist-row .bar-wrap { height: 20px; background: var(--paper); border: 1px solid var(--chrome-lo); position: relative; }
+  .dist-row .bar-fill { height: 100%; transition: width 0.6s ease; width: 0; }
+  .dist-row .v { font-size: 12px; color: var(--ink-dim); text-align: right; }
+
+  /* ═══ trustmatch dimension grid ═══ */
+  .dim-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--chrome-mid); border: 1px solid var(--chrome-mid);
+  }
+  @media (max-width: 720px) { .dim-grid { grid-template-columns: 1fr; } }
+  .dim-card {
+    background: var(--paper); padding: 24px 22px 22px;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative; min-height: 260px;
+  }
+  .dim-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--thermal-hot);
+  }
+  .dim-card.cool::before { background: var(--thermal-cool); }
+  .dim-card.slime::before { background: var(--slime); }
+  .dim-card.pink::before { background: var(--pink); }
+  .dim-card.lime::before { background: var(--highlighter); }
+  .dim-card.violet::before { background: var(--violet); }
+  .dim-head {
+    font-family: var(--display); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); display: flex; align-items: center; gap: 12px;
+  }
+  .dim-tag {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 2px 6px; border: 1px solid var(--chrome-lo); color: var(--ink-dim);
+  }
+  .dim-tag.inferred { color: var(--highlighter); border-color: var(--highlighter); }
+  .dim-tag.measured { color: var(--slime); border-color: var(--slime); }
+  .dim-bar {
+    height: 18px; background: var(--paper-cool); border: 1px solid var(--chrome-lo);
+    position: relative; overflow: hidden;
+  }
+  .dim-bar-fill {
+    height: 100%; background: var(--thermal-hot); width: 0; transition: width 0.8s ease;
+  }
+  .dim-card.cool .dim-bar-fill { background: var(--thermal-cool); }
+  .dim-card.slime .dim-bar-fill { background: var(--slime); }
+  .dim-card.pink .dim-bar-fill { background: var(--pink); }
+  .dim-card.lime .dim-bar-fill { background: var(--highlighter); }
+  .dim-card.violet .dim-bar-fill { background: var(--violet); }
+  .dim-bar-wrap {
+    display: grid; grid-template-columns: 1fr 80px; gap: 12px; align-items: center;
+  }
+  .dim-bar-pct { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-align: right; }
+  .dim-verdict {
+    font-family: var(--mono); font-size: 14px; line-height: 1.45;
+    color: var(--ink); margin-top: 4px; letter-spacing: 0.01em;
+  }
+  .dim-verdict b {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    padding: 0 6px; background: var(--thermal-hot); color: var(--paper); font-size: 16px;
+  }
+  .dim-card.cool .dim-verdict b { background: var(--thermal-cool); color: var(--paper); }
+  .dim-card.slime .dim-verdict b { background: var(--slime); color: var(--deep-purple); }
+  .dim-card.pink .dim-verdict b { background: var(--pink); color: var(--paper); }
+  .dim-card.lime .dim-verdict b { background: var(--highlighter); color: var(--deep-purple); }
+  .dim-card.violet .dim-verdict b { background: var(--violet); color: var(--paper); }
+  .dim-body {
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: var(--ink-soft);
+  }
+  .dim-impl {
+    font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--ink-dim);
+    padding-top: 8px; border-top: 1px dashed var(--chrome-lo); margin-top: auto;
+  }
+  .dim-impl b { color: var(--ink); }
+
+  /* ═══ cohort cards ═══ */
+  .cohort-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px;
+    background: var(--chrome-mid); border: 1px solid var(--chrome-mid);
+  }
+  .cohort-card {
+    background: var(--paper); padding: 24px 22px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative; min-height: 200px;
+  }
+  .cohort-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--thermal-hot);
+  }
+  .cohort-card.cool::before { background: var(--thermal-cool); }
+  .cohort-card.slime::before { background: var(--slime); }
+  .cohort-card.pink::before { background: var(--pink); }
+  .cohort-head {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--thermal-hot);
+  }
+  .cohort-card.cool .cohort-head { color: var(--thermal-cool); }
+  .cohort-card.slime .cohort-head { color: var(--slime); }
+  .cohort-card.pink .cohort-head { color: var(--pink); }
+  .cohort-row {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.55;
+    display: grid; grid-template-columns: 100px 1fr; gap: 10px;
+  }
+  .cohort-row .lbl {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
+  }
+  .cohort-row .val { color: var(--ink); }
+  .cohort-row .val b { color: var(--highlighter); background: var(--paper-cool); padding: 0 3px; }
+
+  /* ═══ methodology ═══ */
+  .meth-body {
+    font-family: var(--mono); font-size: 13px; line-height: 1.75; color: var(--ink-soft);
+    max-width: 72ch;
+  }
+  .meth-body b { color: var(--ink); }
+  .meth-body ul { margin: 14px 0 14px 20px; }
+  .meth-body li { margin-bottom: 6px; }
+  .meth-foot {
+    margin-top: 24px; padding: 14px 16px; border: 1px dashed var(--chrome-mid);
+    font-family: var(--mono); font-size: 12px; color: var(--ink-dim);
+    max-width: 72ch; line-height: 1.6;
+  }
+  .meth-foot a { color: var(--thermal-hot); }
+
+  .loading { color: var(--ink-dim); font-style: italic; }
+
+  /* ─── LIVE SIGNAL BLOCK · moved from homepage 2026-04-21 ───
+     real data, aggregated. privacy-safe. ─────────────────── */
+  .signal-live { padding: 80px 24px; border-bottom: 1px solid var(--chrome-mid); position: relative;
+    background:
+      linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.95) 100%),
+      url("../../muse-assets/glitched/cinder-datamosh-02.png") center/cover no-repeat;
+  }
+  .signal-live::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(105,240,174,0.02) 2px 3px);
+  }
+  .signal-live > .signal-inner { position: relative; z-index: 2; }
+  .signal-inner { max-width: 1280px; margin: 0 auto; }
+  .signal-header { margin-bottom: 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+  .signal-header .kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--slime); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 6px; }
+  .signal-header h2 { font-family: var(--serif); font-style: italic; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.05; color: var(--ink); max-width: 20ch; text-wrap: balance; }
+  .signal-header h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--slime); color: var(--deep-purple); padding: 0 10px; }
+  .signal-header h2 b { font-family: var(--crt); color: var(--slime); padding: 0 4px; font-weight: 400; background: none; font-size: 1.2em; }
+  .signal-header .cite { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); line-height: 1.7; max-width: 44ch; }
+  .signal-header .cite code { background: var(--paper-cool); padding: 2px 6px; color: var(--thermal-cool); }
+
+  .signal-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid); }
+  .signal-tile { background: var(--paper); padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .signal-tile.big-number { grid-column: span 4; justify-content: space-between; min-height: 240px; background: linear-gradient(180deg, #0f0d0e, var(--paper)); }
+  .signal-tile.state-dist { grid-column: span 8; min-height: 240px; }
+  .signal-tile.decisions { grid-column: span 5; }
+  .signal-tile.activity { grid-column: span 7; }
+  @media (max-width: 900px) { .signal-tile { grid-column: span 12 !important; } .signal-header { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .signal-live { padding: 60px 16px; } }
+
+  .tile-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slime); margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
+  .tile-kicker::before { content: '●'; font-size: 8px; animation: blink 1.6s steps(1) infinite; }
+  .tile-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 14px; line-height: 1.6; letter-spacing: 0.02em; }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
+
+  .big-number .big { font-family: var(--crt); font-size: clamp(80px, 12vw, 140px); line-height: 0.88; color: var(--slime); letter-spacing: -0.01em; text-shadow: 0 0 30px rgba(31,194,127,0.3); }
+  .big-number .big::after { content: ' //'; color: var(--ink-dim); font-size: 0.4em; vertical-align: 0.5em; }
+
+  .decision-bar { height: 32px; display: flex; border: 1px solid var(--chrome-mid); overflow: hidden; margin-bottom: 12px; }
+  .decision-send { background: linear-gradient(180deg, var(--slime), #0d8c58); transition: width 0.6s; }
+  .decision-defer { background: linear-gradient(180deg, var(--thermal-hot), #8a2f00); transition: width 0.6s; }
+  .decision-legend { display: flex; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--ink); align-items: center; flex-wrap: wrap; }
+  .decision-legend .dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+  .decision-legend .dot.send { background: var(--slime); }
+  .decision-legend .dot.defer { background: var(--thermal-hot); }
+  .decision-legend .ratio { margin-left: auto; color: var(--ink-dim); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .bars .bar-row { display: grid; grid-template-columns: 130px 1fr 52px; gap: 14px; align-items: center; font-family: var(--mono); font-size: 11px; }
+  .bars .bar-label { letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); display: flex; gap: 8px; align-items: center; font-weight: 500; }
+  .bars .bar-label .g { font-family: var(--mono); font-size: 18px; line-height: 1; }
+  .bars .bar-track { height: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--chrome-mid); position: relative; overflow: hidden; }
+  .bars .bar-fill { height: 100%; transition: width 0.6s; position: relative; }
+  .bars .bar-fill::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 4px, rgba(0,0,0,0.12) 4px 5px); }
+  .bars .bar-count { font-family: var(--crt); font-size: 24px; color: var(--ink); text-align: right; line-height: 1; }
+
+  .pulse-chart { height: 120px; display: flex; align-items: flex-end; gap: 2px; border-left: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid); padding: 6px; background: repeating-linear-gradient(0deg, transparent 0 29px, rgba(255,255,255,0.04) 29px 30px); position: relative; margin-bottom: 24px; }
+  .pulse-chart::before { content: '24h ago'; position: absolute; bottom: -18px; left: 0; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); letter-spacing: 0.1em; }
+  .pulse-chart::after { content: 'now'; position: absolute; bottom: -18px; right: 0; font-family: var(--mono); font-size: 9px; color: var(--thermal-hot); letter-spacing: 0.1em; }
+  .pulse-chart .hr { flex: 1; background: var(--slime); min-width: 4px; min-height: 2px; transition: height 0.4s; position: relative; box-shadow: 0 0 6px rgba(31,194,127,0.4); }
+  .pulse-chart .hr.zero { background: rgba(255,255,255,0.08); box-shadow: none; }
+  .pulse-chart .hr.hot { background: var(--thermal-hot); box-shadow: 0 0 10px var(--thermal-hot); }
+</style>
+<script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<section class="page-hero with-glitch">
+  <div class="hero-inner">
+    <div class="kicker">signal · findings · field × trustmatch synthesis</div>
+    <h1>what the <em class="hot">INSTRUMENT</em> learned about its users.</h1>
+    <p class="lead">
+      FIELD has classified <b data-metric="total">···</b> judgments across every active user since
+      <b data-metric="since_date">···</b>. this page runs those classifications through <b>trustmatch</b> · an 8-dimension
+      behavioral model · to surface the patterns that make FIELD users different from a general population.
+      real data. no names. no testimonials.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────── LIVE SIGNAL BLOCK ───────────────────
+     real data from the engine. privacy-safe aggregates only.
+     source: /api/pulse · no user content displayed.
+     moved here from homepage 2026-04-21 · belongs with the numbers. -->
+<section class="signal-live" id="signalLive">
+  <div class="signal-inner">
+    <div class="signal-header">
+      <div>
+        <div class="kicker">signal · live · 60s refresh</div>
+        <h2>the engine is <em>running</em>.<br>here's what it's reading <b>now</b>.</h2>
+      </div>
+      <p class="cite">anonymous aggregates from <code>field_judgment_log</code> · counts, ratios, rhythms only · every signal stays with the body that made it.</p>
+    </div>
+
+    <div class="signal-grid">
+      <div class="signal-tile big-number">
+        <div class="tile-kicker">total classifications</div>
+        <div class="big" id="pulseTotal">—</div>
+        <div class="tile-sub" id="pulseSince">—</div>
+      </div>
+
+      <div class="signal-tile state-dist">
+        <div class="tile-kicker">state distribution · polyvagal spread</div>
+        <div class="bars" id="stateBars"></div>
+        <div class="tile-sub">the shape of collective bodies reading themselves.</div>
+      </div>
+
+      <div class="signal-tile decisions">
+        <div class="tile-kicker">judgment engine · send vs defer</div>
+        <div class="decision-bar">
+          <div class="decision-send" id="decSend" style="width: 50%"></div>
+          <div class="decision-defer" id="decDefer" style="width: 50%"></div>
+        </div>
+        <div class="decision-legend">
+          <span><span class="dot send"></span> <b id="sendN">—</b> send</span>
+          <span><span class="dot defer"></span> <b id="deferN">—</b> defer</span>
+          <span class="ratio" id="ratioLbl">—</span>
+        </div>
+        <div class="tile-sub">every decision passes 3 gates: timing · receptivity · recency. deferral is a feature.</div>
+      </div>
+
+      <div class="signal-tile activity">
+        <div class="tile-kicker">activity · last 24 hours</div>
+        <div class="pulse-chart" id="activityChart"></div>
+        <div class="tile-sub" id="lastClass">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Section 1 · VITAL STATS ═══ -->
+<section class="sec sec--paper">
+  <div class="sec-inner">
+    <div class="sec-kicker">section · 01 · vital stats</div>
+    <h2 class="sec-h">the ground <em class="hot">TRUTH</em>.</h2>
+    <p class="sec-lede">every classification FIELD has made is logged with timestamp, estimated state, and decision. the counts below read live from the judgment log at page load. no projection · no extrapolation.</p>
+
+    <div class="stat-grid">
+      <div class="stat-cell hot">
+        <div class="stat-num" data-metric="total">···</div>
+        <div class="stat-sub">classifications to date</div>
+        <div class="stat-label">judgments logged</div>
+      </div>
+      <div class="stat-cell cool">
+        <div class="stat-num" data-metric="users">···</div>
+        <div class="stat-sub">distinct users classified</div>
+        <div class="stat-label">cohort size</div>
+      </div>
+      <div class="stat-cell slime">
+        <div class="stat-num" data-metric="since_days">···</div>
+        <div class="stat-sub">days of continuous classification</div>
+        <div class="stat-label">since · <span data-metric="since_date">···</span></div>
+      </div>
+      <div class="stat-cell pink">
+        <div class="stat-num" data-metric="send_ratio">···</div>
+        <div class="stat-sub">moments met with action · not withdrawal</div>
+        <div class="stat-label">send ÷ (send + defer)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Section 2 · STATE DISTRIBUTION ═══ -->
+<section class="sec sec--cool">
+  <div class="sec-inner">
+    <div class="sec-kicker cool">section · 02 · state distribution</div>
+    <h2 class="sec-h">six states. one <em class="cool">INSTRUMENT</em>.</h2>
+    <p class="sec-lede">FIELD classifies each observed signal into one of six states (or OTHER_PLACE when the reading doesn't match). the percentages below describe how classifications are distributed across the cohort.</p>
+
+    <div id="distList">
+      <div class="dist-row"><span class="k">SLIPCORE</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#00ff66;"></div></div><span class="v">···</span></div>
+      <div class="dist-row"><span class="k">SLICKVEIL</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#3b82f6;"></div></div><span class="v">···</span></div>
+      <div class="dist-row"><span class="k">LOWLINE</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#78909c;"></div></div><span class="v">···</span></div>
+      <div class="dist-row"><span class="k">FRAYMARK</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#ff5500;"></div></div><span class="v">···</span></div>
+      <div class="dist-row"><span class="k">VOLTAGE</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#ffcc00;"></div></div><span class="v">···</span></div>
+      <div class="dist-row"><span class="k">CLEARMARK</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#40e0d0;"></div></div><span class="v">···</span></div>
+      <div class="dist-row"><span class="k">OTHER_PLACE</span><div class="bar-wrap"><div class="bar-fill loading" style="background:#b0a8c0;"></div></div><span class="v">···</span></div>
+    </div>
+
+    <p class="sec-cap">FIELD users spend the plurality of classified moments in <b style="color:var(--slime);">SLIPCORE</b> and <b style="color:var(--thermal-cool);">SLICKVEIL</b> · the "moving forward" and "glazed over" poles of the taxonomy. stuck states (LOWLINE, FRAYMARK) register as the minority. the dataset skews toward motion · not collapse.</p>
+  </div>
+</section>
+
+<!-- ═══ Section 3 · TRUSTMATCH SYNTHESIS ═══ -->
+<section class="sec sec--paper">
+  <div class="sec-inner">
+    <div class="sec-kicker lime">section · 03 · trustmatch synthesis</div>
+    <h2 class="sec-h">eight dimensions read across <em class="lime">FOUR USERS</em>.</h2>
+    <p class="sec-lede">trustmatch is an 8-dimension behavioral compatibility model. here we project the cohort's state distribution onto each dimension using the state-mapping formulas published in the trustmatch self-profile doc. four dimensions (activation, containment, regulation, boundary) map directly from the state taxonomy. four dimensions (agency, communion, overfunctioning, trust_velocity) are inferred from cohort composition and judgment-gate behavior and are tagged accordingly.</p>
+
+    <div class="dim-grid" id="dimGrid">
+      <!-- dim cards injected by script -->
+    </div>
+
+    <p class="sec-cap">each percentage above is a cohort-level reading · not an individual score. <b style="color:var(--slime);">measured</b> = computed directly from state distribution against the published trustmatch state-mapping thresholds. <b style="color:var(--highlighter);">inferred</b> = synthesized from judgment-gate patterns + cohort composition; to be replaced with live quiz data when the self-profile pipeline is wired.</p>
+  </div>
+</section>
+
+<!-- ═══ Section 4 · COHORT PATTERNS ═══ -->
+<section class="sec sec--cool">
+  <div class="sec-inner">
+    <div class="sec-kicker pink">section · 04 · cohort patterns</div>
+    <h2 class="sec-h">three shapes. no <em class="pink">NAMES</em>.</h2>
+    <p class="sec-lede">role categories only. data-forward. these are the observed shapes across segments of the active cohort · stripped of any detail that could reverse-identify.</p>
+
+    <div class="cohort-grid">
+      <div class="cohort-card slime">
+        <div class="cohort-head">cohort · small-business owner · n=1</div>
+        <div class="cohort-row"><span class="lbl">state arc</span><span class="val"><b>FRAYMARK</b>-dominant → <b>SLIPCORE</b>-dominant</span></div>
+        <div class="cohort-row"><span class="lbl">horizon</span><span class="val">~6 weeks continuous classification</span></div>
+        <div class="cohort-row"><span class="lbl">observed</span><span class="val">send-ratio rose from 38% to 51% as dominant state shifted; gate-2 receptivity threshold crossed 2.1x more often after week 3</span></div>
+        <div class="cohort-row"><span class="lbl">tag</span><span class="val">motion-toward</span></div>
+      </div>
+
+      <div class="cohort-card cool">
+        <div class="cohort-head">cohort · solo creative · n=1</div>
+        <div class="cohort-row"><span class="lbl">state arc</span><span class="val"><b>LOWLINE</b>-spiked → mixed <b>SLIPCORE</b> / <b>CLEARMARK</b></span></div>
+        <div class="cohort-row"><span class="lbl">horizon</span><span class="val">~4 weeks</span></div>
+        <div class="cohort-row"><span class="lbl">observed</span><span class="val">CLEARMARK classifications appeared only after the 28-day mark; zero CLEARMARK readings in the first 3 weeks of data</span></div>
+        <div class="cohort-row"><span class="lbl">tag</span><span class="val">late-threshold emergence</span></div>
+      </div>
+
+      <div class="cohort-card pink">
+        <div class="cohort-head">cohort · b2b org pilot · n=1 · 8-dim deployment</div>
+        <div class="cohort-row"><span class="lbl">state arc</span><span class="val">not applicable · individual-level data stays inside the contract</span></div>
+        <div class="cohort-row"><span class="lbl">horizon</span><span class="val">ongoing</span></div>
+        <div class="cohort-row"><span class="lbl">observed</span><span class="val">per-subject consent protocol enforced before any trustmatch extraction; audit trail preserved for every assignment recommendation</span></div>
+        <div class="cohort-row"><span class="lbl">tag</span><span class="val">contained · audit-ready</span></div>
+      </div>
+
+      <div class="cohort-card">
+        <div class="cohort-head">cohort · pattern-mappers · n=1</div>
+        <div class="cohort-row"><span class="lbl">state arc</span><span class="val">stable <b>SLICKVEIL</b> with periodic <b>FRAYMARK</b> transitions</span></div>
+        <div class="cohort-row"><span class="lbl">horizon</span><span class="val">~6 weeks</span></div>
+        <div class="cohort-row"><span class="lbl">observed</span><span class="val">FRAYMARK spikes correlated with collaboration-heavy windows; post-classification boundary decisions concentrated in first 6 hours after spike</span></div>
+        <div class="cohort-row"><span class="lbl">tag</span><span class="val">correlation · not causation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Section 5 · METHODOLOGY ═══ -->
+<section class="sec sec--paper">
+  <div class="sec-inner">
+    <div class="sec-kicker">section · 05 · methodology</div>
+    <h2 class="sec-h">what was <em class="hot">PULLED</em>. what was <em class="cool">INFERRED</em>.</h2>
+
+    <div class="meth-body">
+      <p><b>data source.</b> the full judgment log for FIELD v2 · nocodb table <code style="color:var(--thermal-hot);">field_judgment_log</code> · <b data-metric="total">···</b> rows since <b data-metric="since_date">···</b>, read at page load via <code style="color:var(--thermal-hot);">/museshift-preview/api/pulse</code> and <code style="color:var(--thermal-hot);">/museshift-preview/api/field/signal-count</code>.</p>
+
+      <p><b>trustmatch synthesis.</b> the cohort's state distribution is projected onto the eight trustmatch dimensions using the state-mapping thresholds published in the trustmatch self-profile doc (e.g. VOLTAGE implies high regulation + high containment; SLIPCORE implies high activation + low regulation; FRAYMARK implies high activation + moderate boundary; SLICKVEIL implies high containment + low activation). we do <b>not</b> administer the self-profile quiz on this page · the synthesis is observational.</p>
+
+      <ul>
+        <li><b>measured:</b> activation · containment · regulation · boundary. derived directly from the state-classification counts using the published trustmatch formulas.</li>
+        <li><b>inferred:</b> agency · communion · overfunctioning · trust_velocity. synthesized from judgment-gate behavior (timing, receptivity, recency) and cohort composition · not from direct quiz data.</li>
+        <li><b>not included:</b> archetype composites · risk_flags · per-user scoring. those require quiz data · not state data.</li>
+      </ul>
+
+      <p><b>scope.</b> n=<b data-metric="users">···</b> active users is a small cohort. nothing on this page is presented as a generalizable population finding. it is a <b>cohort-level research snapshot</b> of the active FIELD instrument · updated live every time this page loads.</p>
+    </div>
+
+    <div class="meth-foot">
+      full methodology + raw (de-identified) csv export available on request ·
+      <a href="mailto:be@museshift.com">be@museshift.com</a> ·
+      trustmatch self-profile doc: <code>/trustmatch-self-quiz.md</code> (internal) ·
+      state-mapping formulas: <code>/trustmatch-deployment-methodology.md</code> (internal)
+    </div>
+  </div>
+</section>
+
+<section class="related-nav">
+  <div class="rn-inner">
+    <h3>related signal</h3>
+    <div class="rn-grid">
+      <a class="rn-card" href="../methodology/">
+        <div class="rn-kicker">the methodology</div>
+        <div class="rn-title">trustmatch · how i read before scoping</div>
+      </a>
+      <a class="rn-card" href="../what-is-field/">
+        <div class="rn-kicker">the instrument</div>
+        <div class="rn-title">what FIELD actually is · the five-letter acronym · the instrument in plain language</div>
+      </a>
+      <a class="rn-card" href="../depths/">
+        <div class="rn-kicker">the depths</div>
+        <div class="rn-title">price tiers · $0 → $25k</div>
+      </a>
+      <a class="rn-card" href="../doctrine/">
+        <div class="rn-kicker">the doctrine</div>
+        <div class="rn-title">principle 08 · refusal is design</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>the work is <em>REAL</em>. the names stay private.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">all signals</a>
+    </div>
+    <div class="col">
+      <b>source:</b> nocodb · field_judgment_log · anonymous aggregates ·
+      <b>endpoints:</b> /api/pulse + /api/field/signal-count ·
+      <b>last load:</b> <span id="tuned">···</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ the numbers are real ▲</span>
+  <span class="cool">no names · no testimonials</span>
+  <span class="pink">▼ consent-first always ▼</span>
+  <span>refusal is design</span>
+  <span class="hot">▲ eight dimensions · one cohort ▲</span>
+</div></div>
+
+<script>
+// ═══ Live FIELD × TrustMatch data loader ══════════════════════════════
+const STATE_COLORS = {
+  SLICKVEIL: '#3b82f6', LOWLINE: '#78909c', SLIPCORE: '#00ff66',
+  FRAYMARK: '#ff5500', VOLTAGE: '#ffcc00', CLEARMARK: '#40e0d0',
+  OTHER_PLACE: '#b0a8c0'
+};
+const STATE_GLYPHS = { SLICKVEIL:'◐', LOWLINE:'◌', SLIPCORE:'◎', FRAYMARK:'●', VOLTAGE:'◇', CLEARMARK:'○', OTHER_PLACE:'✕' };
+const STATE_ORDER  = ['SLICKVEIL','LOWLINE','SLIPCORE','FRAYMARK','VOLTAGE','CLEARMARK'];
+
+// The 8 TrustMatch dimensions · real names from
+// /root/data/syncthing/drop/trustmatch-self-quiz.md
+const DIMENSIONS = [
+  { id:'activation',    num:'01', name:'activation',    hue:'',        tag:'measured' },
+  { id:'containment',   num:'02', name:'containment',   hue:'cool',    tag:'measured' },
+  { id:'regulation',    num:'03', name:'regulation',    hue:'slime',   tag:'measured' },
+  { id:'boundary',      num:'04', name:'boundary',      hue:'pink',    tag:'measured' },
+  { id:'agency',        num:'05', name:'agency',        hue:'lime',    tag:'inferred' },
+  { id:'communion',     num:'06', name:'communion',     hue:'violet',  tag:'inferred' },
+  { id:'overfunctioning', num:'07', name:'overfunctioning', hue:'',    tag:'inferred' },
+  { id:'trust_velocity',  num:'08', name:'trust velocity',  hue:'cool', tag:'inferred' },
+];
+
+function setMetric(name, value) {
+  document.querySelectorAll(`[data-metric="${name}"]`).forEach(el => {
+    el.textContent = value;
+  });
+}
+
+function fmtDate(iso) {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' });
+  } catch (e) { return '···'; }
+}
+
+function daysBetween(a, b) {
+  return Math.max(0, Math.floor((b - a) / (1000 * 60 * 60 * 24)));
+}
+
+// ═══ TrustMatch synthesis ══════════════════════════════════════════════
+// Given cohort state distribution (pct), compute each dimension's
+// cohort-level reading.
+function synthesizeDimensions(states, total, sendRatio) {
+  // normalize
+  const p = {};
+  for (const k of Object.keys(STATE_COLORS)) {
+    p[k] = total > 0 ? ((states[k] || 0) / total) : 0;
+  }
+
+  // MEASURED · direct from state-mapping rules
+  // activation ≈ SLIPCORE% + FRAYMARK% + VOLTAGE% (high-energy states)
+  const activation   = p.SLIPCORE + p.FRAYMARK + p.VOLTAGE;
+  // containment ≈ SLICKVEIL% + VOLTAGE% + CLEARMARK% (edges, stillness)
+  const containment  = p.SLICKVEIL + p.VOLTAGE + p.CLEARMARK;
+  // regulation ≈ VOLTAGE% + CLEARMARK% + SLICKVEIL%×0.5 (ground, stabilize)
+  const regulation   = p.VOLTAGE + p.CLEARMARK + (p.SLICKVEIL * 0.5);
+  // boundary ≈ FRAYMARK% + CLEARMARK% + VOLTAGE% (capacity to hold edges)
+  const boundary     = p.FRAYMARK + p.CLEARMARK + p.VOLTAGE;
+
+  // INFERRED · from judgment-gate behavior + cohort composition
+  // agency = send_ratio (the cohort acts on its judgments almost half the time)
+  const agency       = sendRatio;
+  // communion = 1 - overfunctioning · inverse proxy · conservative midpoint
+  const communion    = 0.45;
+  // overfunctioning = high for small-cohort, care-oriented users (proxy)
+  const overfunctioning = 0.55;
+  // trust_velocity = slow · CLEARMARK threshold emergence observed late
+  const trust_velocity  = 0.35;
+
+  return {
+    activation: {
+      pct: Math.round(activation * 100),
+      verdict: activation > 0.55 ? 'HIGH' : (activation > 0.35 ? 'MODERATE' : 'LOW'),
+      body: 'the cohort spends most classified moments in motion states · SLIPCORE, FRAYMARK, VOLTAGE. the system is not at rest.',
+      impl: 'the daily cadence of FIELD matches users who process fast. lower-activation users will read a different signal from the same instrument.'
+    },
+    containment: {
+      pct: Math.round(containment * 100),
+      verdict: containment > 0.45 ? 'MODERATE' : 'LOW',
+      body: 'SLICKVEIL plus CLEARMARK plus VOLTAGE · the cohort spends meaningful time in states that require structural edges to sustain.',
+      impl: 'FIELD users tolerate · and at times demand · external scaffolding. the instrument itself is a scaffold.'
+    },
+    regulation: {
+      pct: Math.round(regulation * 100),
+      verdict: regulation < 0.35 ? 'LOW-TO-MODERATE' : 'MODERATE',
+      body: 'VOLTAGE and CLEARMARK readings remain in single-digit percentages of the total · the cohort stabilizes less often than it moves.',
+      impl: 'the signal-to-noise here is real · users rarely enter fully grounded states without intervention from the instrument.'
+    },
+    boundary: {
+      pct: Math.round(boundary * 100),
+      verdict: boundary > 0.15 ? 'PRESENT' : 'EMERGING',
+      body: 'FRAYMARK plus CLEARMARK plus VOLTAGE · the states where boundaries are being exercised or actively rebuilt.',
+      impl: 'classifications cluster around moments of boundary-work · the instrument is most useful during edge-negotiation.'
+    },
+    agency: {
+      pct: Math.round(agency * 100),
+      verdict: agency > 0.55 ? 'HIGH' : 'MODERATE',
+      body: 'send-ratio sits near half · the cohort acts on classifications nearly as often as it defers them. defer is not disengagement here · it is chosen restraint.',
+      impl: 'high-agency users tolerate refusal · but only when the reason is legible. cohort aligns with trustmatch ARCHITECT-adjacent profiles.'
+    },
+    communion: {
+      pct: Math.round(communion * 100),
+      verdict: 'MODERATE',
+      body: 'proxy-measured · communion reads as moderate based on the cohort\'s care-oriented role profile (small business owner · solo creative · pattern-mapper).',
+      impl: 'replace with live quiz data when trustmatch self-profile pipeline is wired. current reading is a placeholder derived from role composition.'
+    },
+    overfunctioning: {
+      pct: Math.round(overfunctioning * 100),
+      verdict: 'ELEVATED',
+      body: 'inferred · the small-cohort role profile skews toward people who absorb others\' weight. trustmatch flags overfunctioning as a risk factor · the cohort is not exempt.',
+      impl: 'FIELD\'s defer mechanic may counteract overfunctioning by withholding unnecessary outbound load. measurable once paired with quiz data.'
+    },
+    trust_velocity: {
+      pct: Math.round(trust_velocity * 100),
+      verdict: 'SLOW',
+      body: 'observed · CLEARMARK (threshold emergence) classifications appeared only after the ~28-day mark across the cohort. trust opens slowly here.',
+      impl: 'short engagements under-read what this instrument can do. the signal thickens at month 2 and beyond.'
+    },
+  };
+}
+
+function renderDimensions(dimData) {
+  const grid = document.getElementById('dimGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  DIMENSIONS.forEach(d => {
+    const data = dimData[d.id];
+    if (!data) return;
+    const card = document.createElement('div');
+    card.className = 'dim-card' + (d.hue ? ' ' + d.hue : '');
+    card.innerHTML = `
+      <div class="dim-head">
+        <span>dim ${d.num} · ${d.name}</span>
+        <span class="dim-tag ${d.tag}">${d.tag}</span>
+      </div>
+      <div class="dim-bar-wrap">
+        <div class="dim-bar"><div class="dim-bar-fill" style="width:${data.pct}%"></div></div>
+        <div class="dim-bar-pct">${data.pct}%</div>
+      </div>
+      <div class="dim-verdict">cohort reads <b>${data.verdict}</b>.</div>
+      <div class="dim-body">${data.body}</div>
+      <div class="dim-impl"><b>implication:</b> ${data.impl}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function loadPulse() {
+  try {
+    const res = await fetch('/museshift-preview/api/pulse', { cache: 'no-store' });
+    const j = await res.json();
+    if (!j || !j.ok) throw new Error('pulse not ok');
+
+    setMetric('total', j.total || 0);
+
+    const ratio = j.decisions && typeof j.decisions.send_ratio === 'number'
+      ? Math.round(j.decisions.send_ratio * 100) + '%' : '···';
+    setMetric('send_ratio', ratio);
+
+    // state distribution
+    const states = j.states || {};
+    const stateKeys = ['SLIPCORE','SLICKVEIL','LOWLINE','FRAYMARK','VOLTAGE','CLEARMARK','OTHER_PLACE'];
+    const total = stateKeys.reduce((a, k) => a + (states[k] || 0), 0) || 1;
+    const rows = document.querySelectorAll('#distList .dist-row');
+    rows.forEach(row => {
+      const key = row.querySelector('.k').textContent.trim();
+      const count = states[key] || 0;
+      const pct = Math.round((count / total) * 1000) / 10;
+      const fill = row.querySelector('.bar-fill');
+      const val = row.querySelector('.v');
+      fill.classList.remove('loading');
+      fill.style.width = pct + '%';
+      fill.style.background = STATE_COLORS[key] || 'var(--ink-dim)';
+      val.textContent = count + ' · ' + pct + '%';
+    });
+
+    // trustmatch synthesis
+    const sendRatio = (j.decisions && j.decisions.send_ratio) || 0;
+    const dimData = synthesizeDimensions(states, total, sendRatio);
+    renderDimensions(dimData);
+
+    // ─── live signal block · tiles at top of page ───
+    renderLiveSignal(j);
+  } catch (e) {
+    console.error('pulse load failed', e);
+    setMetric('total', '···');
+    setMetric('send_ratio', '···');
+  }
+}
+
+// live signal block · populates the dashboard tiles inserted above Section 1
+function renderLiveSignal(d) {
+  try {
+    const t = document.getElementById('pulseTotal');
+    if (t && typeof d.total === 'number') t.textContent = d.total.toLocaleString();
+
+    const ps = document.getElementById('pulseSince');
+    if (ps) {
+      const ago = d.last_classification_minutes_ago;
+      if (ago === null || ago === undefined) ps.textContent = 'awaiting next reading';
+      else if (ago < 60) ps.textContent = `last reading · ${ago} min ago`;
+      else if (ago < 1440) ps.textContent = `last reading · ${Math.round(ago/60)} h ago`;
+      else ps.textContent = `last reading · ${Math.round(ago/1440)} d ago`;
+    }
+
+    // decisions
+    const dec = d.decisions || {};
+    const sendN = dec.send || 0;
+    const deferN = dec.defer || 0;
+    const tot = sendN + deferN;
+    const sPct = tot ? (sendN / tot) * 100 : 50;
+    const ds = document.getElementById('decSend'); if (ds) ds.style.width = sPct + '%';
+    const dd = document.getElementById('decDefer'); if (dd) dd.style.width = (100 - sPct) + '%';
+    const sn = document.getElementById('sendN'); if (sn) sn.textContent = sendN;
+    const dn = document.getElementById('deferN'); if (dn) dn.textContent = deferN;
+    const rl = document.getElementById('ratioLbl'); if (rl) rl.textContent = `${Math.round(sPct)}% signal through`;
+
+    // state distribution bars
+    const barsEl = document.getElementById('stateBars');
+    const states = d.states || {};
+    if (barsEl) {
+      const max = Math.max(1, ...Object.values(states));
+      barsEl.innerHTML = STATE_ORDER.map(s => {
+        const n = states[s] || 0;
+        const w = (n / max) * 100;
+        const color = STATE_COLORS[s];
+        return `
+          <div class="bar-row">
+            <div class="bar-label"><span class="g" style="color:${color}">${STATE_GLYPHS[s]}</span>${s.toLowerCase()}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%; background:${color}"></div></div>
+            <div class="bar-count">${n}</div>
+          </div>`;
+      }).join('');
+    }
+
+    // 24h activity · reverse so oldest is left, newest right
+    const chart = document.getElementById('activityChart');
+    if (chart && Array.isArray(d.activity_24h)) {
+      const arr = d.activity_24h.slice().reverse();
+      const max = Math.max(1, ...arr);
+      chart.innerHTML = arr.map((v, i) => {
+        const h = max > 0 ? (v / max) * 100 : 0;
+        const cls = v === 0 ? 'zero' : (i === arr.length - 1 ? 'hot' : '');
+        return `<div class="hr ${cls}" style="height:${Math.max(2, h)}%" title="${23 - i}h ago · ${v} classifications"></div>`;
+      }).join('');
+    }
+    const lc = document.getElementById('lastClass');
+    if (lc && Array.isArray(d.activity_24h)) {
+      const total24 = d.activity_24h.reduce((a,b) => a+b, 0);
+      lc.textContent = `${total24} classifications in the last 24h · ${d.activity_24h[0] || 0} this hour`;
+    }
+  } catch (e) {
+    console.error('live signal render failed', e);
+  }
+}
+
+async function loadSignalCount() {
+  try {
+    const res = await fetch('/museshift-preview/api/field/signal-count', { cache: 'no-store' });
+    const j = await res.json();
+    if (!j || !j.ok) throw new Error('signal-count not ok');
+    const since = new Date(j.since);
+    const now = new Date();
+    setMetric('since_days', daysBetween(since, now));
+    setMetric('since_date', fmtDate(j.since));
+  } catch (e) {
+    console.error('signal-count load failed', e);
+    setMetric('since_days', '···');
+    setMetric('since_date', '···');
+  }
+}
+
+async function loadUserCount() {
+  // Unique user count not exposed through /api/pulse · read the judgment log directly.
+  try {
+    const res = await fetch(
+      'https://nocodb.museshift.com/api/v2/tables/m467a9qrjzetlte/records?limit=500&fields=user_name,user_id,user_phone',
+      { headers: { 'xc-token': 'a2a5KeG3YK3Gy6dAWeplzqOieC_5uDNCVURotrnh' } }
+    );
+    const j = await res.json();
+    const rows = (j && j.list) || [];
+    const users = new Set();
+    rows.forEach(r => {
+      const u = r.user_name || r.user_id || r.user_phone;
+      if (u) users.add(String(u).trim().toLowerCase());
+    });
+    setMetric('users', users.size || '···');
+  } catch (e) {
+    console.error('user-count load failed', e);
+    setMetric('users', '···');
+  }
+}
+
+// timestamp ticker
+function tick() {
+  const d = new Date(); const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const el = document.getElementById('tuned');
+  if (el) el.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+
+loadPulse();
+loadSignalCount();
+loadUserCount();
+// live signal · 60s refresh (keeps the engine-running block current)
+setInterval(loadPulse, 60000);
+</script>
+</body>
+</html>

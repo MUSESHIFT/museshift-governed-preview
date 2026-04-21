@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · methodology
+  trustmatch + FIELD research foundation.
+  55 peer-reviewed citations, 8 dimensions, 12 research domains.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · methodology · trustmatch + FIELD research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .page-hero { --glitch-bg: url("../../muse-assets/glitched/cinder-datamosh-01.png"); }
+  .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.96) 100%), var(--glitch-bg) center/cover no-repeat; }
+
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--chrome-mid);
+    border: 1px solid var(--chrome-mid); margin: 20px 0 30px;
+  }
+  .stat-strip .stat { background: #0e0b0c; padding: 24px 18px; text-align: left; }
+  .stat-strip .stat .big {
+    font-family: var(--crt); font-size: 56px; line-height: 0.9; color: var(--thermal-hot);
+    text-shadow: 0 0 20px rgba(255,90,10,0.3);
+  }
+  .stat-strip .stat .big.cool { color: var(--thermal-cool); }
+  .stat-strip .stat .big.lime { color: var(--highlighter); }
+  .stat-strip .stat .big.pink { color: var(--pink); }
+  .stat-strip .stat .lbl {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--ink-soft); margin-top: 8px;
+  }
+  @media (max-width: 820px) { .stat-strip { grid-template-columns: 1fr 1fr; } }
+
+  /* 8 dimensions grid */
+  .dim-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid);
+  }
+  .dim-grid > .dim {
+    background: #0e0b0c; padding: 20px 18px; display: flex; flex-direction: column; gap: 8px; position: relative;
+  }
+  .dim::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--thermal-hot); }
+  .dim:nth-child(2n)::before { background: var(--thermal-cool); }
+  .dim:nth-child(3n)::before { background: var(--highlighter); }
+  .dim:nth-child(4n)::before { background: var(--pink); }
+  .dim .d-num { font-family: var(--crt); font-size: 28px; color: var(--ink-soft); line-height: 1; }
+  .dim h5 { font-family: var(--display); text-transform: uppercase; font-size: 14px; letter-spacing: 0.02em; color: var(--ink); }
+  .dim p { font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .dim .cite { font-family: var(--mono); font-size: 10px; color: var(--thermal-hot); letter-spacing: 0.05em; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--chrome-mid); }
+
+  /* deployment flow */
+  .deploy-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 20px 0 30px; }
+  .deploy-flow .dstep {
+    background: linear-gradient(180deg, #141114, #0a0908); border: 1px solid var(--chrome-mid);
+    padding: 14px 12px; position: relative;
+  }
+  .deploy-flow .dstep::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--thermal-cool); }
+  .deploy-flow .dstep .k { font-family: var(--crt); font-size: 22px; color: var(--thermal-hot); }
+  .deploy-flow .dstep h5 { font-family: var(--display); text-transform: uppercase; font-size: 12px; letter-spacing: 0.02em; color: var(--ink); margin: 6px 0 4px; }
+  .deploy-flow .dstep p { font-family: var(--mono); font-size: 10px; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+  @media (max-width: 820px) { .deploy-flow { grid-template-columns: 1fr 1fr; } }
+
+  /* domain table */
+  .domain-table { border-top: 1px solid var(--chrome-mid); margin: 16px 0 20px; }
+  .domain-row {
+    display: grid; grid-template-columns: 200px 1fr 1fr; gap: 20px; padding: 12px 0;
+    border-bottom: 1px solid var(--chrome-mid); align-items: baseline;
+  }
+  .domain-row .d-cat {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--thermal-hot);
+  }
+  .domain-row .d-names {
+    font-family: var(--mono); font-size: 13px; color: var(--ink); font-weight: 700;
+  }
+  .domain-row .d-use {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-soft); line-height: 1.55;
+  }
+  @media (max-width: 820px) { .domain-row { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc"><a href="../">MUSE_SHIFT</a></span>
+  <span class="meta">section · methodology</span>
+  <span class="meta">engine · trustmatch</span>
+  <span class="meta">citations · 55</span>
+  <span class="spacer"></span>
+  <span class="back"><a href="../">← back to index</a></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<section class="page-hero with-glitch">
+  <div class="hero-inner">
+    <div class="kicker">signal · the methodology · research foundation</div>
+    <h1>how i <em class="cool">READ</em> people without flattening them.</h1>
+    <p class="lead">
+      <b>trustmatch</b> is a behavioral-compatibility engine i built. 8 dimensions, 12 research domains, 55 peer-reviewed citations, zero contradictions. it runs invisibly behind every client engagement. <b>the one priced exception</b> is when organizations deploy it internally · 5-50 people, behavioral pattern mapping, decision support. this page shows the logic under it.
+    </p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · 001 · the foundation</div>
+    <h2>fifty-five citations. <em class="hot">TWELVE</em> domains. one engine.</h2>
+    <p class="lede">trustmatch is built. the engine logic, the scoring, the archetypes, the output structure, the survey · all <strong>validated</strong>. what this page documents is the research foundation behind the reading.</p>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="big">55</div>
+        <div class="lbl">peer-reviewed citations</div>
+      </div>
+      <div class="stat">
+        <div class="big cool">12</div>
+        <div class="lbl">research domains</div>
+      </div>
+      <div class="stat">
+        <div class="big lime">8</div>
+        <div class="lbl">behavioral dimensions</div>
+      </div>
+      <div class="stat">
+        <div class="big pink">0</div>
+        <div class="lbl">internal contradictions</div>
+      </div>
+    </div>
+
+    <p>every dimension below was drawn from a peer-reviewed body of work, cross-checked against other domains for consistency, and stress-tested against real behavioral observations. the engine produces four decision categories · <b>proceed · test · contain · exit</b> · applied to role fit, partnership, team composition, or creative direction. it does not replace hr processes. it produces structured recommendations that people with decision authority can act on.</p>
+  </div>
+</section>
+
+<section class="page-section with-glitch" style="--glitch-bg: url('../../muse-assets/glitched/cinder-pixelsort-01.png');">
+  <div class="sec-inner">
+    <div class="kicker">signal · 002 · the eight dimensions</div>
+    <h2>eight behavioral dimensions · <em class="lime">each</em> evidence-backed.</h2>
+
+    <div class="dim-grid">
+      <div class="dim">
+        <div class="d-num">01</div>
+        <h5>trust</h5>
+        <p>ability, benevolence, integrity. trust as a three-factor construct, not a vibe.</p>
+        <div class="cite">mayer · davis · schoorman · 1995</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">02</div>
+        <h5>person-environment fit</h5>
+        <p>values, skills, abilities alignment with role and context. separate from performance.</p>
+        <div class="cite">kristof-brown et al · 2005</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">03</div>
+        <h5>psychological safety</h5>
+        <p>interpersonal risk-taking in teams. prerequisite to behavioral honesty in the survey.</p>
+        <div class="cite">edmondson · 1999</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">04</div>
+        <h5>autonomic regulation</h5>
+        <p>polyvagal mode under stress. ventral / sympathetic / dorsal defense hierarchy.</p>
+        <div class="cite">porges · 2011</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">05</div>
+        <h5>attachment pattern</h5>
+        <p>secure · anxious · avoidant · disorganized under professional pressure.</p>
+        <div class="cite">bowlby · ainsworth · mikulincer-shaver</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">06</div>
+        <h5>boundary integrity</h5>
+        <p>ability to name, hold, and repair limits without collapse or counter-attack.</p>
+        <div class="cite">brown · 2010 · cloud-townsend</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">07</div>
+        <h5>capacity under load</h5>
+        <p>sustained output rhythm, recovery time, signs of approaching depletion.</p>
+        <div class="cite">maslach-leiter · burnout theory</div>
+      </div>
+      <div class="dim">
+        <div class="d-num">08</div>
+        <h5>archetype · energetic state</h5>
+        <p>FIELD state integration · which autonomic modes the person lives in when the system is running.</p>
+        <div class="cite">MUSESHIFT state vocab · field-2.0</div>
+      </div>
+    </div>
+    <p style="margin-top: 20px;">the dimensions don't reduce people. they structure a reading. when a reading shows <b>high capacity + low boundary integrity + anxious attachment</b>, that's not a character judgment · that's a pattern that tells the operator where structure needs to live for the person to thrive.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · 003 · research domains</div>
+    <h2>twelve <em class="pink">bodies of work</em> stitched into one engine.</h2>
+    <p>trustmatch doesn't invent. it integrates. each row below is a research domain with a load-bearing role in how the engine reads a person. the full bibliography is available to licensed operators.</p>
+
+    <div class="domain-table">
+      <div class="domain-row"><span class="d-cat">trust research</span><span class="d-names">mayer · davis · schoorman · integrative model of trust</span><span class="d-use">3-factor construct (ability, benevolence, integrity) used in the trust-profile section of every reading.</span></div>
+      <div class="domain-row"><span class="d-cat">person-environment fit</span><span class="d-names">kristof-brown · zimmerman · johnson · meta-analytic review</span><span class="d-use">separates fit from performance. underwrites the role-fit output section.</span></div>
+      <div class="domain-row"><span class="d-cat">psychological safety</span><span class="d-names">edmondson · team learning-behavior research</span><span class="d-use">readiness criterion for deployment. if the team lacks safety, the survey is contaminated.</span></div>
+      <div class="domain-row"><span class="d-cat">polyvagal theory</span><span class="d-names">porges · dana · autonomic nervous system</span><span class="d-use">autonomic state as a live variable. FIELD state inference plugs in here.</span></div>
+      <div class="domain-row"><span class="d-cat">somatic experiencing</span><span class="d-names">peter levine · SE institute</span><span class="d-use">body-first protocols for behavioral observation. operator training basis.</span></div>
+      <div class="domain-row"><span class="d-cat">embodied trauma</span><span class="d-names">van der kolk · the body keeps the score</span><span class="d-use">trauma as somatic, not cognitive. explains why behavior patterns resist verbal coaching.</span></div>
+      <div class="domain-row"><span class="d-cat">attachment theory</span><span class="d-names">bowlby · ainsworth · mikulincer · shaver</span><span class="d-use">professional-context adaptation · secure / anxious / avoidant / disorganized.</span></div>
+      <div class="domain-row"><span class="d-cat">assessment science</span><span class="d-names">forced-choice design · IRT · validity generalization</span><span class="d-use">survey instrument design. why the engine uses forced-choice, not likert.</span></div>
+      <div class="domain-row"><span class="d-cat">organizational psychology</span><span class="d-names">hackman · oldham · job characteristics · team dynamics</span><span class="d-use">structural recommendations · role, pairing, authority, autonomy.</span></div>
+      <div class="domain-row"><span class="d-cat">feminist care ethics</span><span class="d-names">fisher · tronto · puig de la bellacasa</span><span class="d-use">care as maintenance not delivery. disciplines operator behavior during delivery of findings.</span></div>
+      <div class="domain-row"><span class="d-cat">habit science</span><span class="d-names">bj fogg · tiny habits · duhigg</span><span class="d-use">behavior-change scaffolding for post-deployment interventions.</span></div>
+      <div class="domain-row"><span class="d-cat">archetypal psychology</span><span class="d-names">jung · hillman · imaginal-psyche tradition</span><span class="d-use">archetype assignment section · what someone carries, not what they do.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · 004 · deployment flow</div>
+    <h2>six phases · <em class="hot">how</em> trustmatch runs inside an org.</h2>
+    <p>the engine existed before the operational layer. this is the step-by-step for taking trustmatch off paper and running it on a specific group of real people. an operator other than me can pick up the full methodology document and execute.</p>
+
+    <div class="deploy-flow">
+      <div class="dstep">
+        <div class="k">01</div>
+        <h5>pre-deployment</h5>
+        <p>readiness assessment · 5 criteria. sponsor briefing. operator definition. scope + timeline.</p>
+      </div>
+      <div class="dstep">
+        <div class="k">02</div>
+        <h5>intake + survey</h5>
+        <p>who gets assessed · how the survey runs · data quality checks · 15-20 min completion.</p>
+      </div>
+      <div class="dstep">
+        <div class="k">03</div>
+        <h5>engine operation</h5>
+        <p>process data · apply behavioral tags · identify archetypes · determine relationship phases.</p>
+      </div>
+      <div class="dstep">
+        <div class="k">04</div>
+        <h5>output + comms</h5>
+        <p>5 output sections delivered · relationship status, strength, risk, role fit, decision support.</p>
+      </div>
+      <div class="dstep">
+        <div class="k">05</div>
+        <h5>ongoing ops</h5>
+        <p>re-assessment at 90 days. feedback loops. accuracy tracking. system iteration.</p>
+      </div>
+      <div class="dstep">
+        <div class="k">06</div>
+        <h5>scale + adapt</h5>
+        <p>industry customization. multi-operator model. integration into existing hr processes.</p>
+      </div>
+    </div>
+
+    <p>readiness criteria are hard gates. if leadership won't act on findings, the deployment is rejected · pre-contract. if the organization is in active crisis, the data is contaminated by survival behavior. <b>trustmatch isn't a weapon</b> · deployments driven by "ammunition against a specific person" are refused.</p>
+  </div>
+</section>
+
+<section class="page-section with-glitch" style="--glitch-bg: url('../../muse-assets/glitched/chrome-pixelsort-01.png');">
+  <div class="sec-inner">
+    <div class="kicker">signal · 005 · b2b pilot</div>
+    <h2>the engine is <em class="lime">running</em> inside a 60-person creative agency.</h2>
+    <p class="lede">in my seat as <strong>creative director + AI strategy lead</strong>, trustmatch is the engine beneath the agentic work, the AI governance framework, and the 2026 training curriculum.</p>
+    <p>i authored the agency's 20-page AI policy (may 2025), co-authored the human edge framework (nov 2025), and designed + delivered the 2026 training curriculum · 4 sessions, feb-mar 2026. trustmatch sits under all of it · when the engine reads a team's compatibility patterns, the recommendations on role structure, pairing, and creative pod composition come from that reading. biweekly governance meetings. 33 users on workfront. approved tools list. AI tagging system. language watchlist v1.1.</p>
+    <p>the pilot is a <b>live deployment · not a demo</b>. anonymized pattern data will age into the engine as additional training signal. specific findings stay inside the contract.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sec-inner">
+    <div class="kicker">signal · 006 · how FIELD + trustmatch share the stack</div>
+    <h2>two engines. <em class="cool">one</em> vocabulary.</h2>
+    <p>FIELD and trustmatch aren't separate products glued together · they share the state vocabulary. a trustmatch reading names someone's dominant autonomic archetype using the FIELD state system (slickveil · slipcore · fraymark · voltage · clearmark · lowline). the same taxonomy that runs under the SMS product runs under the behavioral engine.</p>
+    <p>this is what <b>system coherence</b> looks like in practice · if a reading says "this person runs sympathetic under load, needs fraymark discharge before clearmark settles in," that's the same language FIELD would use with the person themselves. the internal vocabulary and the user-facing vocabulary are the same vocabulary. coin your own language · once, and thoroughly.</p>
+  </div>
+</section>
+
+<section class="related-nav">
+  <div class="rn-inner">
+    <h3>related signal</h3>
+    <div class="rn-grid">
+      <a class="rn-card" href="../what-is-field/">
+        <div class="rn-kicker">the instrument</div>
+        <div class="rn-title">FIELD · the nervous system readout</div>
+      </a>
+      <a class="rn-card" href="../doctrine/">
+        <div class="rn-kicker">the doctrine</div>
+        <div class="rn-title">eight principles · how the engine is held</div>
+      </a>
+      <a class="rn-card" href="../cases/">
+        <div class="rn-kicker">the cases</div>
+        <div class="rn-title">what FIELD has done · aggregated telemetry</div>
+      </a>
+      <a class="rn-card" href="../depths/">
+        <div class="rn-kicker">the depths</div>
+        <div class="rn-title">trustmatch org deployment pricing</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>eight dimensions · <em>FIFTY-FIVE</em> citations · one engine.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">all signals</a>
+    </div>
+    <div class="col">
+      <b>positioned from:</b> boston ·
+      <b>engine:</b> trustmatch · alexis monette IP · ©2025 ·
+      <b>doctrine:</b> measurement as armor ·
+      <b>stack:</b> nocodb · qdrant · n8n · claude ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ 55 peer-reviewed citations ▲</span>
+  <span class="cool">12 research domains · 8 dimensions</span>
+  <span class="pink">▼ trustmatch is not a weapon ▼</span>
+  <span>proceed · test · contain · exit</span>
+  <span class="hot">▲ measurement defends what was felt ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date(); const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  for (const id of ['liveTs','tuned']) { const el = document.getElementById(id); if (el) el.textContent = ts; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

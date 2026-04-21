@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>muse_shift · tour · every live page</title>
+<link rel="stylesheet" href="../shared.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&display=swap" rel="stylesheet">
+<script src="/museshift-preview/governed/nav.js" defer></script>
+<style>
+  /* full-bleed tour · no max-width constraints on body */
+  .sm-page { min-height: 100vh; }
+
+  /* ═══ HERO · full-bleed with liquid-morph video ═══ */
+  .sm-hero {
+    position: relative; padding: 120px 48px 100px; overflow: hidden;
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .sm-hero video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    z-index: 0; opacity: 0.35;
+  }
+  .sm-hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      radial-gradient(ellipse at 15% 40%, rgba(255,90,10,0.25), transparent 55%),
+      radial-gradient(ellipse at 85% 70%, rgba(125,61,182,0.25), transparent 55%),
+      linear-gradient(180deg, rgba(10,9,8,0.65), rgba(10,9,8,0.92));
+  }
+  .sm-hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.03) 3px 4px);
+    pointer-events: none;
+  }
+  .sm-hero-inner { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
+  .sm-hero .kicker {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 10px;
+    display: inline-block; margin-bottom: 22px;
+  }
+  .sm-hero h1 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(56px, 9vw, 160px);
+    line-height: 0.88; color: var(--ink); max-width: 18ch;
+    margin-bottom: 24px; text-wrap: balance;
+  }
+  .sm-hero h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--highlighter); color: var(--deep-purple); padding: 0 14px;
+  }
+  .sm-hero .sub {
+    font-family: var(--mono); font-size: 15px; color: var(--ink); max-width: 68ch;
+    line-height: 1.75; background: rgba(10,9,8,0.55); padding: 16px 20px;
+    border-left: 3px solid var(--thermal-hot); backdrop-filter: blur(4px);
+  }
+  .sm-hero .sub b { color: var(--highlighter); }
+
+  /* hero stats strip */
+  .sm-stats {
+    display: flex; gap: 36px; flex-wrap: wrap; margin-top: 40px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sm-stats span {
+    display: flex; flex-direction: column; gap: 4px;
+    border-left: 1px solid var(--chrome-mid); padding-left: 14px;
+  }
+  .sm-stats span b {
+    font-family: var(--display); color: var(--highlighter); font-size: 28px; letter-spacing: 0;
+  }
+
+  /* ═══ legend bar · sticky rail ═══ */
+  .sm-legend {
+    border-top: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid);
+    padding: 14px 48px; background: var(--paper-cool);
+    display: flex; gap: 32px; flex-wrap: wrap; justify-content: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .sm-legend a {
+    color: inherit; text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    padding: 2px 0; border-bottom: 2px solid transparent;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .sm-legend a:hover { color: var(--ink); border-bottom-color: currentColor; }
+  .sm-legend a b {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  }
+
+  /* ═══ stages · alternating full-bleed bands ═══ */
+  .sm-stage {
+    position: relative; padding: 80px 48px; overflow: hidden;
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .sm-stage-inner {
+    max-width: 1600px; margin: 0 auto; position: relative; z-index: 2;
+    display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start;
+  }
+  @media (max-width: 880px) {
+    .sm-stage { padding: 60px 24px; }
+    .sm-stage-inner { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  /* left column · stage marker */
+  .sm-stage-label { position: sticky; top: calc(var(--nav-h, 62px) + 24px); }
+  .sm-stage-num {
+    font-family: var(--display); font-size: clamp(80px, 10vw, 140px); line-height: 0.9;
+    color: var(--paper); -webkit-text-stroke: 2px currentColor;
+    margin-bottom: 10px;
+  }
+  .sm-stage-kicker {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 6px;
+  }
+  .sm-stage h2 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 52px);
+    line-height: 1; color: var(--ink); margin-bottom: 16px; text-wrap: balance;
+  }
+  .sm-stage .stage-lead {
+    font-family: var(--mono); font-size: 13px; color: var(--ink-soft); line-height: 1.8;
+    max-width: 42ch;
+  }
+
+  /* stage color accents */
+  .sm-stage.s-land .sm-stage-num { color: var(--thermal-hot); }
+  .sm-stage.s-learn .sm-stage-num { color: var(--thermal-cool); }
+  .sm-stage.s-choose .sm-stage-num { color: var(--pink); }
+  .sm-stage.s-contact .sm-stage-num { color: var(--highlighter); }
+  .sm-stage.s-flow .sm-stage-num { color: var(--slime); }
+  .sm-stage.s-member .sm-stage-num { color: var(--violet); }
+  .sm-stage.s-oss .sm-stage-num { color: #f5c87c; }
+  .sm-stage.s-legal .sm-stage-num { color: var(--ink-dim); }
+
+  /* stage backgrounds · textural wash */
+  .sm-stage::before {
+    content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0.15;
+    background-size: cover; background-position: center; pointer-events: none;
+  }
+  .sm-stage::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,9,8,0.85) 0%, rgba(10,9,8,0.75) 50%, rgba(10,9,8,0.92) 100%);
+  }
+  .sm-stage.s-land::before    { background-image: url('/museshift-preview/muse-assets/glitched/chrome-datamosh-01.png'); }
+  .sm-stage.s-learn::before   { background-image: url('/museshift-preview/muse-assets/glitched/cinder-scanlines-01.png'); }
+  .sm-stage.s-choose::before  { background-image: url('/museshift-preview/muse-assets/glitched/logo-rgbsplit-01.png'); }
+  .sm-stage.s-contact::before { background-image: url('/museshift-preview/muse-assets/glitched/chrome-chromatic-01.png'); }
+  .sm-stage.s-flow::before    { background-image: url('/museshift-preview/muse-assets/glitched/cinder-pixelsort-01.png'); }
+  .sm-stage.s-member::before  { background-image: url('/museshift-preview/muse-assets/glitched/cinder-datamosh-02.png'); }
+  .sm-stage.s-oss::before     { background-image: url('/museshift-preview/muse-assets/glitched/cinder-vaporwave-01.png'); }
+  .sm-stage.s-legal::before   { background-image: url('/museshift-preview/muse-assets/glitched/chrome-scanlines-01.png'); opacity: 0.08; }
+
+  /* ═══ page-card grid · roomier, with imagery ═══ */
+  .sm-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+  }
+  .sm-card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--paper-cool); border: 1px solid var(--chrome-mid);
+    text-decoration: none; color: var(--ink); overflow: hidden;
+    transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+  }
+  .sm-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--thermal-hot);
+    border-color: var(--thermal-hot); color: var(--ink);
+  }
+  .sm-card__thumb {
+    position: relative; aspect-ratio: 16/10; overflow: hidden;
+    background: #0a0908 center/cover no-repeat;
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .sm-card__thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(10,9,8,0.55) 100%);
+  }
+  .sm-card__thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.04) 2px 3px);
+    pointer-events: none;
+  }
+  .sm-card__thumb .badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink); background: rgba(10,9,8,0.75); padding: 4px 8px;
+    border: 1px solid currentColor; backdrop-filter: blur(4px);
+  }
+  .sm-card__body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .sm-card__path {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .sm-card__path b { color: var(--highlighter); font-weight: 400; }
+  .sm-card__name {
+    font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.15; color: var(--ink);
+  }
+  .sm-card__desc { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
+  .sm-card__cta {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--thermal-hot); margin-top: 6px;
+  }
+
+  /* ═══ footer ═══ */
+  .sm-foot {
+    padding: 50px 48px; border-top: 1px solid var(--chrome-mid);
+    background: var(--paper-cool); text-align: center;
+    font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em;
+  }
+  .sm-foot a { color: var(--ink); text-decoration: underline; margin: 0 10px; }
+  .sm-foot a:hover { color: var(--thermal-hot); }
+  .sm-foot .ossl { color: #f5c87c; }
+</style>
+</head>
+<body class="sm-page">
+
+<!-- ═══ HERO ═══ -->
+<section class="sm-hero">
+  <video autoplay muted loop playsinline preload="metadata">
+    <source src="/museshift-preview/muse-assets/MOTION/MUSESHIFT%203.mp4" type="video/mp4">
+  </video>
+  <div class="sm-hero-inner">
+    <div class="kicker">signal · tour · 27 live pages</div>
+    <h1>walk the full site <em>AS A VISITOR</em>.</h1>
+    <p class="sub">
+      this is museshift.com laid out the way a real person moves through it. <b>8 stages</b> · discovery → learning → choosing → contacting → client-flow → membership → open-source → legal. click any card · it opens a live page.
+    </p>
+    <div class="sm-stats">
+      <span><b>8</b>stages</span>
+      <span><b>27</b>live pages</span>
+      <span><b>14</b>services</span>
+      <span><b>4</b>plans</span>
+      <span><b>6</b>FIELD states</span>
+      <span><b>1</b>open-source drop</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LEGEND · jump nav ═══ -->
+<div class="sm-legend">
+  <a href="#s-land"><b style="background: var(--thermal-hot)"></b>01 · landing</a>
+  <a href="#s-learn"><b style="background: var(--thermal-cool)"></b>02 · learn</a>
+  <a href="#s-choose"><b style="background: var(--pink)"></b>03 · choose</a>
+  <a href="#s-contact"><b style="background: var(--highlighter)"></b>04 · contact</a>
+  <a href="#s-flow"><b style="background: var(--slime)"></b>05 · client flow</a>
+  <a href="#s-member"><b style="background: var(--violet)"></b>06 · member</a>
+  <a href="#s-oss"><b style="background: #f5c87c"></b>07 · open source</a>
+  <a href="#s-legal"><b style="background: var(--ink-dim)"></b>08 · legal</a>
+</div>
+
+<!-- ═══ 01 · LANDING ═══ -->
+<section class="sm-stage s-land" id="s-land">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">01</div>
+      <div class="sm-stage-kicker">stage · landing · first contact</div>
+      <h2>someone lands here.</h2>
+      <p class="stage-lead">cold visitor. link from a card · a referral · an email signature. the homepage has to say who i am · why they're here · what's inside · fast.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-datamosh-01.png')">
+          <span class="badge">home</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/</b></span>
+          <span class="sm-card__name">homepage</span>
+          <span class="sm-card__desc">4 doors · 6 states · doctrine · roll call · artist statement. the whole thing in one scroll.</span>
+          <span class="sm-card__cta">open homepage →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../about/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-bleed-01.png')">
+          <span class="badge">about</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/about</b></span>
+          <span class="sm-card__name">about · alexis</span>
+          <span class="sm-card__desc">who's running this. background · lineage · prior-agency era · the trustmatch thread.</span>
+          <span class="sm-card__cta">open about →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../book/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-melt-01.png')">
+          <span class="badge">book</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/book</b></span>
+          <span class="sm-card__name">services catalog</span>
+          <span class="sm-card__desc">every service + plan on one page. body-first, creative, tech, org.</span>
+          <span class="sm-card__cta">open catalog →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 · LEARN ═══ -->
+<section class="sm-stage s-learn" id="s-learn">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">02</div>
+      <div class="sm-stage-kicker">stage · learn · what is this thing</div>
+      <h2>they want to understand FIELD.</h2>
+      <p class="stage-lead">before they buy anything they want to know what FIELD even is · what the 6 states mean · what governs the work. these pages answer that.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../what-is-field/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-chromatic-01.png')">
+          <span class="badge">field</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/what-is-field</b></span>
+          <span class="sm-card__name">what is FIELD</span>
+          <span class="sm-card__desc">felt · embodied · intelligence · living · data. the full unpacking of the acronym.</span>
+          <span class="sm-card__cta">read →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../states/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-rgbsplit-01.png')">
+          <span class="badge">states</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/states</b></span>
+          <span class="sm-card__name">the 6 states</span>
+          <span class="sm-card__desc">slickveil · lowline · slipcore · fraymark · voltage · clearmark. each glyph · each feeling.</span>
+          <span class="sm-card__cta">meet the states →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../field-phase/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-corrupted-01.png')">
+          <span class="badge">phase</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/field-phase</b></span>
+          <span class="sm-card__name">field · phase detail</span>
+          <span class="sm-card__desc">deeper read on how phases move through a week · a month · a season.</span>
+          <span class="sm-card__cta">open phase →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../doctrine/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-bleed-01.png')">
+          <span class="badge">doctrine</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/doctrine</b></span>
+          <span class="sm-card__name">the 8 glyphs</span>
+          <span class="sm-card__desc">operating doctrine. source · coin · test · maintenance · memory · measurement · time · refusal.</span>
+          <span class="sm-card__cta">read doctrine →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../methodology/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-pixelsort-01.png')">
+          <span class="badge">method</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/methodology</b></span>
+          <span class="sm-card__name">methodology</span>
+          <span class="sm-card__desc">how the work actually moves. theoretical grounding · citations · what governs every page.</span>
+          <span class="sm-card__cta">open methodology →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 · CHOOSE ═══ -->
+<section class="sm-stage s-choose" id="s-choose">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">03</div>
+      <div class="sm-stage-kicker">stage · choose · pick a door</div>
+      <h2>they want to see what's for sale.</h2>
+      <p class="stage-lead">services are the menu · arranged as four steps · subscribe, book an hour, hire for a project, deploy in an org. depths is the same menu arranged by how deep someone wants to go. cases are proof.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../services/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-vaporwave-01.png')">
+          <span class="badge">services</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/services</b> · four steps · priced</span>
+          <span class="sm-card__name">services</span>
+          <span class="sm-card__desc">every service · subscribe → sessions → projects → organizations · priced · consumer-obvious · book-able.</span>
+          <span class="sm-card__cta">browse services →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../depths/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-melt-01.png')">
+          <span class="badge">depths</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/depths</b></span>
+          <span class="sm-card__name">depths map</span>
+          <span class="sm-card__desc">same offerings · arranged by depth of engagement from surface to deep container.</span>
+          <span class="sm-card__cta">see depths →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../cases/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-corrupted-01.png')">
+          <span class="badge">cases</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/cases</b></span>
+          <span class="sm-card__name">cases · real work</span>
+          <span class="sm-card__desc">what FIELD has actually done · aggregated, anonymized telemetry from the judgment log.</span>
+          <span class="sm-card__cta">read cases →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 · CONTACT ═══ -->
+<section class="sm-stage s-contact" id="s-contact">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">04</div>
+      <div class="sm-stage-kicker">stage · contact · send a signal</div>
+      <h2>they decide to reach out.</h2>
+      <p class="stage-lead">one form. one intake. no forms-gauntlet · no 17-question qualifier. a signal gets sent · i respond within a day.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../send-a-signal/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-vaporwave-01.png')">
+          <span class="badge">signal</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/send-a-signal</b></span>
+          <span class="sm-card__name">send a signal</span>
+          <span class="sm-card__desc">the one contact form. wired to nocodb · ntfy · resend. i see it within minutes.</span>
+          <span class="sm-card__cta">open form →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../faq/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-bleed-01.png')">
+          <span class="badge">faq</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/faq</b></span>
+          <span class="sm-card__name">faq</span>
+          <span class="sm-card__desc">the real questions · pulled from wix · still the ones people actually ask.</span>
+          <span class="sm-card__cta">read faq →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 · CLIENT FLOW ═══ -->
+<section class="sm-stage s-flow" id="s-flow">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">05</div>
+      <div class="sm-stage-kicker">stage · client flow · after they say yes</div>
+      <h2>the custom engagement loop.</h2>
+      <p class="stage-lead">every client moves through the same 4 phases after signal → yes. ignition · fuse · flow · sync. nothing templated. shape emerges from the person.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../ignition/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-chromatic-01.png')">
+          <span class="badge">01 · ignition</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/ignition</b></span>
+          <span class="sm-card__name">01 · ignition</span>
+          <span class="sm-card__desc">intake. we scope the work together. state-reading · constraints · what you actually need.</span>
+          <span class="sm-card__cta">see phase →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../fuse/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-melt-01.png')">
+          <span class="badge">02 · fuse</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/fuse</b></span>
+          <span class="sm-card__name">02 · fuse</span>
+          <span class="sm-card__desc">agreement. scope · price · timeline · what i own · what you own.</span>
+          <span class="sm-card__cta">see phase →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../flow/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-scanlines-01.png')">
+          <span class="badge">03 · flow</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/flow</b></span>
+          <span class="sm-card__name">03 · flow</span>
+          <span class="sm-card__desc">the work. async voice · weekly checkpoints · the thing gets built.</span>
+          <span class="sm-card__cta">see phase →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../sync/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-pixelsort-01.png')">
+          <span class="badge">04 · sync</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/sync</b></span>
+          <span class="sm-card__name">04 · sync</span>
+          <span class="sm-card__desc">synthesis. handoff · docs · keys transferred · you own the system.</span>
+          <span class="sm-card__cta">see phase →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 · MEMBER ═══ -->
+<section class="sm-stage s-member" id="s-member">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">06</div>
+      <div class="sm-stage-kicker">stage · member · after purchase</div>
+      <h2>they're in the field now.</h2>
+      <p class="stage-lead">field base · field + voice · container subscribers land here. signal mode · diagnostic mode · palace mode · all behind wix auth.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../dashboard/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-datamosh-01.png')">
+          <span class="badge">members area</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/dashboard</b></span>
+          <span class="sm-card__name">member dashboard</span>
+          <span class="sm-card__desc">live state · history · palace view of your own memory. wix auth · n8n-wired.</span>
+          <span class="sm-card__cta">see dashboard →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../field-portal/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-datamosh-02.png')">
+          <span class="badge">free · live</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/field-portal</b></span>
+          <span class="sm-card__name">free field portal · live</span>
+          <span class="sm-card__desc">the real free reader. thermal-CRT state view · wired to n8n · no auth. the actual experience people get.</span>
+          <span class="sm-card__cta">enter portal →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 · OPEN SOURCE ═══ -->
+<section class="sm-stage s-oss" id="s-oss">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">07</div>
+      <div class="sm-stage-kicker">stage · open source · building in public</div>
+      <h2>the kitchen is open.</h2>
+      <p class="stage-lead">maddie is muse_shift's episodic-memory engine · now open source. mempalace is upstream · cinder-lexicon planned · trustmatch parked.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../open-source/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/governed/assets/maddie.png'); background-size: contain; background-color: #141114">
+          <span class="badge" style="color: #f5c87c; border-color: #f5c87c">maddie · v0.1.0</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/open-source</b> · v0.1.0-alpha</span>
+          <span class="sm-card__name">open source · maddie</span>
+          <span class="sm-card__desc">episodic-memory engine · 59k fingerprinted episodes · 13k emergent wings. v0.1.0-alpha.</span>
+          <span class="sm-card__cta" style="color: #f5c87c">meet maddie →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="https://github.com/MUSESHIFT/maddie/releases/tag/v0.1.0-alpha" target="_blank" rel="noopener">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/governed/assets/maddie.png'); background-size: contain; background-color: #141114">
+          <span class="badge" style="color: #f5c87c; border-color: #f5c87c">github ↗</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>github.com/MUSESHIFT/maddie</b></span>
+          <span class="sm-card__name">maddie on github ↗</span>
+          <span class="sm-card__desc">read the code. fork it. study it. the alpha release.</span>
+          <span class="sm-card__cta" style="color: #f5c87c">open github ↗</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../open-source/#future">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/governed/assets/maddie.png'); background-size: contain; background-color: #141114">
+          <span class="badge" style="color: #f5c87c; border-color: #f5c87c">roadmap</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/open-source#future</b></span>
+          <span class="sm-card__name">future drops</span>
+          <span class="sm-card__desc">mempalace upstream · cinder-lexicon · trustmatch-open. what's cooking.</span>
+          <span class="sm-card__cta" style="color: #f5c87c">see roadmap →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 · LEGAL ═══ -->
+<section class="sm-stage s-legal" id="s-legal">
+  <div class="sm-stage-inner">
+    <div class="sm-stage-label">
+      <div class="sm-stage-num">08</div>
+      <div class="sm-stage-kicker">stage · legal · the fine print</div>
+      <h2>the boring but necessary.</h2>
+      <p class="stage-lead">all pulled from the wix originals. measurement as armor. refusal is design. terms · privacy · data · sms · access · refund · 404.</p>
+    </div>
+    <div class="sm-cards">
+      <a class="sm-card" href="../terms/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-scanlines-01.png')">
+          <span class="badge">terms</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/terms</b></span>
+          <span class="sm-card__name">terms</span>
+          <span class="sm-card__desc">terms of service. what you're agreeing to when you use anything i make.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../privacy/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-scanlines-01.png')">
+          <span class="badge">privacy</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/privacy</b></span>
+          <span class="sm-card__name">privacy</span>
+          <span class="sm-card__desc">what data i collect · why · how long i keep it · how to delete.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../field-terms/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-scanlines-01.png')">
+          <span class="badge">field terms</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/field-terms</b></span>
+          <span class="sm-card__name">field terms</span>
+          <span class="sm-card__desc">specific to FIELD subscriptions. sms frequency · cancellation · billing.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../data-use/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-corrupted-02.png')">
+          <span class="badge">data use</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/data-use</b></span>
+          <span class="sm-card__name">data use</span>
+          <span class="sm-card__desc">what happens to your signal data. what i do · don't do · never do.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../sms-opt-in/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/cinder-corrupted-01.png')">
+          <span class="badge">sms opt-in</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/sms-opt-in</b></span>
+          <span class="sm-card__name">sms opt-in</span>
+          <span class="sm-card__desc">explicit sms consent page. twilio compliance. opt in · opt out · clear.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../accessibility/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/chrome-bleed-01.png')">
+          <span class="badge">access</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/accessibility</b></span>
+          <span class="sm-card__name">accessibility</span>
+          <span class="sm-card__desc">access statement. ongoing commitments. what's imperfect · what's in progress.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../refund/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-corrupted-01.png')">
+          <span class="badge">refund</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/refund</b></span>
+          <span class="sm-card__name">refund policy</span>
+          <span class="sm-card__desc">when refunds happen · when they don't · how to ask.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+      <a class="sm-card" href="../404/">
+        <div class="sm-card__thumb" style="background-image: url('/museshift-preview/muse-assets/glitched/logo-rgbsplit-01.png')">
+          <span class="badge">404</span>
+        </div>
+        <div class="sm-card__body">
+          <span class="sm-card__path"><b>/404</b></span>
+          <span class="sm-card__name">404 page</span>
+          <span class="sm-card__desc">the catch-all for broken paths. also governed · also styled.</span>
+          <span class="sm-card__cta">open →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOT ═══ -->
+<div class="sm-foot">
+  muse_shift.llc · massachusetts · 2025 ·
+  <a href="../">home</a> ·
+  <a href="../services/">services</a> ·
+  <a href="../send-a-signal/">signal</a> ·
+  <a class="ossl" href="../open-source/">open source</a>
+</div>
+
+</body>
+</html>

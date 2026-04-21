@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · open source · maddie v0.1.0-alpha</title>
+<link rel="icon" type="image/png" href="/museshift-preview/governed/assets/maddie.png">
+<link rel="stylesheet" href="../shared.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --butter: #f5c87c; }
+  .os-page { min-height: 100vh; }
+
+  .os-hero {
+    position: relative; padding: 100px 24px 120px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(245,200,124,0.15), transparent 55%),
+      radial-gradient(ellipse at 30% 80%, rgba(255,90,10,0.12), transparent 55%),
+      var(--paper);
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .os-hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+  @media (max-width: 880px) { .os-hero-inner { grid-template-columns: 1fr; } }
+
+  .os-hero .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--butter); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 14px;
+  }
+  .os-hero h1 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(48px, 8vw, 120px); line-height: 0.9;
+    color: var(--ink); max-width: 12ch; margin-bottom: 20px; text-wrap: balance;
+  }
+  .os-hero h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--butter); color: var(--deep-purple); padding: 0 12px; letter-spacing: -0.01em;
+  }
+  .os-hero .sub { font-family: var(--mono); font-size: 14px; color: var(--ink); line-height: 1.75; max-width: 52ch; margin-bottom: 28px; }
+  .os-hero .sub b { background: var(--butter); color: var(--deep-purple); padding: 0 4px; }
+
+  .release-badge {
+    display: inline-flex; gap: 10px; align-items: center;
+    padding: 10px 16px; border: 2px solid var(--butter);
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--butter); background: rgba(245,200,124,0.08); margin-bottom: 10px;
+  }
+  .release-badge::before { content: '●'; font-size: 8px; animation: blink 1.6s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  .gh-cta {
+    display: inline-flex; gap: 10px; align-items: center;
+    padding: 16px 24px; background: var(--butter); color: var(--deep-purple);
+    font-family: var(--display); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 2px solid var(--ink); text-decoration: none; box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .gh-cta:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+
+  .hero-cookie {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-cookie .main-cookie {
+    width: min(340px, 85%); height: auto;
+    filter: drop-shadow(8px 8px 0 var(--ink)) drop-shadow(0 0 40px rgba(245,200,124,0.5));
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  /* ─── section: what she is ─── */
+  .os-what {
+    padding: 80px 24px; border-bottom: 1px solid var(--chrome-mid);
+    background: var(--paper-cool);
+    position: relative;
+  }
+  .os-what-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+  @media (max-width: 880px) { .os-what-inner { grid-template-columns: 1fr; } }
+  .os-what .kicker {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--thermal-hot); border-top: 2px solid currentColor; padding-top: 8px; display: inline-block; margin-bottom: 10px;
+  }
+  .os-what h2 { font-family: var(--serif); font-style: italic; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; color: var(--ink); text-wrap: balance; }
+  .os-what p { font-family: var(--mono); font-size: 13px; line-height: 1.85; color: var(--ink); margin-bottom: 18px; }
+  .os-what p b { color: var(--butter); }
+  .os-what ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .os-what li {
+    font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--ink); padding: 10px 14px;
+    border-left: 3px solid var(--butter); background: rgba(245,200,124,0.04);
+  }
+  .os-what li b { color: var(--butter); }
+
+  /* ─── stats · what maddie actually does ─── */
+  .stats-section {
+    padding: 90px 24px; border-bottom: 1px solid var(--chrome-mid);
+    background: linear-gradient(180deg, var(--paper), var(--paper-cool));
+  }
+  .stats-inner { max-width: 1100px; margin: 0 auto; }
+  .stats-header { margin-bottom: 40px; }
+  .stats-header .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--butter); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 10px; }
+  .stats-header h2 { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; color: var(--ink); max-width: 22ch; text-wrap: balance; }
+  .stats-header h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--butter); color: var(--deep-purple); padding: 0 8px; font-size: 0.88em; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; background: var(--chrome-mid); border: 1px solid var(--chrome-mid); }
+  .stat {
+    background: var(--paper); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stat-n { font-family: var(--crt); font-size: 52px; line-height: 0.88; color: var(--butter); letter-spacing: 0.02em; }
+  .stat-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+  .stat-desc { font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--ink-soft); }
+
+  /* ─── future drops ─── */
+  .future {
+    padding: 80px 24px; background: var(--paper); border-bottom: 1px solid var(--chrome-mid);
+  }
+  .future-inner { max-width: 900px; margin: 0 auto; }
+  .future h2 { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; color: var(--ink); margin-bottom: 22px; max-width: 24ch; }
+  .future h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0 8px; font-size: 0.88em; }
+  .future-list { display: flex; flex-direction: column; gap: 14px; }
+  .future-item {
+    border: 1px dashed var(--chrome-mid); padding: 18px 22px;
+    display: grid; grid-template-columns: 120px 1fr auto; gap: 18px; align-items: baseline;
+  }
+  @media (max-width: 720px) { .future-item { grid-template-columns: 1fr; gap: 6px; } }
+  .future-name { font-family: var(--display); font-size: 14px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--butter); }
+  .future-desc { font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--ink); }
+  .future-status { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); text-align: right; }
+
+  /* ─── foot ─── */
+  .os-foot { padding: 60px 24px 80px; background: var(--paper-cool); }
+  .os-foot-inner { max-width: 900px; margin: 0 auto; }
+  .os-foot h3 { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); margin-bottom: 14px; }
+  .os-foot p { font-family: var(--mono); font-size: 13px; color: var(--ink); line-height: 1.85; }
+  .os-foot a { color: var(--butter); }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body class="os-page">
+
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT · open source</span>
+  <a href="../" class="back" style="color: var(--butter)">← home</a>
+  <span class="sp" style="flex: 1"></span>
+  <span class="live" style="color: var(--butter)">● maddie · <span id="liveTs">—</span></span>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="os-hero">
+  <div class="os-hero-inner">
+    <div>
+      <div class="kicker">signal · open source · v0.1.0-alpha</div>
+      <h1>meet <em>MADDIE</em>.</h1>
+      <p class="sub">
+        maddie is <b>muse_shift's episodic-memory engine</b> · now open source. she fingerprints · clusters · and holds the episodes that make a mempalace feel alive. <b>CINDER runs on her.</b> every mempalace buildout is built on her. free to fork · free to read · free to study.
+      </p>
+      <div class="release-badge">v0.1.0-alpha · shipped 2026-04</div>
+      <br>
+      <a class="gh-cta" href="https://github.com/MUSESHIFT/maddie/releases/tag/v0.1.0-alpha" target="_blank" rel="noopener">read the code on github →</a>
+    </div>
+    <div class="hero-cookie">
+      <img class="main-cookie" src="/museshift-preview/governed/assets/maddie.png" alt="maddie">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHAT SHE IS ═══ -->
+<section class="os-what">
+  <div class="os-what-inner">
+    <div>
+      <div class="kicker">signal · what</div>
+      <h2>episodic memory · for the systems that need to remember <em style="font-style: normal; font-family: var(--display); font-size: 0.92em; text-transform: uppercase; background: var(--butter); color: var(--deep-purple); padding: 0 8px;">YOU</em>.</h2>
+    </div>
+    <div>
+      <p>maddie is named after the madeleine · the little french cookie that made proust remember. she does what a madeleine does · you dip her in something, and a whole world opens up.</p>
+      <p>technically · she takes journal entries, check-ins, text messages, voice memos, any time-stamped signal · and turns them into <b>episodes</b>. she fingerprints the repeating ones. she notices the emergent ones. she clusters them into <b>rooms</b> · named, searchable, retrievable by cue.</p>
+      <ul>
+        <li><b>59k fingerprinted episodes</b> in the reference corpus (CINDER's own log)</li>
+        <li><b>13k emergent wings</b> · patterns that surfaced without being asked for</li>
+        <li><b>multi-membership</b> · one episode lives in many rooms at once</li>
+        <li><b>cue retrieval</b> · search by feeling, not by keyword</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ STATS ═══ -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="stats-header">
+      <div class="kicker">signal · what maddie has done</div>
+      <h2>from one body's corpus · the <em>REFERENCE</em> run.</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">episodes fingerprinted</div>
+        <div class="stat-n">59k</div>
+        <div class="stat-desc">every distinct event, signal, check-in from CINDER's own log, hashed + indexed for retrieval.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">emergent wings</div>
+        <div class="stat-n">13k</div>
+        <div class="stat-desc">patterns she surfaced without being asked · clusters that became rooms without prompting.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">version</div>
+        <div class="stat-n">0.1.0</div>
+        <div class="stat-desc">alpha · shipping into the open. api surface will shift. breaking changes likely through v0.x.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">license</div>
+        <div class="stat-n">OSS</div>
+        <div class="stat-desc">open source · fork, audit, study. attribution appreciated · not required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FUTURE DROPS ═══ -->
+<section class="future">
+  <div class="future-inner">
+    <h2>future <em>DROPS</em> · building in public.</h2>
+    <div class="future-list">
+      <div class="future-item">
+        <div class="future-name">maddie</div>
+        <div class="future-desc">episodic-memory engine · fingerprinting + emergent clustering + cue retrieval. <a href="https://github.com/MUSESHIFT/maddie/releases/tag/v0.1.0-alpha" target="_blank" style="color: var(--butter);">v0.1.0-alpha on github ↗</a></div>
+        <div class="future-status">live · alpha</div>
+      </div>
+      <div class="future-item">
+        <div class="future-name">mempalace</div>
+        <div class="future-desc">the reader. a milla-jovovich-originated open-source palace viewer that muse_shift extends. our addon layer is maddie.</div>
+        <div class="future-status">upstream · active</div>
+      </div>
+      <div class="future-item">
+        <div class="future-name">cinder-lexicon</div>
+        <div class="future-desc">the vocabulary engine CINDER uses to name colors, states, and rooms. planned release later this year.</div>
+        <div class="future-status">planned</div>
+      </div>
+      <div class="future-item">
+        <div class="future-name">trustmatch · methodology</div>
+        <div class="future-desc">the 8-dimension behavioral framework, with citations. proprietary today · doctrine eventually.</div>
+        <div class="future-status">parked · ip first</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOT ═══ -->
+<section class="os-foot">
+  <div class="os-foot-inner">
+    <h3>questions · collaborations · bug reports</h3>
+    <p>
+      open an issue on <a href="https://github.com/MUSESHIFT/maddie" target="_blank">github.com/MUSESHIFT/maddie</a><br>
+      or email <a href="mailto:be@museshift.com">be@museshift.com</a><br>
+      want maddie set up for you? <a href="../services/#projects">mempalace buildout</a> on the services page.
+    </p>
+  </div>
+</section>
+
+<footer class="foot" style="background: linear-gradient(180deg, rgba(10,9,8,0.9), rgba(5,4,3,0.97)), url('/museshift-preview/muse-assets/glitched/logo-melt-01.png') center/cover no-repeat;">
+  <div class="foot-inner">
+    <h2>the signal stays with the <em>SOURCE</em>.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a> ·
+      <a href="../">home</a> ·
+      <a href="../services/">services</a> ·
+      <a href="../doctrine/">doctrine</a> ·
+      <a href="https://github.com/MUSESHIFT/maddie" target="_blank">github ↗</a>
+    </div>
+    <div class="col">
+      <b>muse_shift llc</b> · massachusetts · incorporated november 2025.
+    </div>
+  </div>
+</footer>
+
+<script>
+function tick(){const d=new Date();const pad=n=>String(n).padStart(2,'0');const el=document.getElementById('liveTs');if(el)el.textContent=d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())+'Z';}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

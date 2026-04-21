@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · FIELD member dashboard
+  ───────────────────────────────────
+  rebuilt 2026-04-21 from vercel snapshot
+  (/root/data/field-dashboard-vercel-snapshot/) preserving
+  100 % of the live features, re-skinned in the governed
+  register (black ground · cream ink · chrome frame ·
+  LED · scanlines · CRT readouts).
+
+  4-screen auth flow · signal / diagnostic / palace mode tabs ·
+  stats · recent history · palace overview + feed + room views
+  (overview, timeline, state arc, entities, rooms, room detail
+  with timeline + phrases + entities + drawer list + forget).
+
+  auth:
+    primary   · postMessage from Wix parent iframe (email + subscriber_id)
+    fallback  · GET /api/me (museshift-pulse, port 3858, via nginx)
+    demo      · ?demo=1 query param
+
+  endpoints (primary):
+    POST https://n8n.museshift.com/webhook/field-web
+    POST https://n8n.museshift.com/webhook/field-dashboard
+    POST https://n8n.museshift.com/webhook/field-palace
+
+  endpoints (fallback · same-origin):
+    GET  ../../api/me            → member profile
+    GET  ../../api/me/state      → current state
+    GET  ../../api/me/pulse      → 24h + 30d activity
+    GET  ../../api/me/checkins   → last N check-ins
+    GET  ../../api/me/rhythm     → rhythm fingerprint
+    POST ../../api/me/delete     → data deletion request
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FIELD · your instrument · dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ──────────────────────── TOP NAV ──────────────────────── -->
+  <nav class="topnav">
+    <span class="loc">MUSESHIFT · FIELD</span>
+    <span class="sep">·</span>
+    <span id="topnav-live" class="live">instrument online</span>
+    <span class="sep">·</span>
+    <span>signed in as <span id="topnav-user" class="user-name">—</span></span>
+    <span class="spacer"></span>
+    <span id="topnav-ts" style="font-family: var(--crt); color: var(--chrome-mid); font-size: 14px;">—</span>
+    <a href="../">&larr; home</a>
+    <a href="../states/">states</a>
+    <a href="#" id="signOut">sign out</a>
+  </nav>
+
+  <!-- ──────────────────────── LOADING ──────────────────────── -->
+  <div id="loading" class="screen active">
+    <div class="loading-text">loading field…</div>
+  </div>
+
+  <!-- ──────────────────── AUTH REQUIRED (401) ──────────────── -->
+  <div id="auth-required" class="screen">
+    <div class="auth-message">
+      <div class="kicker">not signed in</div>
+      <h1>FIELD</h1>
+      <p>please log in to your museshift account to read your instrument. auth is handled by museshift.com · this dashboard only reads your signal.</p>
+      <a href="https://www.museshift.com/members-area/my/my-account" class="btn">log in</a>
+      <a class="btn ghost" href="?demo=1" style="margin-left: 10px;">or · preview demo</a>
+    </div>
+  </div>
+
+  <!-- ─────────────────── NOT SUBSCRIBED (402) ──────────────── -->
+  <div id="not-subscribed" class="screen">
+    <div class="auth-message">
+      <div class="kicker">subscribers only</div>
+      <h1>FIELD</h1>
+      <p>FIELD is available to subscribers only. pick a plan to get your somatic instrument live · you'll be back in the panel in under a minute.</p>
+      <a href="https://www.museshift.com/pricing-plans/sub" class="btn">subscribe</a>
+    </div>
+  </div>
+
+  <!-- ──────────────────────── DASHBOARD ────────────────────── -->
+  <div id="dashboard" class="screen">
+    <main class="shell">
+
+      <!-- welcome bar (member + current glyph) -->
+      <section class="welcome">
+        <div>
+          <div class="kicker">FIELD · you · right now</div>
+          <h1>welcome back, <em id="welcome-first-name">—</em>.
+            <span id="user-name" class="user-name hidden"></span>
+          </h1>
+          <p class="sub">your body is currently reading as <b id="welcome-state">—</b>.</p>
+          <p id="demo-banner" class="demo-banner hidden">· demo mode · not your real data ·</p>
+          <p id="offline-banner" class="offline-banner hidden">instrument offline · reconnecting. cached view below.</p>
+        </div>
+        <div class="current-glyph" id="current-glyph">◌</div>
+      </section>
+
+      <!-- current state card -->
+      <section class="state-card">
+        <header class="state-card-header">
+          <span class="led"></span>
+          <span>current_state · live</span>
+          <span class="sp"></span>
+          <span class="ts" id="state-ts">—</span>
+        </header>
+        <div class="state-card-body">
+          <div class="state-label">CURRENT STATE</div>
+          <div id="current-state" class="state-name">—</div>
+          <div id="state-description" class="state-desc"></div>
+        </div>
+      </section>
+
+      <!-- mode tabs · signal / diagnostic / palace -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="signal">signal</button>
+        <button class="mode-tab" data-mode="diagnostic">diagnostic</button>
+        <button class="mode-tab" data-mode="palace">palace</button>
+      </div>
+
+      <!-- signal mode · just say whatever -->
+      <section id="signal-mode" class="mode-content active">
+        <div class="panel">
+          <header class="panel-header">
+            <span class="led"></span>
+            <span>signal · ambient channel</span>
+            <span class="sp"></span>
+            <span class="ts">POST /field-web</span>
+          </header>
+          <div class="panel-body">
+            <div class="signal-input">
+              <textarea id="signal-text" placeholder="what's on your mind? one sentence is enough." rows="2"></textarea>
+              <button id="send-signal" class="btn">send signal</button>
+            </div>
+            <div id="echo-container" class="echo-container hidden">
+              <div class="echo-label">// ECHO</div>
+              <div id="echo-text" class="echo-text"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- diagnostic mode · state analyzer -->
+      <section id="diagnostic-mode" class="mode-content">
+        <div class="panel">
+          <header class="panel-header">
+            <span class="led hot"></span>
+            <span>diagnostic · state analyzer</span>
+            <span class="sp"></span>
+            <span class="ts">POST /field-web</span>
+          </header>
+          <div class="panel-body">
+            <div class="signal-input">
+              <textarea id="diagnostic-text" placeholder="describe your current state in detail · body, mood, tempo, thought loops…" rows="3"></textarea>
+              <button id="run-diagnostic" class="btn btn-diag">run diagnostic</button>
+            </div>
+
+            <div id="diagnostic-result" class="diagnostic-result hidden">
+              <div class="result-box">
+                <div class="result-head">
+                  <span id="diag-glyph" class="glyph">◎</span>
+                  <span id="diag-state" class="diag-state-name">—</span>
+                  <span id="diag-phase" class="state-phase"></span>
+                </div>
+              </div>
+
+              <div id="diag-boxes" class="diag-boxes">
+                <!-- populated by dashboard.js -->
+              </div>
+
+              <div class="data-box">
+                <div class="data-head">// ECHO</div>
+                <div id="diag-echo" class="data-body"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- palace mode · memory feed + analytics (BIG) -->
+      <section id="palace-mode" class="mode-content">
+        <div class="panel">
+          <header class="panel-header">
+            <span class="led"></span>
+            <span>palace · your filed drawers</span>
+            <span class="sp"></span>
+            <span class="ts">POST /field-palace</span>
+          </header>
+          <div class="panel-body">
+
+            <div id="palace-loading" class="palace-loading">loading your palace…</div>
+
+            <!-- overview · palace-wide analytics -->
+            <div id="palace-overview" class="palace-overview hidden">
+              <p class="palace-hero">
+                <strong id="palace-total">0</strong> drawers
+                from <span id="palace-date-from">—</span> to <span id="palace-date-to">—</span>
+                · peak <span id="palace-peak">—</span>
+              </p>
+
+              <div class="palace-analytic-block">
+                <div class="palace-block-label">rhythm</div>
+                <div id="palace-timeline" class="palace-timeline"></div>
+              </div>
+
+              <div class="palace-analytic-block" id="palace-state-arc-block">
+                <div class="palace-block-label">state arc</div>
+                <div id="palace-state-arc" class="palace-state-arc"></div>
+              </div>
+
+              <div class="palace-analytic-block">
+                <div class="palace-block-label">who / what keeps coming up</div>
+                <div id="palace-entities" class="palace-entities"></div>
+              </div>
+
+              <div class="palace-analytic-block">
+                <div class="palace-block-label">rooms</div>
+                <div id="palace-rooms" class="palace-rooms"></div>
+              </div>
+
+              <p class="palace-footer">
+                your messages + field's replies, nothing else. only you can see this.
+                press forget on any drawer to have field stop seeing it by tomorrow.
+              </p>
+            </div>
+
+            <!-- feed-only view · small wings (less than threshold) -->
+            <div id="palace-feed" class="palace-feed hidden">
+              <p class="palace-hero">
+                <strong id="palace-feed-total">0</strong> drawers filed so far · not enough yet to sort into rooms.
+              </p>
+              <div id="palace-feed-drawers" class="palace-drawers"></div>
+            </div>
+
+            <!-- room view · one theme, analytic -->
+            <div id="palace-room" class="palace-room hidden">
+              <p class="palace-back"><a id="palace-back" href="#">← overview</a></p>
+              <h3 id="palace-room-label" class="palace-room-label">—</h3>
+              <p id="palace-room-narrative" class="palace-narrative"></p>
+
+              <div class="palace-analytic-block">
+                <div class="palace-block-label">when</div>
+                <div id="palace-room-timeline" class="palace-timeline"></div>
+              </div>
+
+              <div class="palace-analytic-block" id="palace-room-phrases-block">
+                <div class="palace-block-label">phrases that recur</div>
+                <div id="palace-room-phrases" class="palace-phrases"></div>
+              </div>
+
+              <div class="palace-analytic-block" id="palace-room-entities-block">
+                <div class="palace-block-label">mentioned in this room</div>
+                <div id="palace-room-entities" class="palace-entities"></div>
+              </div>
+
+              <details class="palace-drawers-details">
+                <summary>show all <span id="palace-room-count">0</span> drawers</summary>
+                <div id="palace-room-drawers" class="palace-drawers"></div>
+              </details>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- stats -->
+      <section class="stats-section">
+        <h2>STATS</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span id="stat-signals" class="stat-value">0</span>
+            <span class="stat-label">signals</span>
+          </div>
+          <div class="stat">
+            <span id="stat-days" class="stat-value">0</span>
+            <span class="stat-label">days</span>
+          </div>
+          <div class="stat">
+            <span id="stat-patterns" class="stat-value">0</span>
+            <span class="stat-label">patterns</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- history -->
+      <section class="history-section">
+        <h2>RECENT</h2>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- footer -->
+      <footer class="footer">
+        <div>
+          FIELD by <a href="https://www.museshift.com" target="_blank" rel="noopener">museshift</a> ·
+          <a href="../privacy/">privacy</a> ·
+          <a href="../terms/">terms</a> ·
+          <a href="../data-use/">data use</a> ·
+          <a href="../accessibility/">a11y</a>
+        </div>
+        <div id="gen-ts">—</div>
+      </footer>
+
+    </main>
+  </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

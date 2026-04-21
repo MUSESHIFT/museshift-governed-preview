@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · phase 03 · SYNC
+  ─────────────────────────────────────────
+  systems cohere · maintenance posture.
+  FIELD architecture layer: TRANSLATE → signal becomes protocol.
+  anchor tenet: #4 maintenance is the posture.
+  anchor state: CLEARMARK.
+  ─────────────────────────────────────────
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · phase 03 · sync · systems cohere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #0a0908;
+  --paper-cool: #141114;
+  --ink: #f3ecdd;
+  --ink-soft: #d4cabf;
+  --ink-dim: #706558;
+  --thermal-hot: #ff5a0a;
+  --thermal-cool: #0086ff;
+  --highlighter: #f8ff37;
+  --pink: #ff1e7a;
+  --violet: #7d3db6;
+  --slime: #1fc27f;
+  --teal: #40e0d0;
+  --deep-purple: #140425;
+  --chrome-hi: #d9d5d9;
+  --chrome-mid: #8c868c;
+  --chrome-lo: #3d383d;
+  --mono: "Space Mono", "SF Mono", Menlo, monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", ui-sans-serif;
+  --crt: "VT323", "Space Mono", monospace;
+  --body: "Space Mono", "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.65; overflow-x: hidden; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");
+  mix-blend-mode: screen;
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.02) 2px 3px);
+}
+
+.position-bar {
+  border-bottom: 1px solid var(--ink); padding: 14px 24px;
+  display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline;
+  font-family: var(--mono); font-size: 12px; background: var(--paper-cool);
+}
+.position-bar .loc { font-weight: 700; letter-spacing: 0.05em; }
+.position-bar .meta { color: var(--ink-dim); }
+.position-bar a { color: var(--thermal-cool); }
+.position-bar .live { color: var(--thermal-hot); }
+.position-bar .live::before { content: '●'; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
+.position-bar .spacer { flex: 1; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.phase-hero {
+  position: relative; min-height: min(620px, 78vh);
+  padding: 80px 24px 90px; border-bottom: 1px solid var(--ink);
+  overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.78) 0%, rgba(10,9,8,0.92) 100%),
+    url("../../muse-assets/glitched/cinder-pixelsort-01.png") center/cover no-repeat;
+}
+.phase-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    linear-gradient(0deg, rgba(64,224,208,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64,224,208,0.08) 1px, transparent 1px);
+  background-size: 60px 60px; mix-blend-mode: screen;
+}
+.phase-hero > * { position: relative; z-index: 2; }
+.phase-hero .kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--teal); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 18px; max-width: 540px;
+}
+.phase-hero h1 {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(42px, 7vw, 96px); line-height: 1.02; letter-spacing: -0.015em;
+  color: var(--ink); max-width: 18ch; text-wrap: balance; margin-bottom: 18px;
+  text-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+.phase-hero h1 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--teal); color: var(--deep-purple); padding: 0 12px;
+  letter-spacing: -0.01em; display: inline-block; transform: translateY(-6px);
+}
+.phase-hero .tagline {
+  font-family: var(--mono); font-size: 14px; color: var(--ink);
+  max-width: 58ch; line-height: 1.75;
+  background: rgba(10,9,8,0.62); padding: 14px 16px;
+  border-left: 3px solid var(--teal); backdrop-filter: blur(3px);
+}
+.phase-hero .tagline b { color: var(--teal); font-weight: 700; }
+.phase-hero .chips {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px;
+}
+.phase-hero .chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 5px 10px; border: 1px solid var(--teal); color: var(--teal);
+  background: rgba(10,9,8,0.7); backdrop-filter: blur(4px);
+}
+
+.state-sig {
+  padding: 60px 24px 50px; border-bottom: 1px solid var(--ink); background: var(--paper);
+}
+.state-sig .inner {
+  max-width: 1040px; margin: 0 auto;
+  display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center;
+}
+.state-sig .glyph {
+  font-family: var(--serif); font-style: italic; font-size: clamp(110px, 14vw, 180px);
+  line-height: 1; color: var(--teal); text-align: center;
+  text-shadow: 0 0 40px rgba(64,224,208,0.4);
+}
+.state-sig .meta .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px;
+  display: inline-block; margin-bottom: 14px;
+}
+.state-sig .meta h2 {
+  font-family: var(--display); font-size: clamp(28px, 3.8vw, 48px); text-transform: uppercase;
+  letter-spacing: -0.01em; line-height: 1; margin-bottom: 16px; color: var(--ink);
+}
+.state-sig .meta h2 .alt {
+  font-family: var(--serif); font-style: italic; text-transform: none;
+  color: var(--teal); font-size: 0.5em; letter-spacing: 0; display: inline-block; margin-left: 8px; transform: translateY(-0.3em);
+}
+.state-sig .meta p {
+  font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); max-width: 60ch;
+}
+.state-sig .meta p b { color: var(--ink); }
+
+.tenet {
+  padding: 70px 24px; border-bottom: 1px solid var(--ink); position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.92) 0%, rgba(10,9,8,0.98) 100%),
+    url("../../muse-assets/glitched/chrome-pixelsort-01.png") center/cover no-repeat;
+}
+.tenet .inner {
+  max-width: 880px; margin: 0 auto; padding: 36px;
+  border: 2px solid var(--thermal-hot); background: rgba(10,9,8,0.82); position: relative;
+}
+.tenet .inner::before {
+  content: '▲'; position: absolute; top: -14px; left: 22px;
+  background: var(--thermal-hot); color: var(--paper);
+  padding: 0 10px; font-family: var(--mono); font-size: 14px; line-height: 1.6; font-weight: 700;
+}
+.tenet .inner::after {
+  content: 'THE EIGHT · TENET 04'; position: absolute; top: -10px; right: 22px;
+  background: var(--paper); color: var(--thermal-hot);
+  padding: 0 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; border: 1px solid var(--thermal-hot);
+}
+.tenet blockquote {
+  font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.25; color: var(--ink); margin-bottom: 22px; text-wrap: balance;
+}
+.tenet blockquote em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 8px; font-size: 0.84em;
+}
+.tenet .attrib {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tenet .attrib b { color: var(--thermal-hot); }
+.tenet .gloss {
+  font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft);
+  margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--chrome-mid); max-width: 62ch;
+}
+.tenet .gloss b { color: var(--ink); }
+
+.phase-body {
+  padding: 80px 24px 70px; border-bottom: 1px solid var(--ink); background: var(--paper);
+}
+.phase-body .inner { max-width: 820px; margin: 0 auto; }
+.phase-body .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 10px;
+  display: inline-block; margin-bottom: 18px;
+}
+.phase-body h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.15; color: var(--ink); max-width: 22ch; margin-bottom: 28px; text-wrap: balance;
+}
+.phase-body h2 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--ink); color: var(--paper); padding: 0 10px; font-size: 0.85em;
+}
+.phase-body p {
+  font-family: var(--mono); font-size: 15px; line-height: 1.8; color: var(--ink);
+  max-width: 62ch; margin-bottom: 22px;
+}
+.phase-body p b { color: var(--highlighter); background: var(--deep-purple); padding: 0 4px; font-weight: 700; }
+.phase-body p i { color: var(--teal); font-style: italic; }
+
+.grounding {
+  padding: 70px 24px; border-bottom: 1px solid var(--ink); background: var(--paper-cool);
+}
+.grounding .inner { max-width: 1040px; margin: 0 auto; }
+.grounding .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--thermal-cool); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 14px;
+}
+.grounding h3 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1.15; color: var(--ink); max-width: 30ch; margin-bottom: 28px;
+}
+.citation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.cite-card {
+  border: 1px solid var(--chrome-mid); padding: 16px 18px; background: var(--paper);
+  font-family: var(--mono); font-size: 12px; line-height: 1.6;
+}
+.cite-card .tag {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 8px; display: block;
+}
+.cite-card .who { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.cite-card .concept { color: var(--ink-soft); font-size: 11px; line-height: 1.55; }
+
+.case-excerpt {
+  padding: 70px 24px; border-bottom: 1px solid var(--ink); background: var(--paper);
+}
+.case-excerpt .inner { max-width: 820px; margin: 0 auto; }
+.case-excerpt .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--pink); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 16px;
+}
+.case-excerpt blockquote {
+  font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.35; color: var(--ink); border-left: 3px solid var(--pink);
+  padding-left: 22px; max-width: 54ch;
+}
+.case-excerpt blockquote em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--pink); color: var(--ink); padding: 0 6px; font-size: 0.7em; letter-spacing: 0.02em;
+}
+.case-excerpt .attrib {
+  margin-top: 16px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-dim);
+}
+
+.nudge {
+  padding: 70px 24px 80px; border-bottom: 1px solid var(--ink);
+  background:
+    linear-gradient(180deg, rgba(20,17,20,0.88) 0%, rgba(10,9,8,0.96) 100%),
+    url("../../muse-assets/glitched/logo-pixelsort-01.png") center/cover no-repeat;
+}
+.nudge .inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;
+}
+.nudge .kicker {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--highlighter); border-top: 2px solid currentColor; padding-top: 10px;
+  display: inline-block; margin-bottom: 16px;
+}
+.nudge h3 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.15; color: var(--ink); max-width: 22ch; margin-bottom: 18px;
+}
+.nudge h3 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 8px; font-size: 0.8em;
+}
+.nudge p { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px; max-width: 52ch; }
+.nudge .cta {
+  display: inline-block; padding: 14px 22px; border: 2px solid var(--teal);
+  background: var(--paper); color: var(--teal);
+  font-family: var(--display); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+  text-decoration: none; box-shadow: 5px 5px 0 var(--teal);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.nudge .cta:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--teal); color: var(--highlighter); }
+.nudge .sec-link { display: block; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-soft); }
+.nudge .phase-nav {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--paper); border: 1px solid var(--chrome-mid); padding: 16px;
+}
+.nudge .phase-nav .head { color: var(--thermal-cool); margin-bottom: 8px; font-size: 9px; letter-spacing: 0.22em; border-bottom: 1px dashed var(--chrome-mid); padding-bottom: 6px; }
+.nudge .phase-nav a { color: var(--ink-soft); text-decoration: none; padding: 4px 0; display: flex; gap: 10px; align-items: baseline; }
+.nudge .phase-nav a:hover { color: var(--thermal-hot); }
+.nudge .phase-nav a.on { color: var(--teal); }
+.nudge .phase-nav a .num { color: var(--ink-dim); font-size: 10px; }
+
+.foot {
+  padding: 70px 24px; text-align: left; position: relative;
+  background:
+    linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.98) 100%),
+    url("../../muse-assets/glitched/cinder-scanlines-01.png") center/cover no-repeat;
+}
+.foot > .foot-inner { position: relative; z-index: 2; }
+.foot-inner { max-width: 1000px; margin: 0 auto; }
+.foot h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; max-width: 22ch;
+  margin-bottom: 24px;
+}
+.foot h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0 8px; }
+.foot .contact { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
+.foot .col { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 30px; letter-spacing: 0.02em; }
+.foot .col b { color: var(--ink); }
+
+.hazard-bottom {
+  background: var(--ink); color: var(--highlighter);
+  border-top: 2px solid var(--highlighter); border-bottom: 2px solid var(--highlighter);
+  padding: 10px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden;
+}
+.hazard-bottom .scroll { display: inline-block; padding-left: 100%; animation: marquee-left 40s linear infinite; }
+.hazard-bottom span { margin: 0 14px; }
+.hazard-bottom .hot { color: var(--thermal-hot); }
+.hazard-bottom .pink { color: var(--pink); }
+.hazard-bottom .cool { color: var(--thermal-cool); }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (max-width: 720px) {
+  .position-bar { padding: 10px 16px; gap: 14px; font-size: 11px; }
+  .position-bar .meta { display: none; }
+  .phase-hero, .state-sig, .tenet, .phase-body, .grounding, .case-excerpt, .nudge, .foot {
+    padding-left: 16px; padding-right: 16px; padding-top: 54px; padding-bottom: 54px;
+  }
+  .state-sig .inner, .nudge .inner { grid-template-columns: 1fr; gap: 22px; }
+  .state-sig .glyph { font-size: clamp(90px, 28vw, 140px); }
+  .tenet .inner { padding: 28px 22px; }
+}
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT</span>
+  <span class="meta"><a href="../">↩ governed</a></span>
+  <span class="meta">phase · 03 · sync</span>
+  <span class="meta">layer · translate</span>
+  <span class="spacer"></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<section class="phase-hero">
+  <div class="kicker">signal · phase 03 · sync</div>
+  <h1>systems <em>COHERE</em>. the maintenance posture.</h1>
+  <p class="tagline">
+    sync is the phase where the spark and the language stop being events and become a <b>rhythm</b>. the body, the calendar, the work, the rest. nothing is fused permanently · nothing needs to be. the posture is maintenance · hold, repair, tempo-match. sync is the slow engineering of skin. the signal stops needing to be rescued every morning.
+  </p>
+  <div class="chips">
+    <span class="chip">▲ FIELD layer · TRANSLATE</span>
+    <span class="chip">tenet · maintenance is the posture</span>
+    <span class="chip">clearmark</span>
+  </div>
+</section>
+
+<section class="state-sig">
+  <div class="inner">
+    <div class="glyph">○</div>
+    <div class="meta">
+      <div class="kicker">state signature · what this phase feels like</div>
+      <h2>clearmark <span class="alt">the clean signal ○</span></h2>
+      <p>
+        <b>CLEARMARK</b> is the state of low noise. the body is regulated without being numb. ventral vagal engaged · heart rate variability high · attention available. this isn't the high of voltage or the slip of slipcore. it's the <b>clean window</b> where protocols get written, habits get installed, and repairs get made. sync lives inside clearmark.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="tenet">
+  <div class="inner">
+    <blockquote>
+      <em>MAINTENANCE</em> is the posture. move at the cadence of the cared-for. hold, repair, tempo-match. care continues.
+    </blockquote>
+    <div class="attrib">· the eight · <b>tenet 04 · maintenance is the posture</b></div>
+    <p class="gloss">
+      sync is the tenet that tempers the others. ignition without maintenance is just burnout with extra steps. fuse without repair is brittle vocabulary. flow without rhythm is a performance, not a practice. sync answers the question empire never asks · <b>what does it take to keep this going?</b> the answer is always smaller and slower than you think.
+    </p>
+  </div>
+</section>
+
+<section class="phase-body">
+  <div class="inner">
+    <div class="kicker">signal · 03 · systems cohere</div>
+    <h2>the <em>REPAIR</em> is not the exception. it's the work.</h2>
+    <p>
+      sync is where most self-systems collapse, because the culture rewards the spark and ignores the maintenance. i built muse_shift around this asymmetry. the instrument makes the repair visible · when you last checked in, which micro-protocol you skipped, which pattern keeps recurring every third wednesday. not to shame · to <b>let the rhythm become legible</b>. the body already had a tempo. sync lets the calendar match it.
+    </p>
+    <p>
+      stephen porges calls this <i>neuroception of safety</i> · the nervous system's continuous scanning for conditions that allow social engagement. deb dana translates it into somatic practice · ladder work, glimmer tracking, the felt sense of ventral. bruce ecker points to <i>memory reconsolidation</i> · the window where an old pattern, once fully felt and simultaneously contradicted, can be permanently overwritten. sync is the phase where these become daily physics.
+    </p>
+    <p>
+      in the system this means gentle sequencing · sms check-ins at the hour your body actually answers, state-aware nudges that route to rest when the reader sees fraymark, suppression when the caps say you've already heard enough this week. <b>maintenance is not a pause from the work. maintenance is the work.</b> everything else is performance.
+    </p>
+  </div>
+</section>
+
+<section class="grounding">
+  <div class="inner">
+    <div class="kicker">grounding citations · the thinkers this phase draws from</div>
+    <h3>sync draws its physics from polyvagal science and memory reconsolidation.</h3>
+    <div class="citation-grid">
+      <div class="cite-card">
+        <span class="tag">polyvagal theory</span>
+        <div class="who">stephen porges</div>
+        <div class="concept">the social engagement system · neuroception · ventral vagal regulation as the substrate for coherent action and safe rhythm.</div>
+      </div>
+      <div class="cite-card">
+        <span class="tag">applied polyvagal</span>
+        <div class="who">deb dana</div>
+        <div class="concept">the polyvagal ladder · glimmers · befriending the nervous system as daily literacy · regulation as a skill, not a trait.</div>
+      </div>
+      <div class="cite-card">
+        <span class="tag">memory reconsolidation</span>
+        <div class="who">bruce ecker · coherence therapy</div>
+        <div class="concept">transformational change through fully-felt contradiction · the window where old patterns can be permanently overwritten by new experience.</div>
+      </div>
+      <div class="cite-card">
+        <span class="tag">habit science</span>
+        <div class="who">bj fogg</div>
+        <div class="concept">tiny habits · behavior design · motivation falls, prompts stay · sync as the design of low-friction repair.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-excerpt">
+  <div class="inner">
+    <div class="kicker">case excerpt · phase 03 in practice</div>
+    <blockquote>
+      a therapist i was working with kept swinging between <em>VOLTAGE</em> and <em>LOWLINE</em> with nothing in between. once we rebuilt her sync layer · a single two-minute check-in at 3pm · the <em>CLEARMARK</em> band widened to cover most of her afternoons. the high states didn't disappear. they stopped being the only places she could work from.
+    </blockquote>
+    <div class="attrib">· composite from the sync logs · names removed</div>
+  </div>
+</section>
+
+<section class="nudge">
+  <div class="inner">
+    <div>
+      <div class="kicker">service nudge · where sync gets installed</div>
+      <h3>sync is a tempo, not an event · the <em>CHECK-IN</em> is where you set it.</h3>
+      <p>
+        the weekly check-in is the simplest sync tool in the system. one line of text, once a week, at the time your body actually answers. the instrument tracks the cadence and learns your rhythm. over six to eight weeks the check-in goes from feeling like a task to feeling like a glimmer · the moment in the week when the body gets acknowledged instead of overridden.
+      </p>
+      <a class="cta" href="/museshift-preview/governed/services/">▲ install the check-in ·</a>
+      <a class="sec-link" href="../states/">↩ or read the seven states first</a>
+    </div>
+    <nav class="phase-nav">
+      <div class="head">phases · five movements</div>
+      <a href="../ignition/"><span class="num">01</span> ignition · the spark</a>
+      <a href="../fuse/"><span class="num">02</span> fuse · integration begins</a>
+      <a href="../sync/" class="on"><span class="num">03</span> sync · systems cohere</a>
+      <a href="../flow/"><span class="num">04</span> flow · creative current</a>
+      <a href="../field-phase/"><span class="num">05</span> field · emergent wholeness</a>
+    </nav>
+  </div>
+</section>
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>move at the cadence of the <em>CARED-FOR</em>.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">↩ back to the governed build</a>
+    </div>
+    <div class="col">
+      <b>positioned from:</b> boston ·
+      <b>phase:</b> 03 · sync ·
+      <b>layer:</b> TRANSLATE ·
+      <b>tenet:</b> maintenance is the posture ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ maintenance is the posture ▲</span>
+  <span>sync · phase 03 · systems cohere</span>
+  <span class="pink">▼ clearmark · the clean signal ▼</span>
+  <span class="cool">translate · the signal becomes protocol</span>
+  <span class="hot">▲ care continues ▲</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const l = document.getElementById('liveTs'); if (l) l.textContent = ts;
+  const t = document.getElementById('tuned'); if (t) t.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

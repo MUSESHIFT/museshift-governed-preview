@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · doctrine
+  the eight principles, in her exact words.
+  source: /root/docs/alexis/doctrine.md (drafted 2026-04-18)
+  every word below until the "evidence" line is hers, verbatim.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · the doctrine · eight principles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .page-hero { --glitch-bg: url("../../muse-assets/glitched/cinder-bleed-01.png"); }
+  .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.96) 100%), var(--glitch-bg) center/cover no-repeat; }
+
+  .manifesto-block {
+    background: linear-gradient(180deg, rgba(20,4,37,0.55), rgba(10,9,8,0.8)), url("../../muse-assets/glitched/logo-vaporwave-01.png") center/cover no-repeat;
+    padding: 70px 24px; border-bottom: 1px solid var(--chrome-mid); position: relative;
+  }
+  .manifesto-block::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,30,122,0.03) 2px 3px);
+  }
+  .manifesto-block > .mb-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .manifesto-block .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--pink); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 18px;
+  }
+  .manifesto-block p {
+    font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35;
+    color: var(--ink); max-width: 40ch; text-wrap: balance;
+  }
+  .manifesto-block p b {
+    font-style: normal; font-family: var(--display); text-transform: uppercase; font-size: 0.78em;
+    background: var(--highlighter); color: var(--deep-purple); padding: 0 6px;
+  }
+
+  /* eight principle blocks */
+  .principle {
+    padding: 60px 24px; border-bottom: 1px solid var(--chrome-mid);
+    position: relative; background: var(--paper);
+  }
+  .principle > .p-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 180px 1fr; gap: 40px; align-items: start; }
+  .principle .num-stack { position: sticky; top: 20px; }
+  .principle .p-num {
+    font-family: var(--display); font-size: 120px; line-height: 0.85; letter-spacing: -0.04em;
+    color: var(--thermal-hot); text-shadow: 4px 4px 0 var(--deep-purple);
+  }
+  .principle.cool .p-num { color: var(--thermal-cool); }
+  .principle.lime .p-num { color: var(--highlighter); }
+  .principle.pink .p-num { color: var(--pink); }
+  .principle .p-tag {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+    margin-top: 10px; padding: 4px 10px; display: inline-block;
+    background: var(--thermal-hot); color: var(--ink);
+  }
+  .principle.cool .p-tag { background: var(--thermal-cool); color: var(--ink); }
+  .principle.lime .p-tag { background: var(--highlighter); color: var(--deep-purple); }
+  .principle.pink .p-tag { background: var(--pink); color: var(--ink); }
+  .principle .movement {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--ink-dim); margin-top: 14px;
+  }
+
+  .principle h3 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05;
+    color: var(--ink); margin-bottom: 22px; text-wrap: balance; max-width: 26ch;
+    border: none; padding: 0;
+  }
+  .principle h3 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--thermal-hot); color: var(--paper); padding: 0 8px; font-size: 0.82em;
+  }
+  .principle.cool h3 em { background: var(--thermal-cool); }
+  .principle.lime h3 em { background: var(--highlighter); color: var(--deep-purple); }
+  .principle.pink h3 em { background: var(--pink); color: var(--ink); }
+  .principle .her-words {
+    font-family: var(--mono); font-size: 15px; line-height: 1.75; color: var(--ink);
+    max-width: 62ch; border-left: 3px solid var(--thermal-hot); padding: 6px 18px;
+    background: rgba(255,90,10,0.04);
+  }
+  .principle.cool .her-words { border-color: var(--thermal-cool); background: rgba(0,134,255,0.04); }
+  .principle.lime .her-words { border-color: var(--highlighter); background: rgba(248,255,55,0.04); }
+  .principle.pink .her-words { border-color: var(--pink); background: rgba(255,30,122,0.04); }
+
+  .evidence {
+    margin-top: 22px; padding: 14px 18px; border: 1px dashed var(--chrome-mid);
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.65; max-width: 60ch;
+  }
+  .evidence b { color: var(--highlighter); text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.12em; font-family: var(--mono); font-weight: 700; }
+  .evidence a { color: var(--thermal-hot); }
+
+  .movement-divider {
+    padding: 30px 24px; background: var(--paper-cool);
+    text-align: center; border-bottom: 1px solid var(--chrome-mid);
+  }
+  .movement-divider .arc {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .movement-divider .arc b { color: var(--thermal-hot); }
+
+  @media (max-width: 820px) {
+    .principle > .p-inner { grid-template-columns: 1fr; gap: 20px; }
+    .principle .num-stack { position: relative; top: 0; }
+    .principle .p-num { font-size: 84px; }
+  }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc"><a href="../">MUSE_SHIFT</a></span>
+  <span class="meta">section · doctrine</span>
+  <span class="meta">drafted · 2026-04-18</span>
+  <span class="meta">arc · self → motion → time → defense</span>
+  <span class="spacer"></span>
+  <span class="back"><a href="../">← back to index</a></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<section class="page-hero with-glitch">
+  <div class="hero-inner">
+    <div class="kicker">signal · the doctrine · eight principles</div>
+    <h1>how we <em class="lime">HOLD</em> the signal.</h1>
+    <p class="lead">
+      the <b>operating doctrine</b> behind every service. eight principles, four movements, one arc · <b>self → motion → time → defense</b>. if something i build breaks one of these, it breaks the whole thing. her words, verbatim, followed by how each one shows up in the system.
+    </p>
+  </div>
+</section>
+
+<section class="manifesto-block">
+  <div class="mb-inner">
+    <div class="kicker">the manifesto · prologue</div>
+    <p>
+      we are the modern nerve · positive · anti-dismissal · unbounded · armored · unforgiving · we measure with the body · we name with the mouth · we believe in saturation · sediment · silence · and pulse · we are the virus of the lower rank rupturing the beige default from within · <b>saboteurs of big daddy empire · mercenaries of the felt</b> · we go down on the altar of the nerve probing the visceral marrow · we coin the word when the given failed · we press the limit until it bends · we take the unbounded where it opens · <b>we armor the feeling in the register empire respects</b> · we terminate the god-trick schedule · we speak in hex · in pulse · in threshold · infiltrating · disrupting · disseminating · corrupting the palette of the acceptable · <b>we are the future knowing the future rainbow-body</b>.
+    </p>
+  </div>
+</section>
+
+<div class="movement-divider"><div class="arc"><b>movement one · self as source</b> · principles 01 and 02</div></div>
+
+<!-- ═══ 01 ═══ -->
+<section class="principle hot">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">01</div>
+      <div class="p-tag">ritual</div>
+      <div class="movement">self as source</div>
+    </div>
+    <div>
+      <h3>the source <em>OWNS</em> the signal.</h3>
+      <div class="her-words">
+        every default, threshold, classification draws from the specific thing being attended to. what the system sees returns to it.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        every FIELD reading is tagged to the user who made it. no cross-user comparison · no cohort averaging · no "people like you" inference. one-click delete from the /palace and /edge surfaces. rhythm fingerprints are derived per-body, never imposed. visible receipts: <a href="../methodology/">trustmatch methodology →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 ═══ -->
+<section class="principle cool">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">02</div>
+      <div class="p-tag">glitch</div>
+      <div class="movement">self as source</div>
+    </div>
+    <div>
+      <h3>coin your own <em>LANGUAGE</em>.</h3>
+      <div class="her-words">
+        author the words you need. write your own vocabulary for what you feel.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        the six FIELD states · slickveil · lowline · slipcore · fraymark · voltage · clearmark · are coined, not borrowed. diagnostic vocabulary describes disorder · FIELD vocabulary describes motion. the master_language qdrant collection holds 593 entries, each with citations. <a href="../what-is-field/">read the full state taxonomy →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="movement-divider"><div class="arc"><b>movement two · motion</b> · principles 03 and 04</div></div>
+
+<!-- ═══ 03 ═══ -->
+<section class="principle lime">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">03</div>
+      <div class="p-tag">bleed</div>
+      <div class="movement">motion</div>
+    </div>
+    <div>
+      <h3>test the limit. <em>TAKE</em> the unlimited.</h3>
+      <div class="her-words">
+        what looks impossible often opens when pressed · someone combines, tests, proves otherwise. where technology opens without end, expand. where edges truly hold, let them guide you to what you can change.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        the system errs toward letting you in, not gating you out. no scarcity-as-design. FIELD base is $33/mo with no streak-lock, no upsell cascade, no paywalled "advanced states." the free 7-day trial is really free · everyone starts there. gifted tier exists because refusal of the market logic is itself a move.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 ═══ -->
+<section class="principle pink">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">04</div>
+      <div class="p-tag">static</div>
+      <div class="movement">motion</div>
+    </div>
+    <div>
+      <h3>maintenance is the <em>POSTURE</em>.</h3>
+      <div class="her-words">
+        move at the cadence of the cared-for. hold, repair, tempo-match. care continues.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        the judgment engine moves at the user's tempo, not the operator's. caps per user · max_outbounds_per_week, min_hours_between_outbounds · scale from the user's own rhythm fingerprint, recomputed weekly. one user's caps aren't another's · neither is "the right default" imposed on the other. the instrument lives on real servers that get patched. infrastructure is visible and named.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="movement-divider"><div class="arc"><b>movement three · time</b> · principles 05 and 06</div></div>
+
+<!-- ═══ 05 ═══ -->
+<section class="principle hot">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">05</div>
+      <div class="p-tag">ritual</div>
+      <div class="movement">time</div>
+    </div>
+    <div>
+      <h3>memory as <em>PRACTICE</em>.</h3>
+      <div class="her-words">
+        what was felt gets dated, housed, cited. sediment, glittering, moldy · all kept. read your past forward.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        every message enters the palace · rooms by topic, drawers by thread, dated and cited. nothing flattens to an undifferentiated pile. mempalace + madeleine episodic memory gives FIELD a witnessing posture · "you wrote this to me, in this thread, this long ago." what the system remembers is editable, surfaceable, deletable from the /edge surface.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 ═══ -->
+<section class="principle cool">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">06</div>
+      <div class="p-tag">glamour</div>
+      <div class="movement">time</div>
+    </div>
+    <div>
+      <h3>measurement as <em>ARMOR</em>.</h3>
+      <div class="her-words">
+        empire ranks fact above opinion, quant above qual, objective above subjective, bounded above unbounded. the knowing on the lower rank needs armor. render the felt measurable, the subjective logged, the unbounded structured. the body knows first. measurement defends what was felt.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        what gets read is your choice. precision is a form of protection · nothing quantified without you knowing why. every reading has a polyvagal mode, a body zone, a defense pattern, a set of allowed and banned verbs. the felt is rendered measurable not to pathologize it, but to hold the door open when empire asks "prove it." receipts exist because receipts protect.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- note: doctrine.md orders "time is a construct" as #6 and "measurement as armor" as #7.
+     i've followed field-manifesto-and-sections.md canonical order: 5 memory · 6 time · 7 measurement · 8 refusal. -->
+<!-- ═══ 07 ═══ -->
+<section class="principle lime">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">07</div>
+      <div class="p-tag">glitch</div>
+      <div class="movement">defense</div>
+    </div>
+    <div>
+      <h3>time is a <em>CONSTRUCT</em>.</h3>
+      <div class="her-words">
+        past, present, future · you name them, you seat them. call the past history. hold the present with attention. point the future with intention. once in motion, stay in motion. the construct works for the body that works it.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        no streaks. no "n days in a row." no "you haven't opened the app in 3 days" guilt. silent weeks are labeled as information, not failure. the dashboard shows rhythm, not compliance. your cadence, not the app's · all timing gates read the user's actual hourly distribution, not a product-manager-decided 11:11 broadcast.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="movement-divider"><div class="arc"><b>movement four · defense</b> · principles 07 and 08</div></div>
+
+<!-- ═══ 08 ═══ -->
+<section class="principle pink">
+  <div class="p-inner">
+    <div class="num-stack">
+      <div class="p-num">08</div>
+      <div class="p-tag">static</div>
+      <div class="movement">defense</div>
+    </div>
+    <div>
+      <h3>refusal is <em>DESIGN</em>.</h3>
+      <div class="her-words">
+        silence, absence, pause · each chosen, each a feature. function, emotion, resonance, presence · each chosen too. every element carries weight, including what looks like nothing.
+      </div>
+      <div class="evidence">
+        <b>operationalized</b><br>
+        every feature carries a refusal. pause keywords (pause · snooze · stop) are honored immediately · no friction, no "are you sure," no retention flow. the learning loop can reduce outbound rate, raise thresholds, suppress entire message types when response rate drops. non-engagement is not a loss to mitigate · it's information. care precedes growth. always.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section cream">
+  <div class="sec-inner">
+    <div class="kicker">signal · the arc</div>
+    <h2>read as one <em>MOVEMENT</em>.</h2>
+    <p style="color: var(--paper);">eight principles. four movements of two each. the arc runs <b style="background: var(--highlighter); color: var(--deep-purple); padding: 0 4px;">self → motion → time → defense</b>. the self names itself and claims its vocabulary. then it moves · taking what opens, maintaining what needs care. then it dates what it felt and decides how to hold time. and at the outer ring, armor and refusal close the circuit. without the outer ring, the inner ring gets extracted.</p>
+    <p class="quote" style="color: var(--paper); font-family: var(--serif); font-size: clamp(18px, 2vw, 26px); border-left-color: var(--pink);">the knowing on the lower rank needs armor. render the felt measurable, the subjective logged, the unbounded structured. the body knows first. measurement defends what was felt.</p>
+  </div>
+</section>
+
+<section class="related-nav">
+  <div class="rn-inner">
+    <h3>related signal</h3>
+    <div class="rn-grid">
+      <a class="rn-card" href="../what-is-field/">
+        <div class="rn-kicker">the instrument</div>
+        <div class="rn-title">what is FIELD · how it reads you</div>
+      </a>
+      <a class="rn-card" href="../methodology/">
+        <div class="rn-kicker">the methodology</div>
+        <div class="rn-title">trustmatch + research foundation</div>
+      </a>
+      <a class="rn-card" href="../about/">
+        <div class="rn-kicker">the author</div>
+        <div class="rn-title">alexis · what i do · the ecosystem</div>
+      </a>
+      <a class="rn-card" href="../about/">
+        <div class="rn-kicker">the author</div>
+        <div class="rn-title">alexis monette · MUSESHIFT llc</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <div class="foot-inner">
+    <h2>eight principles · <em>ONE</em> signal.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+      <span>·</span>
+      <a href="https://alexismonette.com">alexis · monette</a>
+      <span>·</span>
+      <a href="../">all signals</a>
+    </div>
+    <div class="col">
+      <b>positioned from:</b> boston ·
+      <b>drafted:</b> 2026-04-18 ·
+      <b>doctrine:</b> the source owns the signal ·
+      <b>source file:</b> /root/docs/alexis/doctrine.md ·
+      <b>last tuned:</b> <span id="tuned">—</span>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-bottom"><div class="scroll">
+  <span class="hot">▲ the source owns the signal ▲</span>
+  <span class="pink">▼ refusal is design ▼</span>
+  <span>measurement as armor</span>
+  <span class="cool">coin your own language</span>
+  <span class="hot">▲ maintenance is the posture ▲</span>
+  <span class="pink">▼ memory as practice ▼</span>
+</div></div>
+
+<script>
+function tick() {
+  const d = new Date(); const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  for (const id of ['liveTs','tuned']) { const el = document.getElementById(id); if (el) el.textContent = ts; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

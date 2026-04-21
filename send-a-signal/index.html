@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · send a signal</title>
+<link rel="stylesheet" href="../shared.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Pixelify+Sans:wght@400;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  .signal-page { min-height: 100vh; }
+  .signal-hero {
+    padding: 80px 24px 40px;
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(10,9,8,0.82), rgba(10,9,8,0.94)),
+      url("/museshift-preview/muse-assets/glitched/logo-datamosh-02.png") center/cover no-repeat;
+    border-bottom: 1px solid var(--chrome-mid);
+  }
+  .signal-hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
+  .signal-hero .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--highlighter); border-top: 2px solid currentColor; padding-top: 10px; display: inline-block; margin-bottom: 10px;
+  }
+  .signal-hero h1 {
+    font-family: var(--serif); font-style: italic; font-size: clamp(40px, 6.2vw, 80px); line-height: 0.95;
+    color: var(--ink); max-width: 18ch; text-wrap: balance; margin-bottom: 20px;
+  }
+  .signal-hero h1 em {
+    font-style: normal; font-family: var(--display); text-transform: uppercase;
+    background: var(--ink); color: var(--paper); padding: 0 12px;
+  }
+  .signal-hero p {
+    font-family: var(--mono); font-size: 14px; color: var(--ink); max-width: 60ch; line-height: 1.7;
+    background: rgba(10,9,8,0.6); padding: 14px 18px; border-left: 3px solid var(--thermal-hot); backdrop-filter: blur(3px);
+  }
+
+  .signal-form-section {
+    padding: 60px 24px 80px; background: var(--paper);
+  }
+  .signal-form-inner { max-width: 680px; margin: 0 auto; }
+  .form-status {
+    min-height: 44px; padding: 12px 16px; margin-bottom: 20px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
+    border-left: 3px solid var(--chrome-mid); display: none;
+  }
+  .form-status.error { display: block; border-left-color: var(--pink); color: var(--pink); background: rgba(255,30,122,0.08); }
+  .form-status.success { display: block; border-left-color: var(--slime); color: var(--slime); background: rgba(31,194,127,0.08); }
+
+  form.signal-form { display: flex; flex-direction: column; gap: 22px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .field-group label .required { color: var(--thermal-hot); }
+  .field-group input, .field-group textarea, .field-group select {
+    font-family: var(--mono); font-size: 14px;
+    background: rgba(255,255,255,0.03); color: var(--ink);
+    border: 1px solid var(--chrome-mid);
+    padding: 12px 14px; width: 100%;
+    transition: border-color 0.15s;
+  }
+  .field-group input:focus, .field-group textarea:focus, .field-group select:focus {
+    outline: none; border-color: var(--thermal-hot);
+  }
+  .field-group textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+  .field-group .hint {
+    font-family: var(--mono); font-size: 10px; color: var(--ink-dim); letter-spacing: 0.02em;
+  }
+
+  .submit-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  button.submit-btn {
+    font-family: var(--display); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 28px;
+    background: var(--thermal-hot); color: var(--ink); border: 2px solid var(--ink); cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  button.submit-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  button.submit-btn:disabled { opacity: 0.5; cursor: wait; }
+  button.submit-btn:disabled:hover { transform: none; box-shadow: 5px 5px 0 var(--ink); }
+
+  .submit-note {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.02em;
+  }
+
+  .doctrine-strip {
+    padding: 40px 24px; background: var(--paper-cool); border-top: 1px solid var(--chrome-mid); border-bottom: 1px solid var(--chrome-mid);
+  }
+  .doctrine-strip-inner { max-width: 900px; margin: 0 auto; }
+  .doctrine-strip p {
+    font-family: var(--mono); font-size: clamp(14px, 1.4vw, 16px); line-height: 1.65;
+    color: var(--ink); text-wrap: balance; max-width: 68ch; letter-spacing: 0.01em;
+  }
+  .doctrine-strip p b { font-style: normal; color: var(--highlighter); }
+
+  .alt-contact {
+    padding: 40px 24px 60px; background: var(--paper);
+  }
+  .alt-contact-inner { max-width: 680px; margin: 0 auto; }
+  .alt-contact h3 {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 14px;
+  }
+  .alt-contact p { font-family: var(--mono); font-size: 13px; color: var(--ink); line-height: 1.8; }
+  .alt-contact a { color: var(--thermal-cool); }
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body class="signal-page">
+
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT · send-a-signal</span>
+  <a href="../" class="back" style="color: var(--thermal-cool)">← back</a>
+  <span class="sp" style="flex: 1"></span>
+  <span class="live" style="color: var(--thermal-hot)">● signal · <span id="liveTs">—</span></span>
+</div>
+
+<section class="signal-hero">
+  <div class="signal-hero-inner">
+    <div class="kicker">signal · conversion · the one door</div>
+    <h1>say what's <em>HAPPENING</em>.</h1>
+    <p>this is the one way in. a sentence or a paragraph. don't polish. say what moved. the signal stays with the source · we only hold what's needed to respond.</p>
+  </div>
+</section>
+
+<section class="signal-form-section">
+  <div class="signal-form-inner">
+    <div id="formStatus" class="form-status"></div>
+
+    <form class="signal-form" id="signalForm">
+      <div class="field-group">
+        <label for="name">your name <span class="required">·</span></label>
+        <input type="text" id="name" name="name" required maxlength="120" autocomplete="name">
+      </div>
+
+      <div class="field-group">
+        <label for="contact">email or phone <span class="required">·</span></label>
+        <input type="text" id="contact" name="contact" required maxlength="200" autocomplete="email" placeholder="so we can answer">
+        <div class="hint">we'll answer through whichever you give. phone is fine · we text.</div>
+      </div>
+
+      <div class="field-group">
+        <label for="intent">what you're looking for <span style="color: var(--ink-dim)">· optional</span></label>
+        <select id="intent" name="intent">
+          <option value="">pick one · or leave blank</option>
+          <option value="free-reading">free FIELD reading · 30-min 1:1</option>
+          <option value="field-trial">FIELD · 7-day trial</option>
+          <option value="field-base">FIELD base subscription</option>
+          <option value="check-in">the check-in · 1:1 session</option>
+          <option value="cosmic-lite">cosmic circuitry lite</option>
+          <option value="container">the container · 3-month</option>
+          <option value="creative-direction">creative direction · scoped</option>
+          <option value="tech-build">the system · n8n + AI build</option>
+          <option value="full-build">the full build</option>
+          <option value="retainer">studio retainer</option>
+          <option value="mempalace">mempalace buildout</option>
+          <option value="agent">agent companion · CINDER-pattern</option>
+          <option value="trustmatch">trustmatch · org deployment</option>
+          <option value="enterprise-creative">creative direction · enterprise ($25–100k)</option>
+          <option value="enterprise-automation">automation &amp; AI · enterprise ($25–100k)</option>
+          <option value="other">something else · say in the message</option>
+          <option value="just-saying-hi">just saying hi</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="message">the signal <span class="required">·</span></label>
+        <textarea id="message" name="message" required minlength="4" maxlength="4000" placeholder="what moved. what you're carrying. the thing that brought you here."></textarea>
+        <div class="hint">up to 4000 characters · no formatting needed.</div>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="submit-btn" id="submitBtn">send the signal</button>
+        <span class="submit-note">we reply within 2 business days · usually faster.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="doctrine-strip">
+  <div class="doctrine-strip-inner">
+    <p><b>doctrine 01 · the source owns the signal.</b> what you send stays yours. we hold it long enough to respond · then it lives in your record, deletable in one click. no lists, no sharing, no marketing list.</p>
+  </div>
+</section>
+
+<section class="alt-contact">
+  <div class="alt-contact-inner">
+    <h3>or write directly</h3>
+    <p>email · <a href="mailto:be@museshift.com">be@museshift.com</a><br>
+    for legal · billing · data requests, reach the same address.<br>
+    our <a href="../privacy/">privacy policy</a> · <a href="../data-use/">data use statement</a> · <a href="../terms/">terms</a></p>
+  </div>
+</section>
+
+<footer class="foot" style="background: linear-gradient(180deg, rgba(10,9,8,0.9), rgba(5,4,3,0.97)), url('/museshift-preview/muse-assets/glitched/logo-melt-01.png') center/cover no-repeat;">
+  <div class="foot-inner">
+    <h2>the signal stays with the <em>SOURCE</em>.</h2>
+    <div class="contact">
+      <a href="mailto:be@museshift.com">be@museshift.com</a> ·
+      <a href="../">home</a> ·
+      <a href="../doctrine/">doctrine</a> ·
+      <a href="../privacy/">privacy</a> ·
+      <a href="../terms/">terms</a>
+    </div>
+    <div class="col">
+      <b>muse_shift llc</b> · massachusetts · incorporated november 2025 · proprietary ip, alexis monette.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+               ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+    const el = document.getElementById('liveTs'); if (el) el.textContent = ts;
+  }
+  tick(); setInterval(tick, 1000);
+
+  const form = document.getElementById('signalForm');
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {
+      name: form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      message: form.message.value.trim(),
+      intent: form.intent.value || null,
+    };
+    if (!data.name || !data.contact || !data.message) {
+      status.className = 'form-status error';
+      status.textContent = 'all fields marked · are required.';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+    try {
+      const r = await fetch('/museshift-preview/api/send-a-signal', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data),
+      });
+      const j = await r.json();
+      if (!r.ok || j.ok === false) throw new Error(j.error || 'send failed');
+      status.className = 'form-status success';
+      status.textContent = 'signal received · we\'ll answer soon. check your ' + (data.contact.includes('@') ? 'email' : 'phone') + '.';
+      form.reset();
+    } catch (err) {
+      status.className = 'form-status error';
+      status.textContent = 'send failed · ' + err.message + '. email be@museshift.com directly.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'send the signal';
+    }
+  });
+</script>
+</body>
+</html>

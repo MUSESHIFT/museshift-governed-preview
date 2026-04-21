@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<!--
+  muse_shift · governed · 404 · signal lost
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>muse_shift · signal lost · 404</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=VT323&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #0a0908; --paper-cool: #141114; --ink: #f3ecdd; --ink-soft: #d4cabf; --ink-dim: #706558;
+  --thermal-hot: #ff5a0a; --thermal-cool: #0086ff; --highlighter: #f8ff37; --pink: #ff1e7a;
+  --deep-purple: #140425;
+  --chrome-lo: #3d383d;
+  --mono: "Space Mono", monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+  --display: "Archivo Black", ui-sans-serif;
+  --crt: "VT323", "Space Mono", monospace;
+  --body: "Space Mono", "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.65; min-height: 100vh; overflow-x: hidden; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--thermal-hot); }
+
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>"); mix-blend-mode: screen; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 499; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.02) 2px 3px); }
+
+.position-bar { border-bottom: 1px solid var(--ink); padding: 14px 24px; display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline; font-family: var(--mono); font-size: 12px; background: var(--paper-cool); position: relative; z-index: 10; }
+.position-bar .loc { font-weight: 700; letter-spacing: 0.05em; }
+.position-bar .meta { color: var(--ink-dim); }
+.position-bar .live { color: var(--thermal-hot); }
+.position-bar .live::before { content: '●'; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
+.position-bar .spacer { flex: 1; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.lost {
+  position: relative; min-height: calc(100vh - 50px);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+.lost-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+  filter: contrast(1.1) saturate(1.1) brightness(0.4) blur(1px); opacity: 0.55;
+}
+.lost-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(10,9,8,0.45) 0%, rgba(10,9,8,0.85) 70%, rgba(10,9,8,0.98) 100%);
+}
+.lost-inner { position: relative; z-index: 2; max-width: 640px; }
+.lost .code {
+  font-family: var(--crt); font-size: clamp(80px, 18vw, 200px); line-height: 0.85;
+  color: var(--thermal-hot); letter-spacing: -0.02em;
+  text-shadow: 0 0 24px rgba(255,90,10,0.45), 4px 4px 0 rgba(0,0,0,0.6);
+  margin-bottom: 16px;
+}
+.lost .kicker {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--highlighter); border-top: 1px solid currentColor; padding-top: 8px; display: inline-block; margin-bottom: 20px;
+}
+.lost h1 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.02;
+  color: var(--ink); max-width: 14ch; margin-bottom: 20px; text-wrap: balance;
+}
+.lost h1 em {
+  font-style: normal; font-family: var(--display); text-transform: uppercase;
+  background: var(--highlighter); color: var(--deep-purple); padding: 0 10px; font-size: 0.82em;
+}
+.lost p {
+  font-family: var(--mono); font-size: 14px; max-width: 52ch; color: var(--ink-soft); line-height: 1.7; margin-bottom: 28px;
+}
+.lost p b { color: var(--ink); }
+
+.lost .back-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.lost .back-links a {
+  font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 10px 16px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+  background: rgba(10,9,8,0.6); backdrop-filter: blur(4px);
+}
+.lost .back-links a:hover { background: var(--thermal-hot); color: var(--paper); border-color: var(--thermal-hot); }
+.lost .back-links a.primary { background: var(--thermal-hot); color: var(--paper); border-color: var(--thermal-hot); }
+.lost .back-links a.primary:hover { background: var(--highlighter); color: var(--deep-purple); border-color: var(--highlighter); }
+
+.lost .trace {
+  font-family: var(--crt); font-size: 14px; color: var(--ink-dim); margin-top: 28px;
+  letter-spacing: 0.05em;
+}
+.lost .trace .hot { color: var(--thermal-hot); }
+
+@media (max-width: 720px) {
+  .position-bar { padding: 10px 16px; gap: 14px; font-size: 11px; }
+  .position-bar .meta { display: none; }
+  .lost { padding: 30px 16px; }
+}
+</style>
+  <script src="/museshift-preview/governed/nav.js" defer></script>
+</head>
+<body>
+
+<div class="position-bar">
+  <span class="loc">MUSE_SHIFT</span>
+  <span class="meta">positioned from: boston</span>
+  <span class="meta">file: /404 · signal lost</span>
+  <span class="spacer"></span>
+  <span class="live">signal live · <span id="liveTs">—</span></span>
+</div>
+
+<section class="lost">
+  <video class="lost-bg" autoplay muted loop playsinline preload="metadata">
+    <source src="/muse-assets/MOTION/MUSESHIFT%203.mp4" type="video/mp4">
+  </video>
+  <div class="lost-scrim"></div>
+
+  <div class="lost-inner">
+    <div class="code">404</div>
+    <span class="kicker">▲ signal lost · frequency unreachable</span>
+    <h1>the page you asked for <em>is not here</em>.</h1>
+    <p>
+      maybe the url is old, maybe a link broke, maybe the instrument glitched. <b>the signal stayed with the source</b> · we just could not route it. pick a way back.
+    </p>
+    <div class="back-links">
+      <a class="primary" href="/">← home</a>
+      <a href="/what-is-field/">what is field</a>
+      <a href="/send-a-signal/">send a signal</a>
+      <a href="mailto:be@museshift.com">be@museshift.com</a>
+    </div>
+    <div class="trace">
+      trace · <span class="hot">HTTP 404</span> · request path not in routing table · <span id="traceTs">—</span>
+    </div>
+  </div>
+</section>
+
+<script>
+function tick() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()) +
+             ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z';
+  const l = document.getElementById('liveTs'); if (l) l.textContent = ts;
+  const t = document.getElementById('traceTs'); if (t) t.textContent = ts;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
